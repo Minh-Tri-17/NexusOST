@@ -457,6 +457,7 @@
                       type="button"
                       class="toggle-pwd"
                       onclick="togglePasswordVisibility('newResetPassword', 'toggleNewPwdIcon')"
+                      title="Toggle Password Visibility"
                     >
                       <i class="fa-regular fa-eye" id="toggleNewPwdIcon"></i>
                     </button>
@@ -470,6 +471,36 @@
                       >Enter password strength</span
                     >
                   </div>
+
+                  <!-- Password Requirements Validation Checklist -->
+                  <div class="pwd-requirements-box" id="pwdRequirementsBox">
+                    <div class="pwd-requirements-title">
+                      <span>Password Requirements</span>
+                      <span class="pwd-req-count" id="pwdReqCount">0/5 met</span>
+                    </div>
+                    <div class="pwd-requirements-grid">
+                      <div class="pwd-requirement-item" id="reqLength">
+                        <i class="fa-regular fa-circle req-icon" id="reqLengthIcon"></i>
+                        <span>At least 8 characters</span>
+                      </div>
+                      <div class="pwd-requirement-item" id="reqUpper">
+                        <i class="fa-regular fa-circle req-icon" id="reqUpperIcon"></i>
+                        <span>Uppercase letter (A-Z)</span>
+                      </div>
+                      <div class="pwd-requirement-item" id="reqLower">
+                        <i class="fa-regular fa-circle req-icon" id="reqLowerIcon"></i>
+                        <span>Lowercase letter (a-z)</span>
+                      </div>
+                      <div class="pwd-requirement-item" id="reqNumber">
+                        <i class="fa-regular fa-circle req-icon" id="reqNumberIcon"></i>
+                        <span>Number (0-9)</span>
+                      </div>
+                      <div class="pwd-requirement-item span-full" id="reqSpecial">
+                        <i class="fa-regular fa-circle req-icon" id="reqSpecialIcon"></i>
+                        <span>Special character (!@#$%^&*)</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="mb-3">
@@ -482,12 +513,24 @@
                       id="confirmResetPassword"
                       class="form-input-custom"
                       placeholder="••••••••••••"
+                      oninput="onConfirmPasswordInput(this.value)"
                       required
                     />
                     <i class="fa-solid fa-shield-halved form-input-icon"></i>
+                    <button
+                      type="button"
+                      class="toggle-pwd"
+                      onclick="togglePasswordVisibility('confirmResetPassword', 'toggleConfirmPwdIcon')"
+                      title="Toggle Password Visibility"
+                    >
+                      <i class="fa-regular fa-eye" id="toggleConfirmPwdIcon"></i>
+                    </button>
                   </div>
                   <div class="text-danger small mt-1 d-none" id="pwdMismatchAlert">
                     <i class="fa-solid fa-circle-exclamation me-1"></i>Passwords do not match!
+                  </div>
+                  <div class="text-danger small mt-1 d-none" id="pwdIncompleteAlert">
+                    <i class="fa-solid fa-circle-exclamation me-1"></i>Please satisfy all password requirements above.
                   </div>
                 </div>
 
@@ -667,6 +710,15 @@
         if (resetEmailInput && userEmailInput && userEmailInput.value.includes("@")) {
           resetEmailInput.value = userEmailInput.value;
         }
+        const newPwdInput = document.getElementById("newResetPassword");
+        const confirmPwdInput = document.getElementById("confirmResetPassword");
+        if (newPwdInput) newPwdInput.value = "";
+        if (confirmPwdInput) confirmPwdInput.value = "";
+        onPasswordInput("");
+        const mismatchAlert = document.getElementById("pwdMismatchAlert");
+        if (mismatchAlert) mismatchAlert.classList.add("d-none");
+        const incompleteAlert = document.getElementById("pwdIncompleteAlert");
+        if (incompleteAlert) incompleteAlert.classList.add("d-none");
       }
 
       function goToResetStep(step) {
@@ -687,6 +739,11 @@
 
         line1.className = "wizard-step-line " + (step >= 2 ? "active" : "");
         line2.className = "wizard-step-line " + (step >= 3 ? "active" : "");
+
+        if (step === 3) {
+          const newPwdInput = document.getElementById("newResetPassword");
+          onPasswordInput(newPwdInput ? newPwdInput.value : "");
+        }
       }
 
       function handleForgotEmailSubmit(e) {
@@ -798,32 +855,66 @@
         }, 800);
       }
 
+      function updateReqItem(itemId, iconId, isValid) {
+        const item = document.getElementById(itemId);
+        const icon = document.getElementById(iconId);
+        if (!item || !icon) return;
+
+        if (isValid) {
+          item.classList.add("valid");
+          icon.className = "fa-solid fa-circle-check req-icon";
+        } else {
+          item.classList.remove("valid");
+          icon.className = "fa-regular fa-circle req-icon";
+        }
+      }
+
       function onPasswordInput(val) {
         const fill = document.getElementById("pwdStrengthFill");
         const label = document.getElementById("pwdStrengthLabel");
+        const countLabel = document.getElementById("pwdReqCount");
 
-        let score = 0;
-        if (val.length >= 8) score++;
-        if (/[A-Z]/.test(val)) score++;
-        if (/[0-9]/.test(val)) score++;
-        if (/[^A-Za-z0-9]/.test(val)) score++;
+        const hasLength = val.length >= 8;
+        const hasUpper = /[A-Z]/.test(val);
+        const hasLower = /[a-z]/.test(val);
+        const hasNumber = /[0-9]/.test(val);
+        const hasSpecial = /[^A-Za-z0-9]/.test(val);
+
+        updateReqItem("reqLength", "reqLengthIcon", hasLength);
+        updateReqItem("reqUpper", "reqUpperIcon", hasUpper);
+        updateReqItem("reqLower", "reqLowerIcon", hasLower);
+        updateReqItem("reqNumber", "reqNumberIcon", hasNumber);
+        updateReqItem("reqSpecial", "reqSpecialIcon", hasSpecial);
+
+        const metCount = (hasLength ? 1 : 0) + (hasUpper ? 1 : 0) + (hasLower ? 1 : 0) + (hasNumber ? 1 : 0) + (hasSpecial ? 1 : 0);
+
+        if (countLabel) {
+          countLabel.textContent = `${metCount}/5 met`;
+          countLabel.style.color = metCount === 5 ? "#10b981" : "";
+        }
 
         if (val.length === 0) {
           fill.style.width = "0%";
           fill.style.backgroundColor = "transparent";
           label.textContent = "Enter password strength";
-        } else if (score <= 1) {
-          fill.style.width = "25%";
+          label.style.color = "";
+        } else if (metCount <= 1) {
+          fill.style.width = "20%";
           fill.style.backgroundColor = "#ef4444";
-          label.textContent = "Weak Password";
+          label.textContent = "Very Weak Password";
           label.style.color = "#ef4444";
-        } else if (score === 2) {
-          fill.style.width = "50%";
+        } else if (metCount === 2) {
+          fill.style.width = "40%";
+          fill.style.backgroundColor = "#f97316";
+          label.textContent = "Weak Password";
+          label.style.color = "#f97316";
+        } else if (metCount === 3) {
+          fill.style.width = "60%";
           fill.style.backgroundColor = "#f59e0b";
           label.textContent = "Fair Password";
           label.style.color = "#f59e0b";
-        } else if (score === 3) {
-          fill.style.width = "75%";
+        } else if (metCount === 4) {
+          fill.style.width = "80%";
           fill.style.backgroundColor = "#3b82f6";
           label.textContent = "Good Password";
           label.style.color = "#3b82f6";
@@ -833,6 +924,28 @@
           label.textContent = "Strong Password!";
           label.style.color = "#10b981";
         }
+
+        const confirmInput = document.getElementById("confirmResetPassword");
+        if (confirmInput && confirmInput.value) {
+          onConfirmPasswordInput(confirmInput.value);
+        }
+
+        const incompleteAlert = document.getElementById("pwdIncompleteAlert");
+        if (incompleteAlert && metCount === 5) {
+          incompleteAlert.classList.add("d-none");
+        }
+      }
+
+      function onConfirmPasswordInput(val) {
+        const pwd = document.getElementById("newResetPassword")?.value || "";
+        const mismatchAlert = document.getElementById("pwdMismatchAlert");
+        if (mismatchAlert) {
+          if (val && pwd && val !== pwd) {
+            mismatchAlert.classList.remove("d-none");
+          } else {
+            mismatchAlert.classList.add("d-none");
+          }
+        }
       }
 
       function handleNewPasswordSubmit(e) {
@@ -840,9 +953,24 @@
         const pwd = document.getElementById("newResetPassword").value;
         const confirmPwd = document.getElementById("confirmResetPassword").value;
         const mismatchAlert = document.getElementById("pwdMismatchAlert");
+        const incompleteAlert = document.getElementById("pwdIncompleteAlert");
+
+        const hasLength = pwd.length >= 8;
+        const hasUpper = /[A-Z]/.test(pwd);
+        const hasLower = /[a-z]/.test(pwd);
+        const hasNumber = /[0-9]/.test(pwd);
+        const hasSpecial = /[^A-Za-z0-9]/.test(pwd);
+
+        if (!hasLength || !hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+          if (incompleteAlert) incompleteAlert.classList.remove("d-none");
+          document.getElementById("newResetPassword").focus();
+          return;
+        }
+        if (incompleteAlert) incompleteAlert.classList.add("d-none");
 
         if (pwd !== confirmPwd) {
           mismatchAlert.classList.remove("d-none");
+          document.getElementById("confirmResetPassword").focus();
           return;
         }
         mismatchAlert.classList.add("d-none");
