@@ -3,17 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fc" />
     <script>
       (function () {
         try {
           var theme = localStorage.getItem("nexus_theme");
-          if (theme) {
+          if (theme === "dark") {
             document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "dark";
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute("content", "#121214");
+          } else {
+            document.documentElement.style.colorScheme = "light";
           }
         } catch (e) {}
       })();
     </script>
-    <meta name="description" content="Nexus Enterprise ERP & HRM Workspace Portal Login Page" />
+    <meta name="description" content="Nexus Enterprise ERP &amp; HRM Workspace Portal Login Page" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NexusOS" />
+    <meta property="og:title" content="Login - Nexus Enterprise ERP &amp; HRM" />
+    <meta property="og:description" content="NexusOS Enterprise HR, Operations &amp; Management Platform" />
+    <meta property="og:image" content="../assets/og-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NexusOS — Enterprise HR, Operations &amp; Management Platform preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Login - Nexus Enterprise ERP &amp; HRM" />
+    <meta name="twitter:description" content="NexusOS Enterprise HR, Operations &amp; Management Platform" />
+    <meta name="twitter:image" content="../assets/og-preview.png" />
     <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" />
     <title>Login - Nexus Enterprise ERP & HRM</title>
 
@@ -45,118 +64,164 @@
           type="button"
           data-bs-toggle="dropdown"
           aria-expanded="false"
+          aria-label="Select language"
           title="Language / Ngôn ngữ"
         >
-          <i class="fa-solid fa-language"></i>
+          <i class="fa-solid fa-language" aria-hidden="true"></i>
         </button>
         <ul class="dropdown-menu dropdown-menu-end lang-dropdown-menu">
           <li>
             <div class="dropdown-header">
-              <i class="fa-solid fa-globe me-1"></i> Ngôn ngữ / Language
+              <i class="fa-solid fa-globe me-1" aria-hidden="true"></i> Ngôn ngữ / Language
             </div>
           </li>
           <li><hr class="dropdown-divider my-1" /></li>
           <li>
-            <a class="dropdown-item active" href="javascript:void(0)" data-lang="vi">
+            <button type="button" class="dropdown-item active" data-lang="vi">
               <div class="d-flex align-items-center gap-2">
-                <img src="../assets/flag-vn.png" alt="Tiếng Việt" class="lang-flag" />
+                <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
                 <span class="lang-name">Tiếng Việt</span>
               </div>
-              <i class="fa-solid fa-check lang-check"></i>
-            </a>
+              <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+            </button>
           </li>
           <li>
-            <a class="dropdown-item" href="javascript:void(0)" data-lang="en">
+            <button type="button" class="dropdown-item" data-lang="en">
               <div class="d-flex align-items-center gap-2">
-                <img src="../assets/flag-us.png" alt="English" class="lang-flag" />
+                <img src="../assets/flag-us.png" alt="" width="20" height="14" class="lang-flag" />
                 <span class="lang-name">English</span>
               </div>
-              <i class="fa-solid fa-check lang-check"></i>
-            </a>
+              <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+            </button>
           </li>
           <li>
-            <a class="dropdown-item" href="javascript:void(0)" data-lang="jp">
+            <button type="button" class="dropdown-item" data-lang="jp">
               <div class="d-flex align-items-center gap-2">
-                <img src="../assets/flag-jp.png" alt="日本語" class="lang-flag" />
+                <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
                 <span class="lang-name">日本語</span>
               </div>
-              <i class="fa-solid fa-check lang-check"></i>
-            </a>
+              <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+            </button>
           </li>
           <li>
-            <a class="dropdown-item" href="javascript:void(0)" data-lang="cn">
+            <button type="button" class="dropdown-item" data-lang="cn">
               <div class="d-flex align-items-center gap-2">
-                <img src="../assets/flag-cn.png" alt="中文" class="lang-flag" />
+                <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
                 <span class="lang-name">中文</span>
               </div>
-              <i class="fa-solid fa-check lang-check"></i>
-            </a>
+              <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+            </button>
           </li>
           <li>
-            <a class="dropdown-item" href="javascript:void(0)" data-lang="fr">
+            <button type="button" class="dropdown-item" data-lang="fr">
               <div class="d-flex align-items-center gap-2">
-                <img src="../assets/flag-fr.png" alt="Français" class="lang-flag" />
+                <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
                 <span class="lang-name">Français</span>
               </div>
-              <i class="fa-solid fa-check lang-check"></i>
-            </a>
+              <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
+            </button>
           </li>
         </ul>
       </div>
 
-      <button class="btn-icon-action" id="themeToggleBtn" title="Toggle Light/Dark Theme">
-        <i class="fa-regular fa-moon" id="themeToggleIcon"></i>
+      <button
+        type="button"
+        class="btn-icon-action"
+        id="themeToggleBtn"
+        title="Toggle Light/Dark Theme"
+        aria-label="Toggle Light/Dark Theme"
+      >
+        <i class="fa-regular fa-moon" id="themeToggleIcon" aria-hidden="true"></i>
       </button>
     </div>
 
     <!-- Main Authentication Container -->
-    <div class="auth-wrapper">
+    <main class="auth-wrapper">
       <div class="auth-card">
+        <div class="auth-mobile-brand d-flex d-lg-none align-items-center justify-content-center gap-2 mb-3">
+          <img
+            src="../assets/logo.png"
+            alt="Nexus Logo"
+            width="36"
+            height="36"
+            class="brand-logo-img"
+          />
+          <h1 class="brand-title m-0 fs-4">Nexus</h1>
+        </div>
+
         <!-- Left Side: NexusOST System Brand Side -->
         <div class="auth-brand-side">
-          <div>
-            <!-- Brand Logo Header (Matching App Sidebar Header) -->
-            <div class="d-flex align-items-center gap-3 mb-4 animate-item delay-1">
-              <img
-                src="../assets/logo.png"
-                alt="Nexus Logo"
-                class="brand-logo-img"
-                style="height: 48px; width: auto"
-              />
-              <div>
-                <h1 class="brand-title m-0 fs-3">Nexus</h1>
-                <div
-                  class="brand-subtitle text-uppercase font-mono text-muted"
-                  style="font-size: 0.72rem; letter-spacing: 0.12em"
-                >
-                  Human Resource & Sales
+          <div class="brand-top">
+            <div class="brand-header animate-item delay-1">
+              <div class="brand-logo-frame">
+                <img
+                  src="../assets/logo.png"
+                  alt="Nexus Logo"
+                  width="40"
+                  height="40"
+                  class="brand-logo-img"
+                />
+              </div>
+              <div class="brand-identity">
+                <h1 class="brand-title m-0">Nexus</h1>
+                <div class="brand-subtitle">Human Resource &amp; Sales</div>
+              </div>
+            </div>
+
+            <h2 class="auth-title animate-item delay-2">
+              Enterprise Resource &amp; Workforce Platform
+            </h2>
+          </div>
+
+          <!-- Kinetic Topic Showcase -->
+          <div class="topic-showcase" id="topicShowcase">
+            <div class="topic-aura" aria-hidden="true"></div>
+
+            <div class="topic-levitate">
+              <div class="topic-stage">
+                <div class="topic-border-beam" aria-hidden="true"></div>
+
+                <div class="topic-media">
+                  <img
+                    src="../assets/topic-light.png"
+                    alt="Nexus Enterprise Overview"
+                    class="topic-img topic-img--light"
+                    draggable="false"
+                  />
+                  <img
+                    src="../assets/topic-dark.png"
+                    alt=""
+                    aria-hidden="true"
+                    class="topic-img topic-img--dark"
+                    draggable="false"
+                  />
+
+                  <div class="topic-pulse-layer" aria-hidden="true">
+                    <span class="topic-node topic-node--blue"></span>
+                    <span class="topic-node topic-node--mint"></span>
+                    <span class="topic-node topic-node--amber"></span>
+                  </div>
+
+                  <div class="topic-sheen" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
 
-            <!-- Portal Badge -->
-            <div class="brand-badge-pill animate-item delay-2">
-              <i class="fa-solid fa-cube"></i> Enterprise Portal v2.4.0
-            </div>
+            <div class="topic-floor-shadow" aria-hidden="true"></div>
+          </div>
 
-            <h2 class="auth-title animate-item delay-2">
-              Enterprise Resource & Workforce Platform
-            </h2>
-
-            <!-- Topic Showcase Image -->
-            <div class="topic-showcase mb-0">
-              <img
-                src="../assets/topic.png"
-                alt="Nexus Enterprise Overview"
-                class="topic-img"
-              />
-            </div>
+          <div class="brand-footer animate-item delay-4">
+            <span class="brand-portal-label">
+              <i class="fa-solid fa-cube" aria-hidden="true"></i>
+              <span>NexusOST Enterprise Portal</span>
+            </span>
+            <span class="brand-version-chip">v2.4.0</span>
           </div>
         </div>
 
         <!-- Right Side: Interactive Login Form -->
         <div class="auth-form-side">
-          <div class="mb-4 animate-item delay-1">
+          <div class="auth-form-header animate-item delay-1">
             <h2 class="fw-bold fs-3 text-main mb-0" style="letter-spacing: -0.02em">
               Sign in to Workspace
             </h2>
@@ -164,33 +229,30 @@
 
           <!-- Quick Demo Accounts Selection Box -->
           <div class="demo-box animate-item delay-2">
-            <div
-              class="d-flex align-items-center gap-2 mb-2 text-muted fw-bold text-uppercase"
-              style="font-size: 0.72rem; letter-spacing: 0.08em"
-            >
-              <i class="fa-solid fa-bolt text-warning"></i> Quick Demo Login:
+            <div class="demo-label text-muted fw-bold text-uppercase">
+              <i class="fa-solid fa-bolt text-warning" aria-hidden="true"></i> Quick Demo Login:
             </div>
-            <div class="d-flex flex-wrap gap-2">
+            <div class="demo-pills-group">
               <button
                 type="button"
                 class="demo-pill demo-pill-director"
                 onclick="fillDemoAccount('director')"
               >
-                <i class="fa-solid fa-user-tie text-primary"></i> Director
+                <i class="fa-solid fa-user-tie text-primary" aria-hidden="true"></i> Director
               </button>
               <button
                 type="button"
                 class="demo-pill demo-pill-hr"
                 onclick="fillDemoAccount('hr')"
               >
-                <i class="fa-solid fa-user-gear text-success"></i> HR Manager
+                <i class="fa-solid fa-user-gear text-success" aria-hidden="true"></i> HR Manager
               </button>
               <button
                 type="button"
                 class="demo-pill demo-pill-employee"
                 onclick="fillDemoAccount('employee')"
               >
-                <i class="fa-solid fa-user text-info"></i> Employee
+                <i class="fa-solid fa-user text-info" aria-hidden="true"></i> Employee
               </button>
             </div>
           </div>
@@ -203,7 +265,8 @@
               id="tabEmail"
               onclick="switchLoginTab('email')"
             >
-              <i class="fa-regular fa-envelope me-1"></i> Email
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>Email</span>
             </button>
             <button
               type="button"
@@ -211,17 +274,19 @@
               id="tabEmpId"
               onclick="switchLoginTab('empid')"
             >
-              <i class="fa-solid fa-id-card me-1"></i> Employee ID
+              <i class="fa-regular fa-id-badge" aria-hidden="true"></i>
+              <span>Employee ID</span>
             </button>
             <button type="button" class="tab-btn" id="tabSso" onclick="switchLoginTab('sso')">
-              <i class="fa-solid fa-key me-1"></i> SSO
+              <i class="fa-solid fa-key" aria-hidden="true"></i>
+              <span>SSO</span>
             </button>
           </div>
 
           <!-- Login Form -->
           <form id="loginForm" onsubmit="handleLoginSubmit(event)" novalidate>
             <!-- Email / ID Input -->
-            <div class="form-field">
+            <div class="form-field animate-item delay-4">
               <label for="userIdentifier" class="form-label-custom" id="identifierLabel"
                 >Work Email</label
               >
@@ -229,180 +294,200 @@
                 <input
                   type="email"
                   id="userIdentifier"
+                  name="username"
+                  autocomplete="email"
+                  spellcheck="false"
                   class="form-input-custom"
                   placeholder="name@nexusost.com"
                   required
                 />
-                <i class="fa-regular fa-envelope form-input-icon" id="identifierIcon"></i>
+                <i class="fa-regular fa-envelope form-input-icon" id="identifierIcon" aria-hidden="true"></i>
               </div>
             </div>
 
             <!-- Password Input -->
-            <div class="form-field" id="passwordGroup">
+            <div class="form-field animate-item delay-5" id="passwordGroup">
               <label for="userPassword" class="form-label-custom">Password</label>
               <div class="form-input-wrapper">
                 <input
                   type="password"
                   id="userPassword"
+                  name="password"
+                  autocomplete="current-password"
                   class="form-input-custom"
                   placeholder="••••••••••••"
                   required
                 />
-                <i class="fa-solid fa-lock form-input-icon"></i>
+                <i class="fa-solid fa-lock form-input-icon" aria-hidden="true"></i>
                 <button
                   type="button"
                   class="toggle-pwd"
                   onclick="togglePasswordVisibility('userPassword', 'pwdEyeIcon')"
                   title="Toggle Password Visibility"
+                  aria-label="Show password"
                 >
-                  <i class="fa-regular fa-eye" id="pwdEyeIcon"></i>
+                  <i class="fa-regular fa-eye" id="pwdEyeIcon" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
 
             <!-- Remember Me & Forgot Password Row -->
-            <div class="d-flex align-items-center justify-content-between mb-4 small">
-              <label
-                class="d-flex align-items-center gap-2 cursor-pointer text-muted font-weight-medium"
-              >
+            <div class="auth-form-options d-flex align-items-center justify-content-between small animate-item delay-6">
+              <label class="d-flex align-items-center gap-2 cursor-pointer text-muted font-weight-medium">
                 <input type="checkbox" id="rememberMe" checked class="form-check-input mt-0" />
                 <span>Keep me signed in</span>
               </label>
-              <a
-                href="#"
-                class="text-primary fw-bold text-decoration-none"
+              <button
+                type="button"
+                class="btn btn-link p-0 forgot-pwd-btn fw-bold text-decoration-none"
                 data-bs-toggle="modal"
                 data-bs-target="#forgotPasswordModal"
                 onclick="openForgotPasswordModal()"
               >
                 Forgot password?
-              </a>
+              </button>
             </div>
 
             <!-- Submit CTA Button -->
-            <button
-              type="submit"
-              class="btn btn-pastel-purple w-100 py-2.5 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
-              id="loginSubmitBtn"
-            >
-              Sign In to Dashboard <i class="fa-solid fa-arrow-right text-xs"></i>
-            </button>
+            <div class="animate-item delay-7">
+              <button
+                type="submit"
+                class="btn btn-auth-submit w-100 py-2 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2"
+                id="loginSubmitBtn"
+              >
+                Sign In to Dashboard <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
           </form>
 
           <!-- SSO Divider -->
-          <div class="auth-divider">
+          <div class="auth-divider animate-item delay-8">
             <span>or sign in with</span>
           </div>
 
           <!-- Social / Enterprise SSO Grid -->
-          <div class="sso-grid">
+          <div class="sso-grid animate-item delay-9">
             <button type="button" class="sso-btn" onclick="simulateSSOLogin('Microsoft 365')">
-              <i class="fa-brands fa-microsoft text-primary"></i>
+              <i class="fa-brands fa-microsoft text-primary" aria-hidden="true"></i>
               <span>Microsoft</span>
             </button>
-            <button
-              type="button"
-              class="sso-btn"
-              onclick="simulateSSOLogin('Google Workspace')"
-            >
-              <i class="fa-brands fa-google text-danger"></i>
+            <button type="button" class="sso-btn" onclick="simulateSSOLogin('Google Workspace')">
+              <i class="fa-brands fa-google text-danger" aria-hidden="true"></i>
               <span>Google</span>
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </main>
 
     <!-- 3-Step Password Reset OTP Wizard Modal -->
     <div
-      class="modal fade"
+      class="modal fade auth-modal"
       id="forgotPasswordModal"
       tabindex="-1"
       aria-labelledby="forgotPasswordModalLabel"
       aria-hidden="true"
     >
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg" style="border-radius: 1.25rem">
-          <div class="modal-header border-0 pb-0">
-            <div class="d-flex align-items-center gap-2">
-              <span class="badge-soft badge-purple p-2 rounded-circle">
-                <i class="fa-solid fa-key"></i>
+        <div class="modal-content border-0 shadow-lg">
+          <div class="modal-header border-0 px-4 pt-4 pb-3 position-relative d-flex align-items-center justify-content-between z-1">
+            <div class="d-flex align-items-center gap-3">
+              <span class="forgot-header-icon">
+                <i class="fa-solid fa-key" aria-hidden="true"></i>
               </span>
-              <h5 class="modal-title font-weight-bold mb-0" id="forgotPasswordModalLabel">
+              <h5 class="modal-title fw-bold mb-0" id="forgotPasswordModalLabel">
                 Reset Password
               </h5>
             </div>
             <button
               type="button"
-              class="btn-close"
+              class="custom-btn-close ms-1"
               data-bs-dismiss="modal"
               aria-label="Close"
-            ></button>
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
           </div>
 
-          <div class="modal-body p-4">
+          <div class="p-4 pt-3">
             <!-- Step Wizard Progress Indicator Bar -->
             <div class="wizard-progress">
-              <div class="wizard-step-dot active" id="resetStepDot1">1</div>
+              <div class="wizard-step active" id="resetStepWrap1">
+                <div class="wizard-step-dot active" id="resetStepDot1">1</div>
+                <span class="wizard-step-label">Email</span>
+              </div>
+
               <div class="wizard-step-line" id="resetStepLine1"></div>
-              <div class="wizard-step-dot" id="resetStepDot2">2</div>
+
+              <div class="wizard-step" id="resetStepWrap2">
+                <div class="wizard-step-dot" id="resetStepDot2">2</div>
+                <span class="wizard-step-label">OTP</span>
+              </div>
+
               <div class="wizard-step-line" id="resetStepLine2"></div>
-              <div class="wizard-step-dot" id="resetStepDot3">3</div>
+
+              <div class="wizard-step" id="resetStepWrap3">
+                <div class="wizard-step-dot" id="resetStepDot3">3</div>
+                <span class="wizard-step-label">Password</span>
+              </div>
             </div>
 
             <!-- STEP 1: ENTER EMAIL -->
-            <div id="forgotStep1">
+            <div id="forgotStep1" class="wizard-step-pane">
               <p class="text-muted small mb-3">
                 Enter your registered work email address. We will send a 6-digit OTP verification
                 code to your inbox.
               </p>
               <form id="forgotEmailForm" onsubmit="handleForgotEmailSubmit(event)">
                 <div class="mb-3">
-                  <label for="resetEmail" class="form-label small fw-bold">Work Email</label>
-                  <div class="input-group custom-input-group">
-                    <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                  <label for="resetEmail" class="form-label-custom">Work Email</label>
+                  <div class="form-input-wrapper">
                     <input
                       type="email"
                       id="resetEmail"
-                      class="form-control"
+                      class="form-input-custom"
                       placeholder="name@nexusost.com"
                       required
                     />
+                    <i class="fa-regular fa-envelope form-input-icon" aria-hidden="true"></i>
                   </div>
                 </div>
                 <button
                   type="submit"
-                  class="btn btn-pastel-purple w-100 py-2.5 rounded-3 fw-bold"
+                  class="btn btn-pastel-purple w-100 py-2 rounded-3 fw-bold"
                   id="sendOtpBtn"
                 >
-                  Send Verification Code <i class="fa-solid fa-paper-plane ms-1"></i>
+                  Send Verification Code <i class="fa-solid fa-paper-plane ms-1" aria-hidden="true"></i>
                 </button>
               </form>
             </div>
 
             <!-- STEP 2: ENTER OTP CODE -->
-            <div id="forgotStep2" class="d-none">
-              <p class="text-muted small mb-2">
-                We sent a 6-digit code to
-                <span id="otpTargetEmail" class="fw-bold text-primary"></span>.
-              </p>
+            <div id="forgotStep2" class="wizard-step-pane d-none">
+              <div class="otp-sent-banner mb-3">
+                <span class="text-muted small">We sent a 6-digit code to</span>
+                <span class="otp-email-pill">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  <span id="otpTargetEmail"></span>
+                </span>
+              </div>
 
-              <div class="mb-2">
-                <span class="small text-muted">Enter 6-digit OTP:</span>
+              <div class="mb-1 text-center">
+                <span class="small text-muted fw-medium">Enter 6-digit OTP</span>
               </div>
 
               <!-- OTP 6-Box Grid -->
               <form id="forgotOtpForm" onsubmit="handleOtpVerifySubmit(event)">
                 <div class="otp-grid">
-                  <input type="text" maxlength="1" class="otp-box" id="otp1" autocomplete="off" />
-                  <input type="text" maxlength="1" class="otp-box" id="otp2" autocomplete="off" />
-                  <input type="text" maxlength="1" class="otp-box" id="otp3" autocomplete="off" />
-                  <input type="text" maxlength="1" class="otp-box" id="otp4" autocomplete="off" />
-                  <input type="text" maxlength="1" class="otp-box" id="otp5" autocomplete="off" />
-                  <input type="text" maxlength="1" class="otp-box" id="otp6" autocomplete="off" />
+                  <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="one-time-code" class="otp-box" id="otp1" required />
+                  <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="one-time-code" class="otp-box" id="otp2" required />
+                  <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="one-time-code" class="otp-box" id="otp3" required />
+                  <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="one-time-code" class="otp-box" id="otp4" required />
+                  <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="one-time-code" class="otp-box" id="otp5" required />
+                  <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" autocomplete="one-time-code" class="otp-box" id="otp6" required />
                 </div>
 
-                <div class="d-flex align-items-center justify-content-between mb-3 text-xs">
+                <div class="d-flex align-items-center justify-content-between mb-3 small">
                   <span class="text-muted">Didn't receive code?</span>
                   <button
                     type="button"
@@ -410,136 +495,142 @@
                     id="resendOtpBtn"
                     onclick="resendOtpCode()"
                   >
-                    Resend in <span id="otpCountdown">45</span>s
+                    <span class="otp-countdown-pill">Resend in <span id="otpCountdown">45</span>s</span>
                   </button>
                 </div>
 
-                <div class="d-flex gap-2">
+                <div class="d-flex align-items-center gap-2">
                   <button
                     type="button"
-                    class="btn btn-light border px-3 py-2 rounded-3 small fw-bold"
+                    class="btn-wizard-back"
                     onclick="goToResetStep(1)"
+                    aria-label="Back"
                   >
-                    <i class="fa-solid fa-arrow-left"></i>
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                   </button>
                   <button
                     type="submit"
-                    class="btn btn-pastel-purple flex-grow-1 py-2.5 rounded-3 fw-bold"
+                    class="btn btn-pastel-purple flex-grow-1 py-2 rounded-3 fw-bold"
                     id="verifyOtpBtn"
                   >
-                    Verify Code <i class="fa-solid fa-check ms-1"></i>
+                    Verify Code <i class="fa-solid fa-check ms-1" aria-hidden="true"></i>
                   </button>
                 </div>
               </form>
             </div>
 
             <!-- STEP 3: CREATE NEW PASSWORD -->
-            <div id="forgotStep3" class="d-none">
+            <div id="forgotStep3" class="wizard-step-pane d-none">
               <p class="text-muted small mb-3">
                 Create a strong new password for your NexusOST account.
               </p>
               <form id="forgotNewPasswordForm" onsubmit="handleNewPasswordSubmit(event)">
                 <div class="mb-3">
-                  <label for="newResetPassword" class="form-label small fw-bold"
-                    >New Password</label
-                  >
+                  <label for="newResetPassword" class="form-label-custom">New Password</label>
                   <div class="form-input-wrapper">
                     <input
                       type="password"
                       id="newResetPassword"
+                      autocomplete="new-password"
                       class="form-input-custom"
                       placeholder="••••••••••••"
                       oninput="onPasswordInput(this.value)"
                       required
                     />
-                    <i class="fa-solid fa-lock form-input-icon"></i>
+                    <i class="fa-solid fa-lock form-input-icon" aria-hidden="true"></i>
                     <button
                       type="button"
                       class="toggle-pwd"
                       onclick="togglePasswordVisibility('newResetPassword', 'toggleNewPwdIcon')"
                       title="Toggle Password Visibility"
+                      aria-label="Show password"
                     >
-                      <i class="fa-regular fa-eye" id="toggleNewPwdIcon"></i>
+                      <i class="fa-regular fa-eye" id="toggleNewPwdIcon" aria-hidden="true"></i>
                     </button>
                   </div>
-                  <!-- Password Strength Meter -->
+
+                  <!-- Segmented Password Strength Meter -->
                   <div class="pwd-strength-wrapper">
-                    <div class="pwd-strength-bar">
-                      <div class="pwd-strength-fill" id="pwdStrengthFill"></div>
+                    <div class="pwd-strength-header">
+                      <span class="pwd-strength-caption">Strength</span>
+                      <span class="pwd-strength-label" id="pwdStrengthLabel"></span>
                     </div>
-                    <span class="pwd-strength-label" id="pwdStrengthLabel"
-                      >Enter password strength</span
-                    >
+                    <div class="pwd-strength-segments" id="pwdStrengthSegments">
+                      <div class="pwd-strength-segment"></div>
+                      <div class="pwd-strength-segment"></div>
+                      <div class="pwd-strength-segment"></div>
+                      <div class="pwd-strength-segment"></div>
+                    </div>
                   </div>
 
                   <!-- Password Requirements Validation Checklist -->
                   <div class="pwd-requirements-box" id="pwdRequirementsBox">
                     <div class="pwd-requirements-title">
                       <span>Password Requirements</span>
-                      <span class="pwd-req-count" id="pwdReqCount">0/5 met</span>
+                      <span class="pwd-req-count" id="pwdReqCount">0/6 met</span>
                     </div>
                     <div class="pwd-requirements-grid">
                       <div class="pwd-requirement-item" id="reqLength">
-                        <i class="fa-regular fa-circle req-icon" id="reqLengthIcon"></i>
+                        <i class="fa-regular fa-circle req-icon" id="reqLengthIcon" aria-hidden="true"></i>
                         <span>At least 8 characters</span>
                       </div>
+                      <div class="pwd-requirement-item" id="reqUnique">
+                        <i class="fa-regular fa-circle req-icon" id="reqUniqueIcon" aria-hidden="true"></i>
+                        <span>At least 5 unique chars</span>
+                      </div>
                       <div class="pwd-requirement-item" id="reqUpper">
-                        <i class="fa-regular fa-circle req-icon" id="reqUpperIcon"></i>
+                        <i class="fa-regular fa-circle req-icon" id="reqUpperIcon" aria-hidden="true"></i>
                         <span>Uppercase letter (A-Z)</span>
                       </div>
                       <div class="pwd-requirement-item" id="reqLower">
-                        <i class="fa-regular fa-circle req-icon" id="reqLowerIcon"></i>
+                        <i class="fa-regular fa-circle req-icon" id="reqLowerIcon" aria-hidden="true"></i>
                         <span>Lowercase letter (a-z)</span>
                       </div>
                       <div class="pwd-requirement-item" id="reqNumber">
-                        <i class="fa-regular fa-circle req-icon" id="reqNumberIcon"></i>
+                        <i class="fa-regular fa-circle req-icon" id="reqNumberIcon" aria-hidden="true"></i>
                         <span>Number (0-9)</span>
                       </div>
-                      <div class="pwd-requirement-item span-full" id="reqSpecial">
-                        <i class="fa-regular fa-circle req-icon" id="reqSpecialIcon"></i>
-                        <span>Special character (!@#$%^&*)</span>
+                      <div class="pwd-requirement-item" id="reqSpecial">
+                        <i class="fa-regular fa-circle req-icon" id="reqSpecialIcon" aria-hidden="true"></i>
+                        <span>Special character (!@#$%^&amp;*)</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div class="mb-3">
-                  <label for="confirmResetPassword" class="form-label small fw-bold"
-                    >Confirm Password</label
-                  >
+                  <label for="confirmResetPassword" class="form-label-custom">Confirm Password</label>
                   <div class="form-input-wrapper">
                     <input
                       type="password"
                       id="confirmResetPassword"
+                      autocomplete="new-password"
                       class="form-input-custom"
                       placeholder="••••••••••••"
                       oninput="onConfirmPasswordInput(this.value)"
                       required
                     />
-                    <i class="fa-solid fa-shield-halved form-input-icon"></i>
-                    <button
-                      type="button"
-                      class="toggle-pwd"
-                      onclick="togglePasswordVisibility('confirmResetPassword', 'toggleConfirmPwdIcon')"
-                      title="Toggle Password Visibility"
-                    >
-                      <i class="fa-regular fa-eye" id="toggleConfirmPwdIcon"></i>
-                    </button>
+                    <i class="fa-solid fa-shield-halved form-input-icon" aria-hidden="true"></i>
+                    <i
+                      class="fa-solid fa-circle-check pwd-match-icon d-none"
+                      id="pwdMatchIcon"
+                      aria-hidden="true"
+                    ></i>
                   </div>
                   <div class="text-danger small mt-1 d-none" id="pwdMismatchAlert">
-                    <i class="fa-solid fa-circle-exclamation me-1"></i>Passwords do not match!
+                    <i class="fa-solid fa-circle-exclamation me-1" aria-hidden="true"></i>Passwords do not match!
                   </div>
                   <div class="text-danger small mt-1 d-none" id="pwdIncompleteAlert">
-                    <i class="fa-solid fa-circle-exclamation me-1"></i>Please satisfy all password requirements above.
+                    <i class="fa-solid fa-circle-exclamation me-1" aria-hidden="true"></i>Please satisfy all password requirements above.
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  class="btn btn-pastel-purple w-100 py-2.5 rounded-3 fw-bold"
+                  class="btn btn-pastel-purple w-100 py-2 rounded-3 fw-bold"
                   id="updatePasswordBtn"
                 >
-                  Update Password & Sign In <i class="fa-solid fa-lock-open ms-1"></i>
+                  Update Password &amp; Sign In <i class="fa-solid fa-lock-open ms-1" aria-hidden="true"></i>
                 </button>
               </form>
             </div>
@@ -576,29 +667,40 @@
       };
 
       let currentTab = "email";
+      let currentResetStep = 1;
       let countdownTimer = null;
       let countdownSeconds = 45;
 
       // Theme toggle implementation synchronized with localStorage.getItem("nexus_theme")
       const themeBtn = document.getElementById("themeToggleBtn");
       const themeIcon = document.getElementById("themeToggleIcon");
+      const topicShowcase = document.getElementById("topicShowcase");
 
       function updateThemeUI() {
         const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-        if (currentTheme === "dark") {
-          themeIcon.className = "fa-regular fa-sun text-warning";
-        } else {
-          themeIcon.className = "fa-regular fa-moon";
+        const isDark = currentTheme === "dark";
+        if (themeIcon) {
+          themeIcon.className = isDark ? "fa-regular fa-sun" : "fa-regular fa-moon";
+        }
+        if (topicShowcase) {
+          topicShowcase.classList.toggle("is-dark", isDark);
+        }
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isDark ? "#121214" : "#f5f7fc");
         }
       }
 
-      themeBtn.addEventListener("click", function () {
-        const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", newTheme);
-        localStorage.setItem("nexus_theme", newTheme);
-        updateThemeUI();
-      });
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+          const newTheme = currentTheme === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", newTheme);
+          localStorage.setItem("nexus_theme", newTheme);
+          updateThemeUI();
+        });
+      }
 
       updateThemeUI();
 
@@ -606,6 +708,10 @@
       function fillDemoAccount(role) {
         const acc = DEMO_ACCOUNTS[role];
         if (!acc) return;
+
+        document.querySelectorAll(".demo-pill").forEach((pill) => {
+          pill.classList.toggle("active", pill.classList.contains(`demo-pill-${role}`));
+        });
 
         const identifierInput = document.getElementById("userIdentifier");
         const passwordInput = document.getElementById("userPassword");
@@ -617,7 +723,6 @@
         }
         passwordInput.value = acc.pwd;
 
-        // Visual flash effect on input
         identifierInput.style.borderColor = "var(--primary-color)";
         passwordInput.style.borderColor = "var(--primary-color)";
         setTimeout(() => {
@@ -642,18 +747,21 @@
           identifierLabel.textContent = "Employee ID";
           identifierInput.placeholder = "e.g. NEX-1001";
           identifierInput.type = "text";
-          identifierIcon.className = "fa-solid fa-id-card form-input-icon";
+          identifierInput.autocomplete = "username";
+          identifierIcon.className = "fa-regular fa-id-badge form-input-icon";
           pwdGroup.style.display = "block";
         } else if (tab === "sso") {
           identifierLabel.textContent = "Corporate SSO Email";
           identifierInput.placeholder = "username@company-sso.com";
           identifierInput.type = "email";
+          identifierInput.autocomplete = "email";
           identifierIcon.className = "fa-solid fa-key form-input-icon";
           pwdGroup.style.display = "none";
         } else {
           identifierLabel.textContent = "Work Email";
           identifierInput.placeholder = "name@nexusost.com";
           identifierInput.type = "email";
+          identifierInput.autocomplete = "email";
           identifierIcon.className = "fa-regular fa-envelope form-input-icon";
           pwdGroup.style.display = "block";
         }
@@ -664,16 +772,19 @@
         const pwdInput = document.getElementById(inputId);
         const pwdIcon = document.getElementById(iconId);
         if (!pwdInput || !pwdIcon) return;
+        const btn = pwdIcon.closest("button");
         if (pwdInput.type === "password") {
           pwdInput.type = "text";
           pwdIcon.className = "fa-regular fa-eye-slash";
+          if (btn) btn.setAttribute("aria-label", "Hide password");
         } else {
           pwdInput.type = "password";
           pwdIcon.className = "fa-regular fa-eye";
+          if (btn) btn.setAttribute("aria-label", "Show password");
         }
       }
 
-      // Toast Feedback (Disabled)
+      // Toast Feedback (Disabled on login page)
       function showToast(msg) {}
 
       // Handle Login Form Submit
@@ -682,7 +793,8 @@
         const submitBtn = document.getElementById("loginSubmitBtn");
 
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Authenticating...';
+        submitBtn.innerHTML =
+          '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Authenticating...';
 
         setTimeout(() => {
           window.location.href = "dashboard.html";
@@ -693,7 +805,7 @@
       function simulateSSOLogin(provider) {
         const submitBtn = document.getElementById("loginSubmitBtn");
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1"></i> Connecting to ${provider}...`;
+        submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Connecting to ${provider}...`;
         showToast(`Connecting to ${provider} SSO Provider...`);
 
         setTimeout(() => {
@@ -704,6 +816,7 @@
       /* 3-Step Password Reset Logic */
       function openForgotPasswordModal() {
         clearInterval(countdownTimer);
+        currentResetStep = 1;
         goToResetStep(1);
         const resetEmailInput = document.getElementById("resetEmail");
         const userEmailInput = document.getElementById("userIdentifier");
@@ -719,26 +832,42 @@
         if (mismatchAlert) mismatchAlert.classList.add("d-none");
         const incompleteAlert = document.getElementById("pwdIncompleteAlert");
         if (incompleteAlert) incompleteAlert.classList.add("d-none");
+        const matchIcon = document.getElementById("pwdMatchIcon");
+        if (matchIcon) matchIcon.classList.add("d-none");
       }
 
       function goToResetStep(step) {
-        document.getElementById("forgotStep1").classList.toggle("d-none", step !== 1);
-        document.getElementById("forgotStep2").classList.toggle("d-none", step !== 2);
-        document.getElementById("forgotStep3").classList.toggle("d-none", step !== 3);
+        const isBackward = step < currentResetStep;
+        currentResetStep = step;
 
-        const dot1 = document.getElementById("resetStepDot1");
-        const dot2 = document.getElementById("resetStepDot2");
-        const dot3 = document.getElementById("resetStepDot3");
+        [1, 2, 3].forEach((n) => {
+          const pane = document.getElementById(`forgotStep${n}`);
+          if (pane) {
+            pane.classList.toggle("d-none", n !== step);
+            pane.classList.toggle("slide-backward", isBackward && n === step);
+          }
+          const wrap = document.getElementById(`resetStepWrap${n}`);
+          const dot = document.getElementById(`resetStepDot${n}`);
+          if (wrap) {
+            wrap.classList.toggle("active", step === n);
+            wrap.classList.toggle("completed", step > n);
+          }
+          if (dot) {
+            dot.classList.toggle("active", step === n);
+            dot.classList.toggle("completed", step > n);
+            dot.innerHTML = step > n ? '<i class="fa-solid fa-check" aria-hidden="true"></i>' : String(n);
+          }
+        });
 
         const line1 = document.getElementById("resetStepLine1");
         const line2 = document.getElementById("resetStepLine2");
-
-        dot1.className = "wizard-step-dot " + (step === 1 ? "active" : "completed");
-        dot2.className = "wizard-step-dot " + (step === 2 ? "active" : step > 2 ? "completed" : "");
-        dot3.className = "wizard-step-dot " + (step === 3 ? "active" : "");
-
-        line1.className = "wizard-step-line " + (step >= 2 ? "active" : "");
-        line2.className = "wizard-step-line " + (step >= 3 ? "active" : "");
+        if (line1) {
+          line1.classList.toggle("active", step >= 2);
+          line1.classList.toggle("completed", step >= 3);
+        }
+        if (line2) {
+          line2.classList.toggle("active", step >= 3);
+        }
 
         if (step === 3) {
           const newPwdInput = document.getElementById("newResetPassword");
@@ -753,11 +882,13 @@
 
         const btn = document.getElementById("sendOtpBtn");
         btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Sending OTP Code...';
+        btn.innerHTML =
+          '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Sending OTP Code...';
 
         setTimeout(() => {
           btn.disabled = false;
-          btn.innerHTML = 'Send Verification Code <i class="fa-solid fa-paper-plane ms-1"></i>';
+          btn.innerHTML =
+            'Send Verification Code <i class="fa-solid fa-paper-plane ms-1" aria-hidden="true"></i>';
           goToResetStep(2);
           startOtpCountdown();
           setupOtpListeners();
@@ -805,7 +936,8 @@
         const resendBtn = document.getElementById("resendOtpBtn");
         if (resendBtn) {
           resendBtn.disabled = true;
-          resendBtn.innerHTML = 'Resend in <span id="otpCountdown">45</span>s';
+          resendBtn.innerHTML =
+            '<span class="otp-countdown-pill">Resend in <span id="otpCountdown">45</span>s</span>';
         }
 
         countdownTimer = setInterval(() => {
@@ -821,7 +953,8 @@
             const currentResendBtn = document.getElementById("resendOtpBtn");
             if (currentResendBtn) {
               currentResendBtn.disabled = false;
-              currentResendBtn.innerHTML = '<i class="fa-solid fa-rotate-right me-1"></i>Resend Code Now';
+              currentResendBtn.innerHTML =
+                '<i class="fa-solid fa-rotate-right me-1" aria-hidden="true"></i>Resend Code Now';
             }
           }
         }, 1000);
@@ -845,11 +978,12 @@
 
         const btn = document.getElementById("verifyOtpBtn");
         btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Verifying OTP...';
+        btn.innerHTML =
+          '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Verifying OTP...';
 
         setTimeout(() => {
           btn.disabled = false;
-          btn.innerHTML = 'Verify Code <i class="fa-solid fa-check ms-1"></i>';
+          btn.innerHTML = 'Verify Code <i class="fa-solid fa-check ms-1" aria-hidden="true"></i>';
           goToResetStep(3);
           document.getElementById("newResetPassword").focus();
         }, 800);
@@ -870,59 +1004,69 @@
       }
 
       function onPasswordInput(val) {
-        const fill = document.getElementById("pwdStrengthFill");
+        const segments = document.querySelectorAll("#pwdStrengthSegments .pwd-strength-segment");
         const label = document.getElementById("pwdStrengthLabel");
         const countLabel = document.getElementById("pwdReqCount");
 
         const hasLength = val.length >= 8;
+        const hasUnique = new Set(val).size >= 5;
         const hasUpper = /[A-Z]/.test(val);
         const hasLower = /[a-z]/.test(val);
         const hasNumber = /[0-9]/.test(val);
         const hasSpecial = /[^A-Za-z0-9]/.test(val);
 
         updateReqItem("reqLength", "reqLengthIcon", hasLength);
+        updateReqItem("reqUnique", "reqUniqueIcon", hasUnique);
         updateReqItem("reqUpper", "reqUpperIcon", hasUpper);
         updateReqItem("reqLower", "reqLowerIcon", hasLower);
         updateReqItem("reqNumber", "reqNumberIcon", hasNumber);
         updateReqItem("reqSpecial", "reqSpecialIcon", hasSpecial);
 
-        const metCount = (hasLength ? 1 : 0) + (hasUpper ? 1 : 0) + (hasLower ? 1 : 0) + (hasNumber ? 1 : 0) + (hasSpecial ? 1 : 0);
+        const metCount =
+          (hasLength ? 1 : 0) +
+          (hasUnique ? 1 : 0) +
+          (hasUpper ? 1 : 0) +
+          (hasLower ? 1 : 0) +
+          (hasNumber ? 1 : 0) +
+          (hasSpecial ? 1 : 0);
 
         if (countLabel) {
-          countLabel.textContent = `${metCount}/5 met`;
-          countLabel.style.color = metCount === 5 ? "#10b981" : "";
+          countLabel.textContent = `${metCount}/6 met`;
+          countLabel.style.color = metCount === 6 ? "#10b981" : "";
         }
 
+        let activeSegs = 0;
+        let color = "";
+        let text = "";
+
         if (val.length === 0) {
-          fill.style.width = "0%";
-          fill.style.backgroundColor = "transparent";
-          label.textContent = "Enter password strength";
-          label.style.color = "";
-        } else if (metCount <= 1) {
-          fill.style.width = "20%";
-          fill.style.backgroundColor = "#ef4444";
-          label.textContent = "Very Weak Password";
-          label.style.color = "#ef4444";
-        } else if (metCount === 2) {
-          fill.style.width = "40%";
-          fill.style.backgroundColor = "#f97316";
-          label.textContent = "Weak Password";
-          label.style.color = "#f97316";
-        } else if (metCount === 3) {
-          fill.style.width = "60%";
-          fill.style.backgroundColor = "#f59e0b";
-          label.textContent = "Fair Password";
-          label.style.color = "#f59e0b";
-        } else if (metCount === 4) {
-          fill.style.width = "80%";
-          fill.style.backgroundColor = "#3b82f6";
-          label.textContent = "Good Password";
-          label.style.color = "#3b82f6";
+          activeSegs = 0;
+          text = "";
+        } else if (metCount <= 2) {
+          activeSegs = 1;
+          color = "#ef4444";
+          text = "Weak";
+        } else if (metCount <= 4) {
+          activeSegs = 2;
+          color = "#f59e0b";
+          text = "Fair";
+        } else if (metCount === 5) {
+          activeSegs = 3;
+          color = "#3b82f6";
+          text = "Good";
         } else {
-          fill.style.width = "100%";
-          fill.style.backgroundColor = "#10b981";
-          label.textContent = "Strong Password!";
-          label.style.color = "#10b981";
+          activeSegs = 4;
+          color = "#10b981";
+          text = "Strong";
+        }
+
+        segments.forEach((seg, idx) => {
+          seg.style.backgroundColor = idx < activeSegs ? color : "";
+        });
+
+        if (label) {
+          label.textContent = text;
+          label.style.color = color;
         }
 
         const confirmInput = document.getElementById("confirmResetPassword");
@@ -931,7 +1075,7 @@
         }
 
         const incompleteAlert = document.getElementById("pwdIncompleteAlert");
-        if (incompleteAlert && metCount === 5) {
+        if (incompleteAlert && metCount === 6) {
           incompleteAlert.classList.add("d-none");
         }
       }
@@ -939,12 +1083,15 @@
       function onConfirmPasswordInput(val) {
         const pwd = document.getElementById("newResetPassword")?.value || "";
         const mismatchAlert = document.getElementById("pwdMismatchAlert");
+        const matchIcon = document.getElementById("pwdMatchIcon");
+        const isMatch = Boolean(val && pwd && val === pwd);
+        const isMismatch = Boolean(val && pwd && val !== pwd);
+
         if (mismatchAlert) {
-          if (val && pwd && val !== pwd) {
-            mismatchAlert.classList.remove("d-none");
-          } else {
-            mismatchAlert.classList.add("d-none");
-          }
+          mismatchAlert.classList.toggle("d-none", !isMismatch);
+        }
+        if (matchIcon) {
+          matchIcon.classList.toggle("d-none", !isMatch);
         }
       }
 
@@ -956,12 +1103,13 @@
         const incompleteAlert = document.getElementById("pwdIncompleteAlert");
 
         const hasLength = pwd.length >= 8;
+        const hasUnique = new Set(pwd).size >= 5;
         const hasUpper = /[A-Z]/.test(pwd);
         const hasLower = /[a-z]/.test(pwd);
         const hasNumber = /[0-9]/.test(pwd);
         const hasSpecial = /[^A-Za-z0-9]/.test(pwd);
 
-        if (!hasLength || !hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+        if (!hasLength || !hasUnique || !hasUpper || !hasLower || !hasNumber || !hasSpecial) {
           if (incompleteAlert) incompleteAlert.classList.remove("d-none");
           document.getElementById("newResetPassword").focus();
           return;
@@ -977,11 +1125,13 @@
 
         const btn = document.getElementById("updatePasswordBtn");
         btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Updating Password...';
+        btn.innerHTML =
+          '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Updating Password...';
 
         setTimeout(() => {
           btn.disabled = false;
-          btn.innerHTML = 'Update Password & Sign In <i class="fa-solid fa-lock-open ms-1"></i>';
+          btn.innerHTML =
+            'Update Password &amp; Sign In <i class="fa-solid fa-lock-open ms-1" aria-hidden="true"></i>';
 
           const userPwdInput = document.getElementById("userPassword");
           if (userPwdInput) userPwdInput.value = pwd;

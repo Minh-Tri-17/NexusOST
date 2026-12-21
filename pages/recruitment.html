@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fc" />
     <script>
       (function () {
         try {
@@ -10,8 +11,14 @@
             document.documentElement.classList.add("sidebar-collapsed");
           }
           var theme = localStorage.getItem("nexus_theme");
-          if (theme) {
+          if (theme === "dark") {
             document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "dark";
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute("content", "#121214");
+          } else {
+            if (theme) document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "light";
           }
         } catch (e) {}
       })();
@@ -39,31 +46,41 @@
 
   </head>
   <body>
+    <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <div class="app-wrapper">
       <!-- Sidebar -->
       <aside class="app-sidebar">
         <div class="sidebar-header">
           <img src="../assets/logo.png" alt="Nexus Logo" class="brand-logo-img" />
-          <div>
-            <h1 class="brand-title">Nexus</h1>
-            <div class="brand-subtitle">Human Resource & Sales</div>
+          <div class="sidebar-brand-info min-w-0 flex-grow-1">
+            <h1 class="brand-title text-truncate" title="Nexus">Nexus</h1>
+            <div class="brand-subtitle text-truncate" title="Human Resource & Sales">
+              Human Resource &amp; Sales
+            </div>
           </div>
+          <button
+            type="button"
+            class="sidebar-mobile-close d-lg-none"
+            aria-label="Close navigation menu"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
 
         <nav class="sidebar-nav">
-          <a href="dashboard.html" class="nav-link">
+          <a href="dashboard.html" class="nav-link" title="Dashboard">
             <i class="fa-solid fa-house"></i>
             <span>Dashboard</span>
           </a>
-          <a href="employees.html" class="nav-link">
+          <a href="employees.html" class="nav-link" title="Employees">
             <i class="fa-solid fa-user-group"></i>
             <span>Employees</span>
           </a>
-          <a href="recruitment.html" class="nav-link active">
+          <a href="recruitment.html" class="nav-link active" title="Recruitment">
             <i class="fa-solid fa-user-plus"></i>
             <span>Recruitment</span>
           </a>
-          <a href="leave-request.html" class="nav-link">
+          <a href="leave-request.html" class="nav-link" title="Leave Management">
             <i class="fa-solid fa-calendar-minus"></i>
             <span>Leave Management</span>
           </a>
@@ -98,7 +115,7 @@
               </div>
             </div>
           </div>
-          <a href="settings.html" class="nav-link">
+          <a href="settings.html" class="nav-link" title="Settings">
             <i class="fa-solid fa-gear"></i>
             <span>Settings</span>
           </a>
@@ -127,7 +144,7 @@
       </aside>
 
       <!-- Main Content Area -->
-      <main class="app-main">
+      <main class="app-main" id="main-content" tabindex="-1">
         <!-- Top Navbar -->
         <header class="app-topbar">
           <div class="d-flex align-items-center gap-3">
@@ -138,10 +155,12 @@
             >
               <i class="fa-solid fa-bars"></i>
             </button>
-            <div class="topbar-search-box d-none d-sm-block">
+            <div class="topbar-search-box d-none d-sm-block position-relative">
               <i class="fa-solid fa-magnifying-glass"></i>
               <input
-                type="text"
+                type="search"
+                name="topbarSearch"
+                aria-label="Global search"
                 id="topbarSearchInput"
                 placeholder="Search employees, sales deals, reports..."
               />
@@ -157,6 +176,7 @@
                   type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  aria-label="Select language"
                   title="Language / Ngôn ngữ"
                 >
                   <i class="fa-solid fa-language"></i>
@@ -169,49 +189,49 @@
                   </li>
                   <li><hr class="dropdown-divider my-1" /></li>
                   <li>
-                    <a class="dropdown-item active" href="javascript:void(0)" data-lang="vi">
+                    <button type="button" class="dropdown-item active" data-lang="vi">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-vn.png" alt="Tiếng Việt" class="lang-flag" />
+                        <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Tiếng Việt</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="en">
+                    <button type="button" class="dropdown-item" data-lang="en">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-us.png" alt="English" class="lang-flag" />
+                        <img src="../assets/flag-us.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">English</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="jp">
+                    <button type="button" class="dropdown-item" data-lang="jp">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-jp.png" alt="日本語" class="lang-flag" />
+                        <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">日本語</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="cn">
+                    <button type="button" class="dropdown-item" data-lang="cn">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-cn.png" alt="中文" class="lang-flag" />
+                        <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">中文</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="fr">
+                    <button type="button" class="dropdown-item" data-lang="fr">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-fr.png" alt="Français" class="lang-flag" />
+                        <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Français</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                 </ul>
               </div>
@@ -227,7 +247,9 @@
               <!-- Notifications Bell Dropdown -->
               <div class="dropdown d-inline-block notif-wrapper">
                 <button
-                  class="btn-icon-action"
+                  type="button"
+                  class="btn-icon-action has-unread"
+                  aria-label="Notifications"
                   id="notifBellBtn"
                   data-bs-toggle="dropdown"
                   data-bs-auto-close="outside"
@@ -235,7 +257,7 @@
                   title="Notifications"
                 >
                   <i class="fa-regular fa-bell"></i>
-                  <span class="badge-dot">3</span>
+                  <span class="badge-dot" aria-hidden="true">3</span>
                 </button>
 
                 <div
@@ -334,7 +356,8 @@
             </div>
 
             <div class="dropdown">
-              <div
+              <button
+                type="button"
                 class="user-profile-menu dropdown-toggle"
                 data-bs-toggle="dropdown"
                 data-bs-display="static"
@@ -344,24 +367,24 @@
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Tristan Nguyen Avatar"
-                    class="user-avatar-img"
+                    width="40" height="40" class="user-avatar-img"
                   />
                   <span class="avatar-status-online" title="Online"></span>
                 </div>
-                <div class="user-info-text d-none d-md-block">
+                <div class="user-info-text d-none d-md-block text-start">
                   <p class="user-name">Tristan Nguyen</p>
                   <p class="user-role">Administrator</p>
                 </div>
                 <i
                   class="fa-solid fa-chevron-down dropdown-chevron ms-1 text-muted"
                 ></i>
-              </div>
+              </button>
               <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
                 <li class="dropdown-header-info">
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Tristan Nguyen"
-                    class="header-avatar"
+                    width="38" height="38" class="header-avatar"
                   />
                   <div class="header-details">
                     <div class="header-name">Tristan Nguyen</div>
@@ -389,7 +412,7 @@
                 <li>
                   <a
                     class="dropdown-item dropdown-item-danger text-danger"
-                    href="dashboard.html"
+                    href="login.html"
                   >
                     <span class="dropdown-icon-box danger"
                       ><i class="fa-solid fa-right-from-bracket"></i
@@ -403,7 +426,7 @@
         </header>
 
         <!-- Page Content Container -->
-        <div class="page-container p-4">
+        <div class="page-container">
           <!-- Page Header -->
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
             <div>
@@ -415,22 +438,22 @@
           </div>
 
           <!-- Quick Stat Summary Cards Row (4 Cards Layout - Top-Right Pill & Bottom-Right Icon) -->
-          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+          <div class="row row-cols-2 row-cols-xl-4 g-2 g-md-3 mb-4">
             <!-- Card 1: Tổng Ứng Viên -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-teal">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">TỔNG ỨNG VIÊN</span>
-                  <h3 class="metric-pastel-val mb-1" id="statTotalApplied">348</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-users me-1 text-primary"></i>Hồ sơ tuyển dụng
-                  </div>
-                </div>
-                <div class="d-flex flex-column justify-content-between align-items-end flex-shrink-0">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">TỔNG ỨNG VIÊN</span>
                   <span class="metric-tag-pill">100% Pipeline</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="statTotalApplied">348</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-file-signature"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-users me-1 text-primary"></i>Hồ sơ tuyển dụng
                 </div>
               </div>
             </div>
@@ -438,18 +461,18 @@
             <!-- Card 2: Đang Đánh Giá -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-purple">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">ĐANG ĐÁNH GIÁ</span>
-                  <h3 class="metric-pastel-val mb-1" id="statInScreening">136</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-filter me-1 text-info"></i>Sơ tuyển & Test
-                  </div>
-                </div>
-                <div class="d-flex flex-column justify-content-between align-items-end flex-shrink-0">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">ĐANG ĐÁNH GIÁ</span>
                   <span class="metric-tag-pill">39.1% Active</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="statInScreening">136</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-user-check"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-filter me-1 text-info"></i>Sơ tuyển & Test
                 </div>
               </div>
             </div>
@@ -457,18 +480,18 @@
             <!-- Card 3: Phỏng Vấn -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-rose">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">PHỎNG VẤN</span>
-                  <h3 class="metric-pastel-val mb-1" id="statInterviewing">52</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-comments me-1 text-purple"></i>Đang phỏng vấn
-                  </div>
-                </div>
-                <div class="d-flex flex-column justify-content-between align-items-end flex-shrink-0">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">PHỎNG VẤN</span>
                   <span class="metric-tag-pill">14.9% Round</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="statInterviewing">52</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-calendar-day"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-comments me-1 text-purple"></i>Đang phỏng vấn
                 </div>
               </div>
             </div>
@@ -476,25 +499,25 @@
             <!-- Card 4: Đã Tuyển Dụng -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-orange">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">ĐÃ TUYỂN DỤNG</span>
-                  <h3 class="metric-pastel-val mb-1" id="statTotalHired">16</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-trophy me-1 text-success"></i>Đã nhận việc
-                  </div>
-                </div>
-                <div class="d-flex flex-column justify-content-between align-items-end flex-shrink-0">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">ĐÃ TUYỂN DỤNG</span>
                   <span class="metric-tag-pill">4.6% Conversion</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="statTotalHired">16</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-user-plus"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-trophy me-1 text-success"></i>Đã nhận việc
                 </div>
               </div>
             </div>
           </div>
 
           <!-- ApexGrid Card Wrapper -->
-          <div class="erp-card p-4 shadow-sm rounded-4">
+          <div class="erp-card shadow-sm rounded-4">
             <!-- Linear-Tier Unified Command Dock: Search, Smart Filter Toggle & Action Buttons -->
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border">
               <!-- Left Controls: Global Search, Filter Matrix Toggle -->
@@ -503,7 +526,8 @@
                 <div class="position-relative" style="min-width: 240px">
                   <i class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon"></i>
                   <input
-                    type="text"
+                    type="search"
+                    aria-label="Search candidates"
                     id="recruitmentSearchInput"
                     class="form-control form-control-sm ps-5 pe-3 rounded-3 filter-input"
                     placeholder="Search candidate, role, dept..."
@@ -528,11 +552,11 @@
               <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
                 <!-- View Toggle Group (Kanban Board vs List Table) -->
                 <div class="view-toggle-group" role="group" aria-label="View mode">
-                  <button class="view-toggle-btn active" id="kanbanViewBtn" title="Kanban Pipeline View">
+                  <button type="button" class="view-toggle-btn active" id="kanbanViewBtn" title="Kanban Pipeline View">
                     <i class="fa-solid fa-table-columns"></i>
                     <span class="d-none d-md-inline">Kanban</span>
                   </button>
-                  <button class="view-toggle-btn" id="listViewBtn" title="Table List View">
+                  <button type="button" class="view-toggle-btn" id="listViewBtn" title="Table List View">
                     <i class="fa-solid fa-list"></i>
                     <span class="d-none d-md-inline">List</span>
                   </button>
@@ -569,10 +593,10 @@
 
                 <!-- Data IO Group -->
                 <div class="d-flex align-items-center gap-2">
-                  <button class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="importCandBtn">
+                  <button type="button" class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="importCandBtn">
                     <i class="fa-solid fa-file-import"></i> Import
                   </button>
-                  <button class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="exportCandBtn">
+                  <button type="button" class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="exportCandBtn">
                     <i class="fa-solid fa-file-export"></i> Export
                   </button>
                 </div>
@@ -679,7 +703,47 @@
             <!-- ══════════════════════════
                  VIEW 1: KANBAN BOARD VIEW
             ══════════════════════════ -->
-            <div class="pipeline-board-container" id="recruitmentPipelineBoard">
+            <!-- Pipeline Stage Quick-Jump & Horizontal Scroll Controls -->
+            <div class="pipeline-nav-bar" role="region" aria-label="Pipeline stage navigation">
+              <div class="pipeline-stage-pills">
+                <button type="button" class="stage-jump-pill active" data-jump-stage="applied">
+                  <span class="column-dot dot-blue" aria-hidden="true"></span>
+                  <span class="stage-jump-label">Applied</span>
+                  <span class="stage-jump-count badge-blue">4</span>
+                </button>
+                <button type="button" class="stage-jump-pill" data-jump-stage="screening">
+                  <span class="column-dot dot-purple" aria-hidden="true"></span>
+                  <span class="stage-jump-label">Screening</span>
+                  <span class="stage-jump-count badge-purple">3</span>
+                </button>
+                <button type="button" class="stage-jump-pill" data-jump-stage="interview">
+                  <span class="column-dot dot-amber" aria-hidden="true"></span>
+                  <span class="stage-jump-label">Interview</span>
+                  <span class="stage-jump-count badge-amber">3</span>
+                </button>
+                <button type="button" class="stage-jump-pill" data-jump-stage="offer">
+                  <span class="column-dot dot-teal" aria-hidden="true"></span>
+                  <span class="stage-jump-label">Offer</span>
+                  <span class="stage-jump-count badge-teal">2</span>
+                </button>
+                <button type="button" class="stage-jump-pill" data-jump-stage="hired">
+                  <span class="column-dot dot-green" aria-hidden="true"></span>
+                  <span class="stage-jump-label">Hired</span>
+                  <span class="stage-jump-count badge-green">2</span>
+                </button>
+              </div>
+              <div class="pipeline-scroll-controls">
+                <button type="button" class="pipeline-scroll-btn" id="pipelineScrollLeftBtn" aria-label="Scroll pipeline left" title="Scroll left">
+                  <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="pipeline-scroll-btn" id="pipelineScrollRightBtn" aria-label="Scroll pipeline right" title="Scroll right">
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="pipeline-board-shell" id="recruitmentPipelineShell">
+              <div class="pipeline-board-container" id="recruitmentPipelineBoard">
               <!-- 1. APPLIED COLUMN -->
               <div class="pipeline-column column-applied" data-stage="applied">
                 <div class="column-header">
@@ -811,7 +875,7 @@
                  VIEW 2: CANDIDATE LIST TABLE VIEW (Hidden by default)
             ══════════════════════════ -->
             <div id="recruitmentListView" class="d-none">
-              <div class="table-responsive rounded-3">
+              <div class="table-responsive rounded-3 app-table-scroll">
                 <table class="app-list-table" id="recruitmentListTable">
                   <thead>
                     <tr>
@@ -1272,8 +1336,7 @@
 
               <!-- Right Zone: Page Control Buttons -->
               <div class="app-footer-right" role="navigation" aria-label="Pagination Navigation">
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="recruitmentFirstBtn"
                   disabled
                   title="First page"
@@ -1281,8 +1344,7 @@
                 >
                   <i class="fa-solid fa-angles-left"></i>
                 </button>
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="recruitmentPrevBtn"
                   disabled
                   title="Previous page"
@@ -1292,23 +1354,21 @@
                 </button>
 
                 <div class="d-flex align-items-center gap-1" id="recruitmentPageNumbersGroup">
-                  <button class="app-page-btn active" data-page="1">1</button>
-                  <button class="app-page-btn" data-page="2">2</button>
-                  <button class="app-page-btn" data-page="3">3</button>
+                  <button type="button" class="app-page-btn active" aria-current="page" data-page="1">1</button>
+                  <button type="button" class="app-page-btn" data-page="2">2</button>
+                  <button type="button" class="app-page-btn" data-page="3">3</button>
                   <span class="app-page-ellipsis">…</span>
-                  <button class="app-page-btn" data-page="21">21</button>
+                  <button type="button" class="app-page-btn" data-page="21">21</button>
                 </div>
 
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="recruitmentNextBtn"
                   title="Next page"
                   aria-label="Next page"
                 >
                   <i class="fa-solid fa-chevron-right"></i>
                 </button>
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="recruitmentLastBtn"
                   title="Last page"
                   aria-label="Last page"
@@ -1569,7 +1629,8 @@
     <div class="modal fade custom-modal" id="nexusAllNotifModal" tabindex="-1" aria-labelledby="nexusAllNotifModalTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
-          <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
+          <div class="notif-modal-shell">
+            <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
           <div class="modal-bg-glow"></div>
           <div class="modal-top-accent-bar"></div>
 
@@ -1615,10 +1676,10 @@
 
             <div class="d-flex align-items-center justify-content-between pt-3 pb-2 border-top border-light-subtle">
               <div class="text-muted fs-xs d-inline-flex align-items-center gap-2 flex-wrap" id="modalNotifStatusSummary">
-                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5" id="modalUnreadBadge">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1" id="modalUnreadBadge">
                   <i class="fa-solid fa-circle-dot me-1 fs-xs"></i><span id="modalUnreadCountText">3</span> chưa đọc
                 </span>
-                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5" id="modalReadBadge">
+                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1" id="modalReadBadge">
                   <i class="fa-solid fa-check me-1 fs-xs"></i><span id="modalReadCountText">2</span> đã đọc
                 </span>
               </div>
@@ -1642,7 +1703,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Nhân viên mới nhập học</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>10 phút trước</span>
@@ -1668,7 +1729,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Đơn xin nghỉ phép mới</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>30 phút trước</span>
@@ -1694,7 +1755,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Hợp đồng sắp hết hạn</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>1 giờ trước</span>
@@ -1780,6 +1841,7 @@
               </button>
             </div>
           </div>
+                  </div>
         </div>
       </div>
     </div>

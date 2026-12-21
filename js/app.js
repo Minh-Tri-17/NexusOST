@@ -157,6 +157,11 @@ function initMobileSidebarToggle() {
     });
   }
 
+  const mobileCloseBtn = document.querySelector(".sidebar-mobile-close");
+  if (mobileCloseBtn) {
+    mobileCloseBtn.addEventListener("click", closeMobileSidebar);
+  }
+
   // Event listener to close sidebar when clicking backdrop
   if (backdrop) {
     backdrop.addEventListener("click", closeMobileSidebar);
@@ -345,6 +350,7 @@ function updateNotifBellBadge(notifBtn) {
 
   if (notifBtn) {
     let badge = notifBtn.querySelector(".badge-dot");
+    notifBtn.classList.toggle("has-unread", unreadCount > 0);
 
     if (unreadCount > 0) {
       if (!badge) {
@@ -504,6 +510,8 @@ function showToast({
   const toastEl = document.createElement("div");
   toastEl.className = `toast-item toast-${toastType}`;
   toastEl.setAttribute("role", "alert");
+  toastEl.setAttribute("aria-live", "polite");
+  toastEl.setAttribute("aria-atomic", "true");
 
   toastEl.innerHTML = `
     <div class="toast-accent-bar"></div>
@@ -3446,3 +3454,46 @@ function initIsDeleteFilter() {
 
 window.initIsDeleteFilter = initIsDeleteFilter;
 
+
+/* ==========================================================================
+   Recruitment Pipeline Stage Jump & Scroll Controls (Synced from Angular)
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", function initPipelineNavBar() {
+  const board = document.getElementById("recruitmentPipelineBoard");
+  const shell = document.getElementById("recruitmentPipelineShell");
+  const leftBtn = document.getElementById("pipelineScrollLeftBtn");
+  const rightBtn = document.getElementById("pipelineScrollRightBtn");
+  const pills = document.querySelectorAll(".stage-jump-pill[data-jump-stage]");
+  if (!board) return;
+
+  function updateScrollState() {
+    const canLeft = board.scrollLeft > 4;
+    const canRight = board.scrollLeft + board.clientWidth < board.scrollWidth - 4;
+    if (shell) {
+      shell.classList.toggle("has-scroll-left", canLeft);
+      shell.classList.toggle("has-scroll-right", canRight);
+    }
+    if (leftBtn) leftBtn.disabled = !canLeft;
+    if (rightBtn) rightBtn.disabled = !canRight;
+  }
+
+  if (leftBtn) {
+    leftBtn.addEventListener("click", () => board.scrollBy({ left: -320, behavior: "smooth" }));
+  }
+  if (rightBtn) {
+    rightBtn.addEventListener("click", () => board.scrollBy({ left: 320, behavior: "smooth" }));
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const stage = pill.getAttribute("data-jump-stage");
+      pills.forEach((pEl) => pEl.classList.toggle("active", pEl === pill));
+      const col = board.querySelector(`.pipeline-column[data-stage="${stage}"]`);
+      if (col) col.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    });
+  });
+
+  board.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", updateScrollState);
+  updateScrollState();
+});

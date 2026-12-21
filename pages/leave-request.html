@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fc" />
     <script>
       (function () {
         try {
@@ -13,8 +14,14 @@
             document.documentElement.classList.add("sidebar-collapsed");
           }
           var theme = localStorage.getItem("nexus_theme");
-          if (theme) {
+          if (theme === "dark") {
             document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "dark";
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute("content", "#121214");
+          } else {
+            if (theme) document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "light";
           }
         } catch (e) {}
       })();
@@ -41,31 +48,41 @@
     />
   </head>
   <body>
+    <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <div class="app-wrapper">
       <!-- Sidebar -->
       <aside class="app-sidebar">
         <div class="sidebar-header">
           <img src="../assets/logo.png" alt="Nexus Logo" class="brand-logo-img" />
-          <div>
-            <h1 class="brand-title">Nexus</h1>
-            <div class="brand-subtitle">Human Resource & Sales</div>
+          <div class="sidebar-brand-info min-w-0 flex-grow-1">
+            <h1 class="brand-title text-truncate" title="Nexus">Nexus</h1>
+            <div class="brand-subtitle text-truncate" title="Human Resource & Sales">
+              Human Resource &amp; Sales
+            </div>
           </div>
+          <button
+            type="button"
+            class="sidebar-mobile-close d-lg-none"
+            aria-label="Close navigation menu"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
 
         <nav class="sidebar-nav">
-          <a href="dashboard.html" class="nav-link">
+          <a href="dashboard.html" class="nav-link" title="Dashboard">
             <i class="fa-solid fa-house"></i>
             <span>Dashboard</span>
           </a>
-          <a href="employees.html" class="nav-link">
+          <a href="employees.html" class="nav-link" title="Employees">
             <i class="fa-solid fa-user-group"></i>
             <span>Employees</span>
           </a>
-          <a href="recruitment.html" class="nav-link">
+          <a href="recruitment.html" class="nav-link" title="Recruitment">
             <i class="fa-solid fa-user-plus"></i>
             <span>Recruitment</span>
           </a>
-          <a href="leave-request.html" class="nav-link active">
+          <a href="leave-request.html" class="nav-link active" title="Leave Management">
             <i class="fa-solid fa-calendar-minus"></i>
             <span>Leave Management</span>
           </a>
@@ -100,7 +117,7 @@
               </div>
             </div>
           </div>
-          <a href="settings.html" class="nav-link">
+          <a href="settings.html" class="nav-link" title="Settings">
             <i class="fa-solid fa-gear"></i>
             <span>Settings</span>
           </a>
@@ -129,17 +146,19 @@
       </aside>
 
       <!-- Main Content Area -->
-      <main class="app-main">
+      <main class="app-main" id="main-content" tabindex="-1">
         <!-- Top Navbar -->
         <header class="app-topbar">
           <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-sm btn-light" id="sidebarToggleBtn" title="Toggle Sidebar">
+            <button type="button" class="btn btn-sm btn-light" id="sidebarToggleBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
               <i class="fa-solid fa-bars"></i>
             </button>
-            <div class="topbar-search-box d-none d-sm-block">
+            <div class="topbar-search-box d-none d-sm-block position-relative">
               <i class="fa-solid fa-magnifying-glass"></i>
               <input
-                type="text"
+                type="search"
+                name="topbarSearch"
+                aria-label="Global search"
                 id="topbarSearchInput"
                 placeholder="Search employees, sales deals, reports..."
               />
@@ -155,6 +174,7 @@
                   type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  aria-label="Select language"
                   title="Language / Ngôn ngữ"
                 >
                   <i class="fa-solid fa-language"></i>
@@ -167,61 +187,63 @@
                   </li>
                   <li><hr class="dropdown-divider my-1" /></li>
                   <li>
-                    <a class="dropdown-item active" href="javascript:void(0)" data-lang="vi">
+                    <button type="button" class="dropdown-item active" data-lang="vi">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-vn.png" alt="Tiếng Việt" class="lang-flag" />
+                        <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Tiếng Việt</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="en">
+                    <button type="button" class="dropdown-item" data-lang="en">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-us.png" alt="English" class="lang-flag" />
+                        <img src="../assets/flag-us.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">English</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="jp">
+                    <button type="button" class="dropdown-item" data-lang="jp">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-jp.png" alt="日本語" class="lang-flag" />
+                        <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">日本語</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="cn">
+                    <button type="button" class="dropdown-item" data-lang="cn">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-cn.png" alt="中文" class="lang-flag" />
+                        <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">中文</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="fr">
+                    <button type="button" class="dropdown-item" data-lang="fr">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-fr.png" alt="Français" class="lang-flag" />
+                        <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Français</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                 </ul>
               </div>
 
-              <button class="btn-icon-action" id="themeToggleBtn" title="Switch to Dark Mode">
+              <button type="button" class="btn-icon-action" id="themeToggleBtn" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
                 <i class="fa-regular fa-moon"></i>
               </button>
 
               <!-- Notifications Bell Dropdown -->
               <div class="dropdown d-inline-block notif-wrapper">
                 <button
-                  class="btn-icon-action"
+                  type="button"
+                  class="btn-icon-action has-unread"
+                  aria-label="Notifications"
                   id="notifBellBtn"
                   data-bs-toggle="dropdown"
                   data-bs-auto-close="outside"
@@ -229,7 +251,7 @@
                   title="Notifications"
                 >
                   <i class="fa-regular fa-bell"></i>
-                  <span class="badge-dot">3</span>
+                  <span class="badge-dot" aria-hidden="true">3</span>
                 </button>
 
                 <div
@@ -328,7 +350,8 @@
             </div>
 
             <div class="dropdown">
-              <div
+              <button
+                type="button"
                 class="user-profile-menu dropdown-toggle"
                 data-bs-toggle="dropdown"
                 data-bs-display="static"
@@ -338,22 +361,22 @@
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Tristan Nguyen Avatar"
-                    class="user-avatar-img"
+                    width="40" height="40" class="user-avatar-img"
                   />
                   <span class="avatar-status-online" title="Online"></span>
                 </div>
-                <div class="user-info-text d-none d-md-block">
+                <div class="user-info-text d-none d-md-block text-start">
                   <p class="user-name">Tristan Nguyen</p>
                   <p class="user-role">Administrator</p>
                 </div>
                 <i class="fa-solid fa-chevron-down dropdown-chevron ms-1 text-muted"></i>
-              </div>
+              </button>
               <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
                 <li class="dropdown-header-info">
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Tristan Nguyen"
-                    class="header-avatar"
+                    width="38" height="38" class="header-avatar"
                   />
                   <div class="header-details">
                     <div class="header-name">Tristan Nguyen</div>
@@ -375,7 +398,7 @@
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a class="dropdown-item dropdown-item-danger text-danger" href="dashboard.html">
+                  <a class="dropdown-item dropdown-item-danger text-danger" href="login.html">
                     <span class="dropdown-icon-box danger"
                       ><i class="fa-solid fa-right-from-bracket"></i
                     ></span>
@@ -388,7 +411,7 @@
         </header>
 
         <!-- Page Content Container -->
-        <div class="page-container p-4">
+        <div class="page-container">
           <!-- Page Header -->
           <div class="mb-4">
             <h2 class="h3 fw-bold text-dark mb-1">Leave Management</h2>
@@ -399,89 +422,83 @@
           </div>
 
           <!-- Quick Stat Summary Cards Row (4 Cards Layout) -->
-          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+          <div class="row row-cols-2 row-cols-xl-4 g-2 g-md-3 mb-4">
             <div class="col">
               <div class="metric-card-pastel card-pastel-blue">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">ON LEAVE TODAY</span>
-                  <h3 class="metric-pastel-val mb-1">3 Staff</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-user-clock text-primary me-1"></i>Emma, Olivia, Noah
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">ON LEAVE TODAY</span>
+                  <span class="metric-tag-pill">Today</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val">3 Staff</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-bed"></i>
                   </div>
                 </div>
-                <div
-                  class="d-flex flex-column justify-content-between align-items-end flex-shrink-0"
-                >
-                  <span class="metric-tag-pill">Today</span>
-                  <div class="metric-pastel-icon-floating"><i class="fa-solid fa-bed"></i></div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-user-clock text-primary me-1"></i>Emma, Olivia, Noah
                 </div>
               </div>
             </div>
 
             <div class="col">
               <div class="metric-card-pastel card-pastel-amber">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">PENDING APPROVALS</span>
-                  <h3 class="metric-pastel-val mb-1" id="pendingCountBadge">5 Requests</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-clock text-warning me-1"></i>Requires HR Review
-                  </div>
-                </div>
-                <div
-                  class="d-flex flex-column justify-content-between align-items-end flex-shrink-0"
-                >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">PENDING APPROVALS</span>
                   <span class="metric-tag-pill">Action Required</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="pendingCountBadge">5 Requests</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-hourglass-half"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-clock text-warning me-1"></i>Requires HR Review
                 </div>
               </div>
             </div>
 
             <div class="col">
               <div class="metric-card-pastel card-pastel-mint">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">APPROVED THIS MONTH</span>
-                  <h3 class="metric-pastel-val mb-1">18 Leaves</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-arrow-up text-success me-1"></i>+12% vs last month
-                  </div>
-                </div>
-                <div
-                  class="d-flex flex-column justify-content-between align-items-end flex-shrink-0"
-                >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">APPROVED THIS MONTH</span>
                   <span class="metric-tag-pill">May 2024</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val">18 Leaves</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-circle-check"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-arrow-up text-success me-1"></i>+12% vs last month
                 </div>
               </div>
             </div>
 
             <div class="col">
               <div class="metric-card-pastel card-pastel-purple">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">TEAM AVAILABILITY</span>
-                  <h3 class="metric-pastel-val mb-1">94.2%</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-shield-halved text-purple me-1"></i>Optimal workforce
-                    level
-                  </div>
-                </div>
-                <div
-                  class="d-flex flex-column justify-content-between align-items-end flex-shrink-0"
-                >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">TEAM AVAILABILITY</span>
                   <span class="metric-tag-pill">Normal</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val">94.2%</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-user-shield"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-shield-halved text-purple me-1"></i>Optimal workforce
+                    level
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Main ERP Card Wrapper -->
-          <div class="erp-card p-4 shadow-sm rounded-4">
+          <div class="erp-card shadow-sm rounded-4">
             <!-- Linear-Tier Unified Command Dock: Search, Smart Filter Toggle & Action Buttons -->
             <div
               class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border"
@@ -494,7 +511,8 @@
                     class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon"
                   ></i>
                   <input
-                    type="text"
+                    type="search"
+                    aria-label="Search leave requests"
                     id="leaveSearchInput"
                     class="form-control form-control-sm ps-5 pe-3 rounded-3 filter-input"
                     placeholder="Search name, ID, category..."
@@ -519,15 +537,13 @@
               <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
                 <!-- View Mode Toggle Group (Schedule vs List) -->
                 <div class="view-toggle-group" role="group" aria-label="View mode">
-                  <button
-                    class="view-toggle-btn active"
-                    id="scheduleViewBtn"
+                  <button type="button" class="view-toggle-btn active" id="scheduleViewBtn"
                     title="Schedule Planner View"
                   >
                     <i class="fa-solid fa-calendar-days"></i>
                     <span class="d-none d-md-inline">Schedule</span>
                   </button>
-                  <button class="view-toggle-btn" id="listViewBtn" title="List View">
+                  <button type="button" class="view-toggle-btn" id="listViewBtn" title="List View">
                     <i class="fa-solid fa-list"></i>
                     <span class="d-none d-md-inline">List</span>
                   </button>
@@ -538,21 +554,15 @@
 
                 <!-- Record CRUD Group -->
                 <div class="d-flex align-items-center gap-2">
-                  <button
-                    class="btn btn-sm btn-pastel-green d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
-                    id="addLeaveBtn"
+                  <button type="button" class="btn btn-sm btn-pastel-green d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="addLeaveBtn"
                   >
                     <i class="fa-solid fa-plus"></i> Create
                   </button>
-                  <button
-                    class="btn btn-sm btn-pastel-orange d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
-                    id="editLeaveBtn"
+                  <button type="button" class="btn btn-sm btn-pastel-orange d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="editLeaveBtn"
                   >
                     <i class="fa-solid fa-pen-to-square"></i> Edit
                   </button>
-                  <button
-                    class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
-                    id="deleteLeaveBtn"
+                  <button type="button" class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="deleteLeaveBtn"
                   >
                     <i class="fa-solid fa-trash-can"></i> Delete
                   </button>
@@ -563,15 +573,11 @@
 
                 <!-- Data IO Group -->
                 <div class="d-flex align-items-center gap-2">
-                  <button
-                    class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
-                    id="importLeaveBtn"
+                  <button type="button" class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="importLeaveBtn"
                   >
                     <i class="fa-solid fa-file-import"></i> Import
                   </button>
-                  <button
-                    class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
-                    id="exportLeaveBtn"
+                  <button type="button" class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="exportLeaveBtn"
                   >
                     <i class="fa-solid fa-file-export"></i> Export
                   </button>
@@ -690,6 +696,32 @@
             ══════════════════════════════════════════════════════════════ -->
             <div id="leaveScheduleView">
               <!-- Gantt / Timeline Scrollable Grid Table -->
+              <!-- Schedule Month Navigation Bar -->
+              <div class="schedule-nav-bar d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div class="d-flex flex-wrap align-items-center gap-2 schedule-nav-controls">
+                  <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-2 py-1" id="schedulePrevMonthBtn" title="Previous Month" aria-label="Previous Month">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <span class="schedule-month-label fw-bold text-capitalize px-2" id="scheduleMonthLabel">
+                    <i class="fa-regular fa-calendar text-primary me-1" aria-hidden="true"></i>
+                    May 2025
+                  </span>
+                  <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-2 py-1" id="scheduleNextMonthBtn" title="Next Month" aria-label="Next Month">
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-pastel-blue rounded-3 px-3 py-1" id="scheduleTodayBtn">
+                    Today
+                  </button>
+                </div>
+                <input
+                  type="month"
+                  class="form-control form-control-sm rounded-3 filter-input schedule-month-input cursor-pointer"
+                  id="scheduleMonthPicker"
+                  value="2025-05"
+                  aria-label="Select month"
+                />
+              </div>
+
               <div class="leave-planner-grid-wrapper mb-3">
                 <table class="leave-planner-table" id="leavePlannerTable">
                   <thead>
@@ -1532,8 +1564,7 @@
 
                 <!-- Right Zone: Pagination Controls -->
                 <div class="app-footer-right" role="navigation" aria-label="Schedule pagination navigation">
-                  <button
-                    class="app-page-btn"
+                  <button type="button" class="app-page-btn"
                     id="schedulePlannerFirstBtn"
                     disabled
                     title="First page"
@@ -1541,8 +1572,7 @@
                   >
                     <i class="fa-solid fa-angles-left"></i>
                   </button>
-                  <button
-                    class="app-page-btn"
+                  <button type="button" class="app-page-btn"
                     id="schedulePlannerPrevBtn"
                     disabled
                     title="Previous page"
@@ -1552,23 +1582,21 @@
                   </button>
 
                   <div class="d-flex align-items-center gap-1" id="schedulePlannerPageNumbersGroup">
-                    <button class="app-page-btn active" data-page="1">1</button>
-                    <button class="app-page-btn" data-page="2">2</button>
-                    <button class="app-page-btn" data-page="3">3</button>
+                    <button type="button" class="app-page-btn active" aria-current="page" data-page="1">1</button>
+                    <button type="button" class="app-page-btn" data-page="2">2</button>
+                    <button type="button" class="app-page-btn" data-page="3">3</button>
                     <span class="app-page-ellipsis">…</span>
-                    <button class="app-page-btn" data-page="21">21</button>
+                    <button type="button" class="app-page-btn" data-page="21">21</button>
                   </div>
 
-                  <button
-                    class="app-page-btn"
+                  <button type="button" class="app-page-btn"
                     id="schedulePlannerNextBtn"
                     title="Next page"
                     aria-label="Next page"
                   >
                     <i class="fa-solid fa-chevron-right"></i>
                   </button>
-                  <button
-                    class="app-page-btn"
+                  <button type="button" class="app-page-btn"
                     id="schedulePlannerLastBtn"
                     title="Last page"
                     aria-label="Last page"
@@ -1584,7 +1612,7 @@
                  VIEW 2: LIST VIEW (Hidden by Default)
             ══════════════════════════════════════════════════════════════ -->
             <div id="leaveListView" style="display: none">
-              <div class="table-responsive rounded-3">
+              <div class="table-responsive rounded-3 app-table-scroll">
                 <table class="app-list-table" id="leaveListTable">
                   <thead>
                     <tr>
@@ -2226,8 +2254,7 @@
 
                 <!-- Right Zone: Pagination Controls -->
                 <div class="app-footer-right" role="navigation" aria-label="Pagination Navigation">
-                  <button
-                    class="app-page-btn"
+                  <button type="button" class="app-page-btn"
                     id="leaveFirstBtn"
                     disabled
                     title="First page"
@@ -2235,8 +2262,7 @@
                   >
                     <i class="fa-solid fa-angles-left"></i>
                   </button>
-                  <button
-                    class="app-page-btn"
+                  <button type="button" class="app-page-btn"
                     id="leavePrevBtn"
                     disabled
                     title="Previous page"
@@ -2246,23 +2272,21 @@
                   </button>
 
                   <div class="d-flex align-items-center gap-1" id="leavePageNumbersGroup">
-                    <button class="app-page-btn active" data-page="1">1</button>
-                    <button class="app-page-btn" data-page="2">2</button>
-                    <button class="app-page-btn" data-page="3">3</button>
+                    <button type="button" class="app-page-btn active" aria-current="page" data-page="1">1</button>
+                    <button type="button" class="app-page-btn" data-page="2">2</button>
+                    <button type="button" class="app-page-btn" data-page="3">3</button>
                     <span class="app-page-ellipsis">…</span>
-                    <button class="app-page-btn" data-page="21">21</button>
+                    <button type="button" class="app-page-btn" data-page="21">21</button>
                   </div>
 
-                  <button
-                    class="app-page-btn"
+                  <button type="button" class="app-page-btn"
                     id="leaveNextBtn"
                     title="Next page"
                     aria-label="Next page"
                   >
                     <i class="fa-solid fa-chevron-right"></i>
                   </button>
-                  <button
-                    class="app-page-btn"
+                  <button type="button" class="app-page-btn"
                     id="leaveLastBtn"
                     title="Last page"
                     aria-label="Last page"
@@ -2282,7 +2306,8 @@
     <div class="modal fade custom-modal" id="nexusAllNotifModal" tabindex="-1" aria-labelledby="nexusAllNotifModalTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
-          <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
+          <div class="notif-modal-shell">
+            <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
           <div class="modal-bg-glow"></div>
           <div class="modal-top-accent-bar"></div>
 
@@ -2328,10 +2353,10 @@
 
             <div class="d-flex align-items-center justify-content-between pt-3 pb-2 border-top border-light-subtle">
               <div class="text-muted fs-xs d-inline-flex align-items-center gap-2 flex-wrap" id="modalNotifStatusSummary">
-                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5" id="modalUnreadBadge">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1" id="modalUnreadBadge">
                   <i class="fa-solid fa-circle-dot me-1 fs-xs"></i><span id="modalUnreadCountText">3</span> chưa đọc
                 </span>
-                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5" id="modalReadBadge">
+                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1" id="modalReadBadge">
                   <i class="fa-solid fa-check me-1 fs-xs"></i><span id="modalReadCountText">2</span> đã đọc
                 </span>
               </div>
@@ -2355,7 +2380,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Nhân viên mới nhập học</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>10 phút trước</span>
@@ -2381,7 +2406,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Đơn xin nghỉ phép mới</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>30 phút trước</span>
@@ -2407,7 +2432,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Hợp đồng sắp hết hạn</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>1 giờ trước</span>
@@ -2493,6 +2518,7 @@
               </button>
             </div>
           </div>
+                  </div>
         </div>
       </div>
     </div>

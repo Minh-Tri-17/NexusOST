@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fc" />
     <script>
       (function () {
         try {
@@ -10,8 +11,14 @@
             document.documentElement.classList.add("sidebar-collapsed");
           }
           var theme = localStorage.getItem("nexus_theme");
-          if (theme) {
+          if (theme === "dark") {
             document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "dark";
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute("content", "#121214");
+          } else {
+            if (theme) document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "light";
           }
         } catch (e) {}
       })();
@@ -38,31 +45,41 @@
     />
   </head>
   <body>
+    <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <div class="app-wrapper">
       <!-- Sidebar -->
       <aside class="app-sidebar">
         <div class="sidebar-header">
           <img src="../assets/logo.png" alt="Nexus Logo" class="brand-logo-img" />
-          <div>
-            <h1 class="brand-title">Nexus</h1>
-            <div class="brand-subtitle">Human Resource & Sales</div>
+          <div class="sidebar-brand-info min-w-0 flex-grow-1">
+            <h1 class="brand-title text-truncate" title="Nexus">Nexus</h1>
+            <div class="brand-subtitle text-truncate" title="Human Resource & Sales">
+              Human Resource &amp; Sales
+            </div>
           </div>
+          <button
+            type="button"
+            class="sidebar-mobile-close d-lg-none"
+            aria-label="Close navigation menu"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
 
         <nav class="sidebar-nav">
-          <a href="dashboard.html" class="nav-link">
+          <a href="dashboard.html" class="nav-link" title="Dashboard">
             <i class="fa-solid fa-house"></i>
             <span>Dashboard</span>
           </a>
-          <a href="employees.html" class="nav-link">
+          <a href="employees.html" class="nav-link" title="Employees">
             <i class="fa-solid fa-user-group"></i>
             <span>Employees</span>
           </a>
-          <a href="recruitment.html" class="nav-link">
+          <a href="recruitment.html" class="nav-link" title="Recruitment">
             <i class="fa-solid fa-user-plus"></i>
             <span>Recruitment</span>
           </a>
-          <a href="leave-request.html" class="nav-link">
+          <a href="leave-request.html" class="nav-link" title="Leave Management">
             <i class="fa-solid fa-calendar-minus"></i>
             <span>Leave Management</span>
           </a>
@@ -97,7 +114,7 @@
               </div>
             </div>
           </div>
-          <a href="settings.html" class="nav-link active">
+          <a href="settings.html" class="nav-link active" title="Settings">
             <i class="fa-solid fa-gear"></i>
             <span>Settings</span>
           </a>
@@ -126,17 +143,19 @@
       </aside>
 
       <!-- Main Content Area -->
-      <main class="app-main">
+      <main class="app-main" id="main-content" tabindex="-1">
         <!-- Top Navbar -->
         <header class="app-topbar">
           <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-sm btn-light" id="sidebarToggleBtn" title="Toggle Sidebar">
+            <button type="button" class="btn btn-sm btn-light" id="sidebarToggleBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
               <i class="fa-solid fa-bars"></i>
             </button>
-            <div class="topbar-search-box d-none d-sm-block">
+            <div class="topbar-search-box d-none d-sm-block position-relative">
               <i class="fa-solid fa-magnifying-glass"></i>
               <input
-                type="text"
+                type="search"
+                name="topbarSearch"
+                aria-label="Global search"
                 id="topbarSearchInput"
                 placeholder="Search settings, roles, integrations..."
               />
@@ -152,6 +171,7 @@
                   type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  aria-label="Select language"
                   title="Language / Ngôn ngữ"
                 >
                   <i class="fa-solid fa-language"></i>
@@ -164,61 +184,63 @@
                   </li>
                   <li><hr class="dropdown-divider my-1" /></li>
                   <li>
-                    <a class="dropdown-item active" href="javascript:void(0)" data-lang="vi">
+                    <button type="button" class="dropdown-item active" data-lang="vi">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-vn.png" alt="Tiếng Việt" class="lang-flag" />
+                        <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Tiếng Việt</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="en">
+                    <button type="button" class="dropdown-item" data-lang="en">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-us.png" alt="English" class="lang-flag" />
+                        <img src="../assets/flag-us.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">English</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="jp">
+                    <button type="button" class="dropdown-item" data-lang="jp">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-jp.png" alt="日本語" class="lang-flag" />
+                        <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">日本語</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="cn">
+                    <button type="button" class="dropdown-item" data-lang="cn">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-cn.png" alt="中文" class="lang-flag" />
+                        <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">中文</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="fr">
+                    <button type="button" class="dropdown-item" data-lang="fr">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-fr.png" alt="Français" class="lang-flag" />
+                        <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Français</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                 </ul>
               </div>
 
-              <button class="btn-icon-action" id="themeToggleBtn" title="Switch to Dark Mode">
+              <button type="button" class="btn-icon-action" id="themeToggleBtn" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
                 <i class="fa-regular fa-moon"></i>
               </button>
 
               <!-- Notifications Bell Dropdown -->
               <div class="dropdown d-inline-block notif-wrapper">
                 <button
-                  class="btn-icon-action"
+                  type="button"
+                  class="btn-icon-action has-unread"
+                  aria-label="Notifications"
                   id="notifBellBtn"
                   data-bs-toggle="dropdown"
                   data-bs-auto-close="outside"
@@ -226,7 +248,7 @@
                   title="Notifications"
                 >
                   <i class="fa-regular fa-bell"></i>
-                  <span class="badge-dot">3</span>
+                  <span class="badge-dot" aria-hidden="true">3</span>
                 </button>
 
                 <div
@@ -325,7 +347,8 @@
             </div>
 
             <div class="dropdown">
-              <div
+              <button
+                type="button"
                 class="user-profile-menu dropdown-toggle"
                 data-bs-toggle="dropdown"
                 data-bs-display="static"
@@ -335,22 +358,22 @@
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Spencer Admin Avatar"
-                    class="user-avatar-img"
+                    width="40" height="40" class="user-avatar-img"
                   />
                   <span class="avatar-status-online" title="Online"></span>
                 </div>
-                <div class="user-info-text d-none d-md-block">
+                <div class="user-info-text d-none d-md-block text-start">
                   <p class="user-name">Spencer</p>
                   <p class="user-role">Administrator</p>
                 </div>
                 <i class="fa-solid fa-chevron-down dropdown-chevron ms-1 text-muted"></i>
-              </div>
+              </button>
               <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
                 <li class="dropdown-header-info">
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Spencer Admin"
-                    class="header-avatar"
+                    width="38" height="38" class="header-avatar"
                   />
                   <div class="header-details">
                     <div class="header-name">Spencer</div>
@@ -372,7 +395,7 @@
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a class="dropdown-item dropdown-item-danger text-danger" href="dashboard.html">
+                  <a class="dropdown-item dropdown-item-danger text-danger" href="login.html">
                     <span class="dropdown-icon-box danger"
                       ><i class="fa-solid fa-right-from-bracket"></i
                     ></span>
@@ -398,9 +421,7 @@
               </p>
             </div>
             <div class="d-flex align-items-center gap-2">
-              <button
-                class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
-                id="resetDefaultsBtn"
+              <button type="button" class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs" id="resetDefaultsBtn"
               >
                 <i class="fa-solid fa-rotate-left"></i> Reset Defaults
               </button>
@@ -513,9 +534,9 @@
                   </div>
                   <button
                     type="button"
-                    class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 px-3.5 py-1.5 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-1.5 align-self-start align-self-md-center"
+                    class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 px-3 py-1 rounded-3 shadow-xs font-semibold d-inline-flex align-items-center gap-2 align-self-start align-self-md-center"
                   >
-                    <i class="fa-solid fa-gear"></i> Quick Preferences
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save Preferences
                   </button>
                 </div>
 
@@ -687,7 +708,7 @@
 
               <div class="row g-4">
                 <!-- Organization Profile Card (Left col-lg-7) -->
-                <div class="col-lg-7">
+                <div class="col-lg-6">
                   <div
                     class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between"
                   >
@@ -730,13 +751,13 @@
                         <div class="d-flex align-items-center gap-2 ms-auto">
                           <button
                             type="button"
-                            class="btn btn-sm btn-pastel-indigo px-3 py-1.5 rounded-3 extra-small font-semibold"
+                            class="btn btn-sm btn-pastel-indigo px-3 py-1 rounded-3 extra-small font-semibold"
                           >
                             <i class="fa-solid fa-cloud-arrow-up me-1"></i> Upload Logo
                           </button>
                           <button
                             type="button"
-                            class="btn btn-sm btn-pastel-slate px-2.5 py-1.5 rounded-3 extra-small"
+                            class="btn btn-sm btn-pastel-slate px-2 py-1 rounded-3 extra-small"
                           >
                             <i class="fa-solid fa-trash-can text-muted"></i>
                           </button>
@@ -833,7 +854,7 @@
                               ></span>
                               <select class="form-select custom-form-select">
                                 <option selected>English (US)</option>
-                                <option>Vietnamese (Tiáº¿ng Viá»‡t)</option>
+                                <option>Vietnamese (Tiếng Việt)</option>
                               </select>
                             </div>
                           </div>
@@ -851,16 +872,16 @@
                       >
                       <button
                         type="button"
-                        class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                        class="btn btn-sm btn-pastel-orange px-3 py-2 rounded-3 shadow-xs font-semibold"
                       >
-                        <i class="fa-solid fa-floppy-disk me-1.5"></i> Update Profile
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Update Profile
                       </button>
                     </div>
                   </div>
                 </div>
 
                 <!-- Admin Profile Card (Spencer) (Right col-lg-5) -->
-                <div class="col-lg-5">
+                <div class="col-lg-6">
                   <div
                     class="erp-card p-4 shadow-sm h-100 d-flex flex-column justify-content-between"
                   >
@@ -896,7 +917,7 @@
 
                         <!-- Editable Contact & Employee Information Form Inputs -->
                         <form id="inlineAdminProfileForm">
-                          <div class="row g-2.5">
+                          <div class="row g-3">
                             <!-- Full Name -->
                             <div class="col-md-6 mb-2">
                               <label class="form-label custom-form-label">
@@ -1047,9 +1068,9 @@
                       >
                       <button
                         type="button"
-                        class="btn btn-sm btn-pastel-orange px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                        class="btn btn-sm btn-pastel-orange px-3 py-2 rounded-3 shadow-xs font-semibold"
                       >
-                        <i class="fa-solid fa-floppy-disk me-1.5"></i> Update Profile
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Update Profile
                       </button>
                     </div>
                   </div>
@@ -1225,9 +1246,9 @@
                       <button
                         type="submit"
                         form="changePasswordForm"
-                        class="btn btn-sm btn-pastel-purple px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                        class="btn btn-sm btn-pastel-purple px-3 py-2 rounded-3 shadow-xs font-semibold"
                       >
-                        <i class="fa-solid fa-key me-1.5"></i> Update Password
+                        <i class="fa-solid fa-key me-1"></i> Update Password
                       </button>
                     </div>
                   </div>
@@ -1764,8 +1785,7 @@
                     role="navigation"
                     aria-label="Pagination Navigation"
                   >
-                    <button
-                      class="app-page-btn"
+                    <button type="button" class="app-page-btn"
                       id="rolesFirstBtn"
                       disabled
                       title="First page"
@@ -1773,8 +1793,7 @@
                     >
                       <i class="fa-solid fa-angles-left"></i>
                     </button>
-                    <button
-                      class="app-page-btn"
+                    <button type="button" class="app-page-btn"
                       id="rolesPrevBtn"
                       disabled
                       title="Previous page"
@@ -1784,23 +1803,21 @@
                     </button>
 
                     <div class="d-flex align-items-center gap-1" id="rolesPageNumbersGroup">
-                      <button class="app-page-btn app-page-btn--active" aria-current="page">1</button>
-                      <button class="app-page-btn" data-page="2">2</button>
-                      <button class="app-page-btn" data-page="3">3</button>
+                      <button type="button" class="app-page-btn app-page-btn--active" aria-current="page">1</button>
+                      <button type="button" class="app-page-btn" data-page="2">2</button>
+                      <button type="button" class="app-page-btn" data-page="3">3</button>
                       <span class="app-page-ellipsis">…</span>
-                      <button class="app-page-btn" data-page="21">21</button>
+                      <button type="button" class="app-page-btn" data-page="21">21</button>
                     </div>
 
-                    <button
-                      class="app-page-btn"
+                    <button type="button" class="app-page-btn"
                       id="rolesNextBtn"
                       title="Next page"
                       aria-label="Next page"
                     >
                       <i class="fa-solid fa-chevron-right"></i>
                     </button>
-                    <button
-                      class="app-page-btn"
+                    <button type="button" class="app-page-btn"
                       id="rolesLastBtn"
                       title="Last page"
                       aria-label="Last page"
@@ -1841,7 +1858,7 @@
                   </div>
                   <button
                     type="button"
-                    class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-3 shadow-xs font-semibold align-self-start align-self-md-center"
+                    class="btn btn-sm btn-pastel-indigo text-nowrap flex-shrink-0 d-inline-flex align-items-center gap-2 px-3 py-1 rounded-3 shadow-xs font-semibold align-self-start align-self-md-center"
                   >
                     <i class="fa-solid fa-sliders"></i> Quick Preferences
                   </button>
@@ -2395,8 +2412,7 @@
                         role="navigation"
                         aria-label="Notification templates pagination"
                       >
-                        <button
-                          class="app-page-btn"
+                        <button type="button" class="app-page-btn"
                           id="notifTplFirstBtn"
                           disabled
                           title="First page"
@@ -2404,8 +2420,7 @@
                         >
                           <i class="fa-solid fa-angles-left"></i>
                         </button>
-                        <button
-                          class="app-page-btn"
+                        <button type="button" class="app-page-btn"
                           id="notifTplPrevBtn"
                           disabled
                           title="Previous page"
@@ -2415,23 +2430,21 @@
                         </button>
 
                         <div class="d-flex align-items-center gap-1" id="notifTplPageNumbersGroup">
-                          <button class="app-page-btn app-page-btn--active" aria-current="page">1</button>
-                          <button class="app-page-btn" data-page="2">2</button>
-                          <button class="app-page-btn" data-page="3">3</button>
+                          <button type="button" class="app-page-btn app-page-btn--active" aria-current="page">1</button>
+                          <button type="button" class="app-page-btn" data-page="2">2</button>
+                          <button type="button" class="app-page-btn" data-page="3">3</button>
                           <span class="app-page-ellipsis">…</span>
-                          <button class="app-page-btn" data-page="21">21</button>
+                          <button type="button" class="app-page-btn" data-page="21">21</button>
                         </div>
 
-                        <button
-                          class="app-page-btn"
+                        <button type="button" class="app-page-btn"
                           id="notifTplNextBtn"
                           title="Next page"
                           aria-label="Next page"
                         >
                           <i class="fa-solid fa-chevron-right"></i>
                         </button>
-                        <button
-                          class="app-page-btn"
+                        <button type="button" class="app-page-btn"
                           id="notifTplLastBtn"
                           title="Last page"
                           aria-label="Last page"
@@ -2466,7 +2479,7 @@
                       <div class="d-flex flex-column gap-3">
                         <!-- History 1 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm">Leave Approval Alert</span>
@@ -2484,7 +2497,7 @@
 
                         <!-- History 2 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm">Payslip Ready Notice</span>
@@ -2502,7 +2515,7 @@
 
                         <!-- History 3 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm"
@@ -2522,7 +2535,7 @@
 
                         <!-- History 4 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm">Security Login Warning</span>
@@ -2540,7 +2553,7 @@
 
                         <!-- History 5 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm"
@@ -2566,7 +2579,7 @@
                         type="button"
                         class="btn btn-sm btn-pastel-slate w-100 rounded-3 extra-small font-semibold py-2"
                       >
-                        <i class="fa-solid fa-list me-1.5"></i> View Full Audit Log
+                        <i class="fa-solid fa-list me-1"></i> View Full Audit Log
                       </button>
                     </div>
                   </div>
@@ -2952,8 +2965,7 @@
                         role="navigation"
                         aria-label="Email templates pagination"
                       >
-                        <button
-                          class="app-page-btn"
+                        <button type="button" class="app-page-btn"
                           id="emailTplFirstBtn"
                           disabled
                           title="First page"
@@ -2961,8 +2973,7 @@
                         >
                           <i class="fa-solid fa-angles-left"></i>
                         </button>
-                        <button
-                          class="app-page-btn"
+                        <button type="button" class="app-page-btn"
                           id="emailTplPrevBtn"
                           disabled
                           title="Previous page"
@@ -2972,23 +2983,21 @@
                         </button>
 
                         <div class="d-flex align-items-center gap-1" id="emailTplPageNumbersGroup">
-                          <button class="app-page-btn app-page-btn--active" aria-current="page">1</button>
-                          <button class="app-page-btn" data-page="2">2</button>
-                          <button class="app-page-btn" data-page="3">3</button>
+                          <button type="button" class="app-page-btn app-page-btn--active" aria-current="page">1</button>
+                          <button type="button" class="app-page-btn" data-page="2">2</button>
+                          <button type="button" class="app-page-btn" data-page="3">3</button>
                           <span class="app-page-ellipsis">…</span>
-                          <button class="app-page-btn" data-page="21">21</button>
+                          <button type="button" class="app-page-btn" data-page="21">21</button>
                         </div>
 
-                        <button
-                          class="app-page-btn"
+                        <button type="button" class="app-page-btn"
                           id="emailTplNextBtn"
                           title="Next page"
                           aria-label="Next page"
                         >
                           <i class="fa-solid fa-chevron-right"></i>
                         </button>
-                        <button
-                          class="app-page-btn"
+                        <button type="button" class="app-page-btn"
                           id="emailTplLastBtn"
                           title="Last page"
                           aria-label="Last page"
@@ -3023,7 +3032,7 @@
                       <div class="d-flex flex-column gap-3">
                         <!-- History 1 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm">Welcome New Employee</span>
@@ -3041,7 +3050,7 @@
 
                         <!-- History 2 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm">Leave Approval Status</span>
@@ -3059,7 +3068,7 @@
 
                         <!-- History 3 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm"
@@ -3079,7 +3088,7 @@
 
                         <!-- History 4 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm">Password Security Reset</span>
@@ -3097,7 +3106,7 @@
 
                         <!-- History 5 -->
                         <div
-                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-1.5"
+                          class="p-3 rounded-3 border bg-body-tertiary shadow-xs d-flex flex-column gap-2"
                         >
                           <div class="d-flex align-items-center justify-content-between">
                             <span class="fw-bold text-dark style-sm">Expense Claim Approval</span>
@@ -3121,7 +3130,7 @@
                         type="button"
                         class="btn btn-sm btn-pastel-slate w-100 rounded-3 extra-small font-semibold py-2"
                       >
-                        <i class="fa-solid fa-envelope-open-text me-1.5"></i> View Mail Log Archive
+                        <i class="fa-solid fa-envelope-open-text me-1"></i> View Mail Log Archive
                       </button>
                     </div>
                   </div>
@@ -3297,7 +3306,7 @@
                           </div>
                           <div>
                             <button
-                              class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                              class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs font-semibold"
                               data-action-type="deactivate"
                             >
                               <i class="fa-solid fa-power-off"></i> Deactivate Portal
@@ -3316,7 +3325,7 @@
                           </div>
                           <div>
                             <button
-                              class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 shadow-xs font-semibold"
+                              class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs font-semibold"
                               data-action-type="reset"
                             >
                               <i class="fa-solid fa-trash-can"></i> Reset System
@@ -3338,7 +3347,8 @@
     <div class="modal fade custom-modal" id="nexusAllNotifModal" tabindex="-1" aria-labelledby="nexusAllNotifModalTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
-          <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
+          <div class="notif-modal-shell">
+            <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
           <div class="modal-bg-glow"></div>
           <div class="modal-top-accent-bar"></div>
 
@@ -3384,10 +3394,10 @@
 
             <div class="d-flex align-items-center justify-content-between pt-3 pb-2 border-top border-light-subtle">
               <div class="text-muted fs-xs d-inline-flex align-items-center gap-2 flex-wrap" id="modalNotifStatusSummary">
-                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5" id="modalUnreadBadge">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1" id="modalUnreadBadge">
                   <i class="fa-solid fa-circle-dot me-1 fs-xs"></i><span id="modalUnreadCountText">3</span> chưa đọc
                 </span>
-                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5" id="modalReadBadge">
+                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1" id="modalReadBadge">
                   <i class="fa-solid fa-check me-1 fs-xs"></i><span id="modalReadCountText">2</span> đã đọc
                 </span>
               </div>
@@ -3411,7 +3421,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Nhân viên mới nhập học</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>10 phút trước</span>
@@ -3437,7 +3447,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Đơn xin nghỉ phép mới</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>30 phút trước</span>
@@ -3463,7 +3473,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Hợp đồng sắp hết hạn</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>1 giờ trước</span>
@@ -3549,6 +3559,7 @@
               </button>
             </div>
           </div>
+                  </div>
         </div>
       </div>
     </div>

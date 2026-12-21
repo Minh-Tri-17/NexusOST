@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fc" />
     <script>
       (function () {
         try {
@@ -13,8 +14,14 @@
             document.documentElement.classList.add("sidebar-collapsed");
           }
           var theme = localStorage.getItem("nexus_theme");
-          if (theme) {
+          if (theme === "dark") {
             document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "dark";
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute("content", "#121214");
+          } else {
+            if (theme) document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "light";
           }
         } catch (e) {}
       })();
@@ -42,31 +49,41 @@
     />
   </head>
   <body>
+    <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <div class="app-wrapper">
       <!-- Sidebar -->
       <aside class="app-sidebar">
         <div class="sidebar-header">
           <img src="../assets/logo.png" alt="Nexus Logo" class="brand-logo-img" />
-          <div>
-            <h1 class="brand-title">Nexus</h1>
-            <div class="brand-subtitle">Human Resource & Sales</div>
+          <div class="sidebar-brand-info min-w-0 flex-grow-1">
+            <h1 class="brand-title text-truncate" title="Nexus">Nexus</h1>
+            <div class="brand-subtitle text-truncate" title="Human Resource & Sales">
+              Human Resource &amp; Sales
+            </div>
           </div>
+          <button
+            type="button"
+            class="sidebar-mobile-close d-lg-none"
+            aria-label="Close navigation menu"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
 
         <nav class="sidebar-nav">
-          <a href="dashboard.html" class="nav-link">
+          <a href="dashboard.html" class="nav-link" title="Dashboard">
             <i class="fa-solid fa-house"></i>
             <span>Dashboard</span>
           </a>
-          <a href="employees.html" class="nav-link">
+          <a href="employees.html" class="nav-link" title="Employees">
             <i class="fa-solid fa-user-group"></i>
             <span>Employees</span>
           </a>
-          <a href="recruitment.html" class="nav-link">
+          <a href="recruitment.html" class="nav-link" title="Recruitment">
             <i class="fa-solid fa-user-plus"></i>
             <span>Recruitment</span>
           </a>
-          <a href="leave-request.html" class="nav-link">
+          <a href="leave-request.html" class="nav-link" title="Leave Management">
             <i class="fa-solid fa-calendar-minus"></i>
             <span>Leave Management</span>
           </a>
@@ -101,7 +118,7 @@
               </div>
             </div>
           </div>
-          <a href="settings.html" class="nav-link">
+          <a href="settings.html" class="nav-link" title="Settings">
             <i class="fa-solid fa-gear"></i>
             <span>Settings</span>
           </a>
@@ -130,17 +147,19 @@
       </aside>
 
       <!-- Main Content Area -->
-      <main class="app-main">
+      <main class="app-main" id="main-content" tabindex="-1">
         <!-- Top Navbar -->
         <header class="app-topbar">
           <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-sm btn-light" id="sidebarToggleBtn" title="Toggle Sidebar">
+            <button type="button" class="btn btn-sm btn-light" id="sidebarToggleBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
               <i class="fa-solid fa-bars"></i>
             </button>
-            <div class="topbar-search-box d-none d-sm-block">
+            <div class="topbar-search-box d-none d-sm-block position-relative">
               <i class="fa-solid fa-magnifying-glass"></i>
               <input
-                type="text"
+                type="search"
+                name="topbarSearch"
+                aria-label="Global search"
                 id="topbarSearchInput"
                 placeholder="Search employees, sales deals, reports..."
               />
@@ -156,6 +175,7 @@
                   type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  aria-label="Select language"
                   title="Language / Ngôn ngữ"
                 >
                   <i class="fa-solid fa-language"></i>
@@ -168,61 +188,63 @@
                   </li>
                   <li><hr class="dropdown-divider my-1" /></li>
                   <li>
-                    <a class="dropdown-item active" href="javascript:void(0)" data-lang="vi">
+                    <button type="button" class="dropdown-item active" data-lang="vi">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-vn.png" alt="Tiếng Việt" class="lang-flag" />
+                        <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Tiếng Việt</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="en">
+                    <button type="button" class="dropdown-item" data-lang="en">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-us.png" alt="English" class="lang-flag" />
+                        <img src="../assets/flag-us.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">English</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="jp">
+                    <button type="button" class="dropdown-item" data-lang="jp">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-jp.png" alt="日本語" class="lang-flag" />
+                        <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">日本語</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="cn">
+                    <button type="button" class="dropdown-item" data-lang="cn">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-cn.png" alt="中文" class="lang-flag" />
+                        <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">中文</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="fr">
+                    <button type="button" class="dropdown-item" data-lang="fr">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-fr.png" alt="Français" class="lang-flag" />
+                        <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Français</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                 </ul>
               </div>
 
-              <button class="btn-icon-action" id="themeToggleBtn" title="Switch to Dark Mode">
+              <button type="button" class="btn-icon-action" id="themeToggleBtn" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
                 <i class="fa-regular fa-moon"></i>
               </button>
 
               <!-- Notifications Bell Dropdown -->
               <div class="dropdown d-inline-block notif-wrapper">
                 <button
-                  class="btn-icon-action"
+                  type="button"
+                  class="btn-icon-action has-unread"
+                  aria-label="Notifications"
                   id="notifBellBtn"
                   data-bs-toggle="dropdown"
                   data-bs-auto-close="outside"
@@ -230,7 +252,7 @@
                   title="Notifications"
                 >
                   <i class="fa-regular fa-bell"></i>
-                  <span class="badge-dot">3</span>
+                  <span class="badge-dot" aria-hidden="true">3</span>
                 </button>
 
                 <div
@@ -341,7 +363,8 @@
             </div>
 
             <div class="dropdown">
-              <div
+              <button
+                type="button"
                 class="user-profile-menu dropdown-toggle"
                 data-bs-toggle="dropdown"
                 data-bs-display="static"
@@ -351,22 +374,22 @@
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Tristan Nguyen Avatar"
-                    class="user-avatar-img"
+                    width="40" height="40" class="user-avatar-img"
                   />
                   <span class="avatar-status-online" title="Online"></span>
                 </div>
-                <div class="user-info-text d-none d-md-block">
+                <div class="user-info-text d-none d-md-block text-start">
                   <p class="user-name">Tristan Nguyen</p>
                   <p class="user-role">Administrator</p>
                 </div>
                 <i class="fa-solid fa-chevron-down dropdown-chevron ms-1 text-muted"></i>
-              </div>
+              </button>
               <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
                 <li class="dropdown-header-info">
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Tristan Nguyen"
-                    class="header-avatar"
+                    width="38" height="38" class="header-avatar"
                   />
                   <div class="header-details">
                     <div class="header-name">Tristan Nguyen</div>
@@ -388,7 +411,7 @@
                 </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
-                  <a class="dropdown-item dropdown-item-danger text-danger" href="dashboard.html">
+                  <a class="dropdown-item dropdown-item-danger text-danger" href="login.html">
                     <span class="dropdown-icon-box danger"
                       ><i class="fa-solid fa-right-from-bracket"></i
                     ></span>
@@ -401,7 +424,7 @@
         </header>
 
         <!-- Page Content Container -->
-        <div class="page-container p-4">
+        <div class="page-container">
           <!-- Page Header -->
           <div class="mb-4">
             <h2 class="h3 fw-bold text-dark mb-1">Country Management</h2>
@@ -412,24 +435,22 @@
           </div>
 
           <!-- Quick Stat Summary Cards Row (4 Cards Layout - Top-Right Pill & Bottom-Right Icon) -->
-          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+          <div class="row row-cols-2 row-cols-xl-4 g-2 g-md-3 mb-4">
             <!-- Card 1: Tổng Số Quốc Gia -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-purple">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">TỔNG QUỐC GIA</span>
-                  <h3 class="metric-pastel-val mb-1" id="statTotalCountries">120</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-layer-group me-1 text-primary"></i>Đồng bộ dữ liệu
-                  </div>
-                </div>
-                <div
-                  class="d-flex flex-column justify-content-between align-items-end flex-shrink-0"
-                >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">TỔNG QUỐC GIA</span>
                   <span class="metric-tag-pill">100% Global</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="statTotalCountries">120</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-earth-americas"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-layer-group me-1 text-primary"></i>Đồng bộ dữ liệu
                 </div>
               </div>
             </div>
@@ -437,20 +458,18 @@
             <!-- Card 2: Quốc Gia Hoạt Động -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-amber">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">HOẠT ĐỘNG</span>
-                  <h3 class="metric-pastel-val mb-1" id="statActiveMarkets">103</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-shield-halved me-1 text-success"></i>Tuân thủ vận hành
-                  </div>
-                </div>
-                <div
-                  class="d-flex flex-column justify-content-between align-items-end flex-shrink-0"
-                >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">HOẠT ĐỘNG</span>
                   <span class="metric-tag-pill">85.8% Active</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="statActiveMarkets">103</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-circle-check"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-shield-halved me-1 text-success"></i>Tuân thủ vận hành
                 </div>
               </div>
             </div>
@@ -458,20 +477,18 @@
             <!-- Card 3: Thị Trường Trọng Điểm -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-indigo">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">TRỌNG ĐIỂM</span>
-                  <h3 class="metric-pastel-val mb-1" id="statHighPriority">60</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-fire me-1 text-danger"></i>Ưu tiên mở rộng
-                  </div>
-                </div>
-                <div
-                  class="d-flex flex-column justify-content-between align-items-end flex-shrink-0"
-                >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">TRỌNG ĐIỂM</span>
                   <span class="metric-tag-pill">40.0% Priority</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="statHighPriority">60</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-star"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-fire me-1 text-danger"></i>Ưu tiên mở rộng
                 </div>
               </div>
             </div>
@@ -479,27 +496,25 @@
             <!-- Card 4: Vùng & Châu Lục -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-mint">
-                <div class="flex-grow-1 min-w-0 me-2 d-flex flex-column justify-content-between">
-                  <span class="metric-pastel-title d-block mb-1">VÙNG & CHÂU LỤC</span>
-                  <h3 class="metric-pastel-val mb-1" id="statTotalRegions">4</h3>
-                  <div class="metric-pastel-sub text-truncate">
-                    <i class="fa-solid fa-compass me-1 text-warning"></i>Phân bổ địa lý
-                  </div>
-                </div>
-                <div
-                  class="d-flex flex-column justify-content-between align-items-end flex-shrink-0"
-                >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">VÙNG & CHÂU LỤC</span>
                   <span class="metric-tag-pill">4 Regions</span>
-                  <div class="metric-pastel-icon-floating">
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="statTotalRegions">4</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
                     <i class="fa-solid fa-map-location-dot"></i>
                   </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-compass me-1 text-warning"></i>Phân bổ địa lý
                 </div>
               </div>
             </div>
           </div>
 
           <!-- ApexGrid Card Wrapper -->
-          <div class="erp-card p-4 shadow-sm rounded-4">
+          <div class="erp-card shadow-sm rounded-4">
             <!-- Linear-Tier Unified Command Dock: Search, Smart Filter Toggle & Action Buttons -->
             <div
               class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border"
@@ -966,7 +981,7 @@
                         <div class="country-avatar-badge avatar-deleted">SG</div>
                         <div>
                           <div class="fw-semibold text-main text-decoration-line-through">Singapore</div>
-                          <span class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs rounded-pill px-2 py-0.5 mt-1">
+                          <span class="badge bg-danger-subtle text-danger border border-danger-subtle fs-xs rounded-pill px-2 py-1 mt-1">
                             <i class="fa-solid fa-trash-can me-1"></i>Soft Deleted
                           </span>
                         </div>
@@ -1498,16 +1513,14 @@
 
               <!-- Right Zone: Page Control Buttons -->
               <div class="app-footer-right" role="navigation" aria-label="Pagination Navigation">
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="reloadCountryTableBtn"
                   title="Tải lại dữ liệu (Bootstrap Placeholders)"
                   aria-label="Reload table data"
                 >
                   <i class="fa-solid fa-rotate-right"></i>
                 </button>
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="countryFirstBtn"
                   disabled
                   title="First page"
@@ -1515,8 +1528,7 @@
                 >
                   <i class="fa-solid fa-angles-left"></i>
                 </button>
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="countryPrevBtn"
                   disabled
                   title="Previous page"
@@ -1526,23 +1538,21 @@
                 </button>
 
                 <div class="d-flex align-items-center gap-1" id="countryPageNumbersGroup">
-                  <button class="app-page-btn active" data-page="1">1</button>
-                  <button class="app-page-btn" data-page="2">2</button>
-                  <button class="app-page-btn" data-page="3">3</button>
+                  <button type="button" class="app-page-btn active" aria-current="page" data-page="1">1</button>
+                  <button type="button" class="app-page-btn" data-page="2">2</button>
+                  <button type="button" class="app-page-btn" data-page="3">3</button>
                   <span class="app-page-ellipsis">…</span>
-                  <button class="app-page-btn" data-page="21">21</button>
+                  <button type="button" class="app-page-btn" data-page="21">21</button>
                 </div>
 
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="countryNextBtn"
                   title="Next page"
                   aria-label="Next page"
                 >
                   <i class="fa-solid fa-chevron-right"></i>
                 </button>
-                <button
-                  class="app-page-btn"
+                <button type="button" class="app-page-btn"
                   id="countryLastBtn"
                   title="Last page"
                   aria-label="Last page"
@@ -2256,7 +2266,8 @@
     >
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
-          <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
+          <div class="notif-modal-shell">
+            <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
           <div class="modal-bg-glow"></div>
           <div class="modal-top-accent-bar"></div>
 
@@ -2332,14 +2343,14 @@
                 id="modalNotifStatusSummary"
               >
                 <span
-                  class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5"
+                  class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1"
                   id="modalUnreadBadge"
                 >
                   <i class="fa-solid fa-circle-dot me-1 fs-xs"></i
                   ><span id="modalUnreadCountText">3</span> chưa đọc
                 </span>
                 <span
-                  class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5"
+                  class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1"
                   id="modalReadBadge"
                 >
                   <i class="fa-solid fa-check me-1 fs-xs"></i
@@ -2377,7 +2388,7 @@
                     >
                       <span class="text-truncate">Nhân viên mới nhập học</span>
                       <span
-                        class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
+                        class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0"
                         >Mới</span
                       >
                     </h6>
@@ -2422,7 +2433,7 @@
                     >
                       <span class="text-truncate">Đơn xin nghỉ phép mới</span>
                       <span
-                        class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
+                        class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0"
                         >Mới</span
                       >
                     </h6>
@@ -2467,7 +2478,7 @@
                     >
                       <span class="text-truncate">Hợp đồng sắp hết hạn</span>
                       <span
-                        class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0"
+                        class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0"
                         >Mới</span
                       >
                     </h6>
@@ -2591,6 +2602,7 @@
               </button>
             </div>
           </div>
+                  </div>
         </div>
       </div>
     </div>

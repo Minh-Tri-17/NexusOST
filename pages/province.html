@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fc" />
     <script>
       (function () {
         try {
@@ -10,8 +11,14 @@
             document.documentElement.classList.add("sidebar-collapsed");
           }
           var theme = localStorage.getItem("nexus_theme");
-          if (theme) {
+          if (theme === "dark") {
             document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "dark";
+            var themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) themeMeta.setAttribute("content", "#121214");
+          } else {
+            if (theme) document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "light";
           }
         } catch (e) {}
       })();
@@ -39,31 +46,41 @@
 
   </head>
   <body>
+    <a class="skip-to-content" href="#main-content">Skip to main content</a>
     <div class="app-wrapper">
       <!-- Sidebar -->
       <aside class="app-sidebar">
         <div class="sidebar-header">
           <img src="../assets/logo.png" alt="Nexus Logo" class="brand-logo-img" />
-          <div>
-            <h1 class="brand-title">Nexus</h1>
-            <div class="brand-subtitle">Human Resource & Sales</div>
+          <div class="sidebar-brand-info min-w-0 flex-grow-1">
+            <h1 class="brand-title text-truncate" title="Nexus">Nexus</h1>
+            <div class="brand-subtitle text-truncate" title="Human Resource & Sales">
+              Human Resource &amp; Sales
+            </div>
           </div>
+          <button
+            type="button"
+            class="sidebar-mobile-close d-lg-none"
+            aria-label="Close navigation menu"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
 
         <nav class="sidebar-nav">
-          <a href="dashboard.html" class="nav-link">
+          <a href="dashboard.html" class="nav-link" title="Dashboard">
             <i class="fa-solid fa-house"></i>
             <span>Dashboard</span>
           </a>
-          <a href="employees.html" class="nav-link">
+          <a href="employees.html" class="nav-link" title="Employees">
             <i class="fa-solid fa-user-group"></i>
             <span>Employees</span>
           </a>
-          <a href="recruitment.html" class="nav-link">
+          <a href="recruitment.html" class="nav-link" title="Recruitment">
             <i class="fa-solid fa-user-plus"></i>
             <span>Recruitment</span>
           </a>
-          <a href="leave-request.html" class="nav-link">
+          <a href="leave-request.html" class="nav-link" title="Leave Management">
             <i class="fa-solid fa-calendar-minus"></i>
             <span>Leave Management</span>
           </a>
@@ -102,7 +119,7 @@
               </div>
             </div>
           </div>
-          <a href="settings.html" class="nav-link">
+          <a href="settings.html" class="nav-link" title="Settings">
             <i class="fa-solid fa-gear"></i>
             <span>Settings</span>
           </a>
@@ -131,7 +148,7 @@
       </aside>
 
       <!-- Main Content Area -->
-      <main class="app-main">
+      <main class="app-main" id="main-content" tabindex="-1">
         <!-- Top Navbar -->
         <header class="app-topbar">
           <div class="d-flex align-items-center gap-3">
@@ -142,10 +159,12 @@
             >
               <i class="fa-solid fa-bars"></i>
             </button>
-            <div class="topbar-search-box d-none d-sm-block">
+            <div class="topbar-search-box d-none d-sm-block position-relative">
               <i class="fa-solid fa-magnifying-glass"></i>
               <input
-                type="text"
+                type="search"
+                name="topbarSearch"
+                aria-label="Global search"
                 id="topbarSearchInput"
                 placeholder="Search employees, sales deals, reports..."
               />
@@ -161,6 +180,7 @@
                   type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
+                  aria-label="Select language"
                   title="Language / Ngôn ngữ"
                 >
                   <i class="fa-solid fa-language"></i>
@@ -173,49 +193,49 @@
                   </li>
                   <li><hr class="dropdown-divider my-1" /></li>
                   <li>
-                    <a class="dropdown-item active" href="javascript:void(0)" data-lang="vi">
+                    <button type="button" class="dropdown-item active" data-lang="vi">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-vn.png" alt="Tiếng Việt" class="lang-flag" />
+                        <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Tiếng Việt</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="en">
+                    <button type="button" class="dropdown-item" data-lang="en">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-us.png" alt="English" class="lang-flag" />
+                        <img src="../assets/flag-us.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">English</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="jp">
+                    <button type="button" class="dropdown-item" data-lang="jp">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-jp.png" alt="日本語" class="lang-flag" />
+                        <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">日本語</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="cn">
+                    <button type="button" class="dropdown-item" data-lang="cn">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-cn.png" alt="中文" class="lang-flag" />
+                        <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">中文</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a class="dropdown-item" href="javascript:void(0)" data-lang="fr">
+                    <button type="button" class="dropdown-item" data-lang="fr">
                       <div class="d-flex align-items-center gap-2">
-                        <img src="../assets/flag-fr.png" alt="Français" class="lang-flag" />
+                        <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
                         <span class="lang-name">Français</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
-                    </a>
+                    </button>
                   </li>
                 </ul>
               </div>
@@ -231,7 +251,9 @@
               <!-- Notifications Bell Dropdown -->
               <div class="dropdown d-inline-block notif-wrapper">
                 <button
-                  class="btn-icon-action"
+                  type="button"
+                  class="btn-icon-action has-unread"
+                  aria-label="Notifications"
                   id="notifBellBtn"
                   data-bs-toggle="dropdown"
                   data-bs-auto-close="outside"
@@ -239,7 +261,7 @@
                   title="Notifications"
                 >
                   <i class="fa-regular fa-bell"></i>
-                  <span class="badge-dot">3</span>
+                  <span class="badge-dot" aria-hidden="true">3</span>
                 </button>
 
                 <div
@@ -338,7 +360,8 @@
             </div>
 
             <div class="dropdown">
-              <div
+              <button
+                type="button"
                 class="user-profile-menu dropdown-toggle"
                 data-bs-toggle="dropdown"
                 data-bs-display="static"
@@ -348,24 +371,24 @@
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Tristan Nguyen Avatar"
-                    class="user-avatar-img"
+                    width="40" height="40" class="user-avatar-img"
                   />
                   <span class="avatar-status-online" title="Online"></span>
                 </div>
-                <div class="user-info-text d-none d-md-block">
+                <div class="user-info-text d-none d-md-block text-start">
                   <p class="user-name">Tristan Nguyen</p>
                   <p class="user-role">Administrator</p>
                 </div>
                 <i
                   class="fa-solid fa-chevron-down dropdown-chevron ms-1 text-muted"
                 ></i>
-              </div>
+              </button>
               <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
                 <li class="dropdown-header-info">
                   <img
                     src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
                     alt="Tristan Nguyen"
-                    class="header-avatar"
+                    width="38" height="38" class="header-avatar"
                   />
                   <div class="header-details">
                     <div class="header-name">Tristan Nguyen</div>
@@ -393,7 +416,7 @@
                 <li>
                   <a
                     class="dropdown-item dropdown-item-danger text-danger"
-                    href="dashboard.html"
+                    href="login.html"
                   >
                     <span class="dropdown-icon-box danger"
                       ><i class="fa-solid fa-right-from-bracket"></i
@@ -407,51 +430,399 @@
         </header>
 
         <!-- Page Content Container -->
-        <div
-          class="page-container d-flex flex-column align-items-center justify-content-center"
-          style="min-height: calc(100vh - 140px)"
-        >
-          <div
-            class="erp-card text-center p-5 shadow-sm"
-            style="max-width: 580px; width: 100%"
-          >
-            <div class="mb-4">
-              <div
-                class="mx-auto d-flex align-items-center justify-content-center rounded-circle"
-                style="
-                  width: 84px;
-                  height: 84px;
-                  background: #eef4ff;
-                  color: #2563eb;
-                  font-size: 2.5rem;
-                  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
-                "
-              >
-                <i class="fa-solid fa-map"></i>
+        <div class="page-container">
+          <!-- Page Header -->
+          <div class="mb-4">
+            <h2 class="h3 fw-bold text-dark mb-1">Province Management</h2>
+            <p class="text-muted mb-0">Manage provinces and cities grouped by country across all enterprise operating markets.</p>
+          </div>
+
+          <!-- Summary Metric Cards -->
+          <div class="row row-cols-2 row-cols-xl-4 g-2 g-md-3 mb-4">
+            <div class="col">
+              <div class="metric-card-pastel card-pastel-purple">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">TOTAL PROVINCES</span>
+                  <span class="metric-tag-pill">100% Mapped</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val">63</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-map"></i>
+                  </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-layer-group me-1 text-primary" aria-hidden="true"></i>Administrative regions
+                </div>
               </div>
             </div>
-            <span
-              class="badge bg-primary-subtle text-primary font-semibold px-3 py-2 rounded-pill mb-3"
-              style="font-size: 0.8rem; letter-spacing: 0.05em"
-              >SYSTEM NOTICE</span
-            >
-            <h2 class="fw-bold text-dark mb-2" style="font-size: 1.75rem">
-              Province - Feature Under Development
-            </h2>
-            <p
-              class="text-muted mb-4"
-              style="font-size: 0.95rem; line-height: 1.6"
-            >
-              Chức năng Quản lý Tỉnh thành đang trong quá trình phát triển và
-              hoàn thiện. Vui lòng quay lại sau!
-            </p>
-            <div class="d-flex justify-content-center">
-              <a
-                href="dashboard.html"
-                class="btn btn-primary px-4 py-2 font-semibold rounded-pill d-inline-flex align-items-center gap-2"
-              >
-                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
-              </a>
+            <div class="col">
+              <div class="metric-card-pastel card-pastel-amber">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">ACTIVE MARKETS</span>
+                  <span class="metric-tag-pill">92.1% Active</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val">58</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-shield-halved me-1 text-success" aria-hidden="true"></i>Operational coverage
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="metric-card-pastel card-pastel-indigo">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">KEY HUBS</span>
+                  <span class="metric-tag-pill">Tier 1 Cities</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val">5</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-city"></i>
+                  </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-fire me-1 text-danger" aria-hidden="true"></i>Primary business hubs
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="metric-card-pastel card-pastel-mint">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">COUNTRIES</span>
+                  <span class="metric-tag-pill">4 Markets</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val">4</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-earth-americas"></i>
+                  </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-compass me-1 text-warning" aria-hidden="true"></i>Geographic distribution
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main ERP Data Card -->
+          <div class="erp-card shadow-sm rounded-4">
+            <!-- Unified Toolbar -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="position-relative" style="min-width: 240px">
+                  <i class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon" aria-hidden="true"></i>
+                  <input
+                    type="search"
+                    id="provinceSearchInput"
+                    aria-label="Search province"
+                    class="form-control form-control-sm ps-5 pe-3 rounded-3 filter-input"
+                    placeholder="Search province code, name..."
+                  />
+                </div>
+
+                <button
+                  class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 rounded-3"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#provinceFilterCollapse"
+                  aria-expanded="false"
+                  aria-controls="provinceFilterCollapse"
+                >
+                  <i class="fa-solid fa-sliders text-primary" aria-hidden="true"></i> Filter
+                </button>
+
+                <div class="d-inline-flex align-items-center gap-2 ms-1">
+                  <label class="toggle-switch mb-0" for="chkIsDelete">
+                    <input type="checkbox" id="chkIsDelete" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <label for="chkIsDelete" class="small fw-semibold text-muted cursor-pointer mb-0">Show Deleted</label>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
+                <div class="d-flex align-items-center gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-green d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                    data-bs-toggle="modal"
+                    data-bs-target="#provinceFormModal"
+                  >
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> Create
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-orange d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                    data-bs-toggle="modal"
+                    data-bs-target="#provinceFormModal"
+                  >
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                  >
+                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete
+                  </button>
+                </div>
+
+                <div class="action-bar-divider mx-1"></div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <button type="button" class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs">
+                    <i class="fa-solid fa-file-import" aria-hidden="true"></i> Import
+                  </button>
+                  <button type="button" class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs">
+                    <i class="fa-solid fa-file-export" aria-hidden="true"></i> Export
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Filter Matrix -->
+            <div class="collapse" id="provinceFilterCollapse">
+              <div class="smart-filter-matrix mb-3">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                  <span class="fw-bold small text-muted text-uppercase tracking-wider">
+                    <i class="fa-solid fa-sliders text-primary me-2" aria-hidden="true"></i>Filter Criteria Matrix
+                  </span>
+                  <span class="text-muted small">Select criteria to refine results</span>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-3">
+                    <label for="filterProvinceCountry" class="form-label small fw-semibold text-muted">Country</label>
+                    <select id="filterProvinceCountry" class="form-select form-select-sm rounded-3 filter-select w-100">
+                      <option value="" selected>All Countries</option>
+                      <option value="VN">[#VN] - Vietnam</option>
+                      <option value="US">[#US] - United States</option>
+                      <option value="JP">[#JP] - Japan</option>
+                      <option value="SG">[#SG] - Singapore</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-responsive rounded-3 app-table-scroll">
+              <table class="table table-hover align-middle app-list-table mb-0">
+                <thead>
+                  <tr>
+                    <th class="col-pin" style="width: 36px; min-width: 36px">
+                      <input type="checkbox" id="selectAllList" aria-label="Select all" />
+                    </th>
+                    <th class="text-center" style="width: 50px">#</th>
+                    <th>Province Code</th>
+                    <th>Province Name</th>
+                    <th>Country</th>
+                    <th style="min-width: 220px">Note</th>
+                    <th>Created At</th>
+                    <th>Created By</th>
+                    <th>Updated At</th>
+                    <th>Updated By</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-pin">
+                      <input type="checkbox" aria-label="TP. Hồ Chí Minh" />
+                    </td>
+                    <td class="td-cell text-center">1</td>
+                    <td class="text-nowrap"><span class="badge-soft badge-blue">#HCM</span></td>
+                    <td class="text-nowrap"><div class="fw-semibold text-main">TP. Hồ Chí Minh</div></td>
+                    <td class="text-nowrap"><span class="text-muted">Vietnam</span></td>
+                    <td><span class="text-muted small fst-italic">Southern economic & F&B flagship hub</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-01-12</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>Tristan Nguyen</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-05-02</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>Tristan Nguyen</span></td>
+                  </tr>
+                  <tr>
+                    <td class="col-pin">
+                      <input type="checkbox" aria-label="Hà Nội" />
+                    </td>
+                    <td class="td-cell text-center">2</td>
+                    <td class="text-nowrap"><span class="badge-soft badge-blue">#HN</span></td>
+                    <td class="text-nowrap"><div class="fw-semibold text-main">Hà Nội</div></td>
+                    <td class="text-nowrap"><span class="text-muted">Vietnam</span></td>
+                    <td><span class="text-muted small fst-italic">Northern regional headquarters</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-01-12</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>Tristan Nguyen</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-04-28</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>HR Admin</span></td>
+                  </tr>
+                  <tr>
+                    <td class="col-pin">
+                      <input type="checkbox" aria-label="Đà Nẵng" />
+                    </td>
+                    <td class="td-cell text-center">3</td>
+                    <td class="text-nowrap"><span class="badge-soft badge-blue">#DN</span></td>
+                    <td class="text-nowrap"><div class="fw-semibold text-main">Đà Nẵng</div></td>
+                    <td class="text-nowrap"><span class="text-muted">Vietnam</span></td>
+                    <td><span class="text-muted small fst-italic">Central coast operations hub</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-01-15</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>HR Admin</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-04-19</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>HR Admin</span></td>
+                  </tr>
+                  <tr>
+                    <td class="col-pin">
+                      <input type="checkbox" aria-label="Cần Thơ" />
+                    </td>
+                    <td class="td-cell text-center">4</td>
+                    <td class="text-nowrap"><span class="badge-soft badge-blue">#CT</span></td>
+                    <td class="text-nowrap"><div class="fw-semibold text-main">Cần Thơ</div></td>
+                    <td class="text-nowrap"><span class="text-muted">Vietnam</span></td>
+                    <td><span class="text-muted small fst-italic">Mekong Delta distribution center</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-02-01</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>System</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-03-14</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>Tristan Nguyen</span></td>
+                  </tr>
+                  <tr>
+                    <td class="col-pin">
+                      <input type="checkbox" aria-label="Hải Phòng" />
+                    </td>
+                    <td class="td-cell text-center">5</td>
+                    <td class="text-nowrap"><span class="badge-soft badge-blue">#HP</span></td>
+                    <td class="text-nowrap"><div class="fw-semibold text-main">Hải Phòng</div></td>
+                    <td class="text-nowrap"><span class="text-muted">Vietnam</span></td>
+                    <td><span class="text-muted small fst-italic">Northern port logistics branch</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-02-10</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>System</span></td>
+                    <td class="text-nowrap"><span class="text-muted small">2025-04-05</span></td>
+                    <td class="text-nowrap"><span class="text-muted small"><i class="fa-regular fa-user me-1 text-secondary opacity-75" aria-hidden="true"></i>System</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Enterprise Pagination Footer -->
+            <div class="app-table-footer" role="region" aria-label="Table pagination">
+              <div class="app-footer-left">
+                <span class="app-footer-counter">Showing <strong>1 – 5</strong> of <strong>63</strong> records</span>
+                <span class="app-footer-divider"></span>
+                <label class="app-page-size-picker">
+                  <span>Rows:</span>
+                  <select class="app-size-select" aria-label="Rows per page">
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                  </select>
+                </label>
+              </div>
+              <div class="app-footer-right">
+                <button type="button" class="app-page-btn" disabled aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="app-page-btn active" aria-current="page">1</button>
+                <button type="button" class="app-page-btn">2</button>
+                <button type="button" class="app-page-btn" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Create / Edit Modal (Synced from Angular province-modal.html) -->
+        <div class="modal fade custom-modal" id="provinceFormModal" tabindex="-1" aria-labelledby="provinceModalTitle" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
+              <div class="modal-bg-glow"></div>
+              <div class="modal-top-accent-bar"></div>
+              <div class="modal-header border-0 px-4 pt-4 pb-3 position-relative d-flex align-items-start justify-content-between z-1">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="modal-icon-badge">
+                    <i class="fa-solid fa-map text-primary" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <div class="modal-eyebrow-tag mb-1">
+                      <span class="eyebrow-dot"></span> PROVINCE DIRECTORY
+                    </div>
+                    <h5 class="modal-title fw-bold text-dark mb-0" id="provinceModalTitle">Create Province</h5>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge-soft badge-teal d-none d-sm-inline-flex">
+                    <i class="fa-solid fa-bolt" aria-hidden="true"></i> Live Sync
+                  </span>
+                  <button type="button" class="custom-btn-close ms-1" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <form id="provinceEditorForm">
+                <div class="modal-body px-4 py-3 position-relative z-1">
+                  <div class="form-section-card mb-4">
+                    <div class="form-section-header">
+                      <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-map text-primary" aria-hidden="true"></i>
+                        <span class="fw-bold">Province Information</span>
+                      </div>
+                      <span class="badge-soft badge-indigo"><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 Fields</span>
+                    </div>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="inputProvinceCode" class="form-label custom-form-label">Province Code</label>
+                        <div class="input-group custom-input-group">
+                          <span class="input-group-text"><i class="fa-solid fa-hashtag" aria-hidden="true"></i></span>
+                          <input type="text" class="form-control custom-form-control" id="inputProvinceCode" placeholder="e.g. HN, HCM, DN" />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="inputProvinceName" class="form-label custom-form-label">Province Name <span class="text-danger fw-bold">*</span></label>
+                        <div class="input-group custom-input-group">
+                          <span class="input-group-text"><i class="fa-solid fa-map" aria-hidden="true"></i></span>
+                          <input type="text" class="form-control custom-form-control" id="inputProvinceName" placeholder="e.g. Hà Nội, TP. Hồ Chí Minh" required />
+                        </div>
+                      </div>
+                      <div class="col-md-12">
+                        <label for="inputProvinceParent" class="form-label custom-form-label">Country <span class="text-danger fw-bold">*</span></label>
+                        <div class="input-group custom-input-group">
+                          <span class="input-group-text"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+                          <select class="form-select custom-form-select" id="inputProvinceParent" required>
+                            <option value="">Select Country</option>
+                            <option value="VN">[#VN] - Vietnam</option>
+                            <option value="US">[#US] - United States</option>
+                            <option value="JP">[#JP] - Japan</option>
+                            <option value="SG">[#SG] - Singapore</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-section-card">
+                    <div class="form-section-header">
+                      <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-align-left text-primary" aria-hidden="true"></i>
+                        <span class="fw-bold">Other Info</span>
+                      </div>
+                      <span class="badge-soft badge-indigo"><i class="fa-solid fa-list-check" aria-hidden="true"></i> 1 Field</span>
+                    </div>
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <label for="inputProvinceNote" class="form-label custom-form-label">Note</label>
+                        <div class="input-group custom-input-group">
+                          <span class="input-group-text"><i class="fa-solid fa-align-left" aria-hidden="true"></i></span>
+                          <textarea class="form-control custom-form-control" id="inputProvinceNote" rows="3" placeholder="Additional notes..."></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer px-4 py-3 border-top-0 d-flex align-items-center justify-content-between modal-footer-custom z-1">
+                  <div class="d-none d-md-flex align-items-center gap-2 text-muted small">
+                    <i class="fa-solid fa-shield-halved text-primary opacity-75" aria-hidden="true"></i>
+                    <span>Enterprise Live Sync</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2 ms-auto">
+                    <button type="button" class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-pastel-purple px-4 py-2 rounded-3"><i class="fa-solid fa-floppy-disk me-1" aria-hidden="true"></i> Save</button>
+                  </div>
+                </div>
+              </form>
             </div>
           </div>
         </div>
@@ -462,7 +833,8 @@
     <div class="modal fade custom-modal" id="nexusAllNotifModal" tabindex="-1" aria-labelledby="nexusAllNotifModalTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
-          <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
+          <div class="notif-modal-shell">
+            <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
           <div class="modal-bg-glow"></div>
           <div class="modal-top-accent-bar"></div>
 
@@ -508,10 +880,10 @@
 
             <div class="d-flex align-items-center justify-content-between pt-3 pb-2 border-top border-light-subtle">
               <div class="text-muted fs-xs d-inline-flex align-items-center gap-2 flex-wrap" id="modalNotifStatusSummary">
-                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-0.5" id="modalUnreadBadge">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-2 py-1" id="modalUnreadBadge">
                   <i class="fa-solid fa-circle-dot me-1 fs-xs"></i><span id="modalUnreadCountText">3</span> chưa đọc
                 </span>
-                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-0.5" id="modalReadBadge">
+                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1" id="modalReadBadge">
                   <i class="fa-solid fa-check me-1 fs-xs"></i><span id="modalReadCountText">2</span> đã đọc
                 </span>
               </div>
@@ -535,7 +907,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Nhân viên mới nhập học</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>10 phút trước</span>
@@ -561,7 +933,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Đơn xin nghỉ phép mới</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>30 phút trước</span>
@@ -587,7 +959,7 @@
                   <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
                     <h6 class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0">
                       <span class="text-truncate">Hợp đồng sắp hết hạn</span>
-                      <span class="badge bg-indigo text-white fs-xs px-2 py-0.5 rounded-pill flex-shrink-0">Mới</span>
+                      <span class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0">Mới</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"><i class="fa-regular fa-clock me-1"></i>1 giờ trước</span>
@@ -673,6 +1045,7 @@
               </button>
             </div>
           </div>
+                  </div>
         </div>
       </div>
     </div>
