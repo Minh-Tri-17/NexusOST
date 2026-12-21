@@ -3389,6 +3389,40 @@ function initLeaveManagementPage() {
       leaveListView.style.display = "block";
     });
   }
+
+  // 1. Compact 1-day / 2-day Leave Pills (Hover-to-Expand)
+  initCompactLeavePills();
+}
+
+function initCompactLeavePills() {
+  const pills = document.querySelectorAll("#leavePlannerTable .leave-pill-block");
+  if (!pills.length) return;
+
+  pills.forEach((pill) => {
+    const cell = pill.closest("td");
+    if (!cell) return;
+
+    const span = parseInt(cell.getAttribute("colspan") || "1", 10);
+    if (!pill.hasAttribute("tabindex")) {
+      pill.setAttribute("tabindex", "0");
+    }
+
+    if (span === 1) {
+      pill.classList.add("is-single-day");
+      if (!pill.getAttribute("data-short-code")) {
+        const titleEl = pill.querySelector(".leave-pill-title");
+        const title = titleEl ? titleEl.textContent.trim() : "";
+        const words = title.split(/\s+/).filter(Boolean);
+        const code =
+          words.length >= 2
+            ? (words[0][0] + words[1][0]).toUpperCase()
+            : title.slice(0, 2).toUpperCase() || "1d";
+        pill.setAttribute("data-short-code", code);
+      }
+    } else if (span === 2) {
+      pill.classList.add("is-two-day");
+    }
+  });
 }
 
 window.initLeaveManagementPage = initLeaveManagementPage;
