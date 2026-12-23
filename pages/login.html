@@ -8,13 +8,16 @@
       (function () {
         try {
           var theme = localStorage.getItem("nexus_theme");
+          var palette = localStorage.getItem("nexus_palette") || "multi";
+          document.documentElement.setAttribute("data-palette", palette);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
           if (theme === "dark") {
             document.documentElement.setAttribute("data-theme", theme);
             document.documentElement.style.colorScheme = "dark";
-            var themeMeta = document.querySelector('meta[name="theme-color"]');
-            if (themeMeta) themeMeta.setAttribute("content", "#121214");
+            if (themeMeta) themeMeta.setAttribute("content", palette === "multi" ? "#121214" : "#121110");
           } else {
             document.documentElement.style.colorScheme = "light";
+            if (themeMeta) themeMeta.setAttribute("content", palette === "multi" ? "#f5f7fc" : "#f7f5f3");
           }
         } catch (e) {}
       })();
@@ -33,7 +36,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="NexusOS — Enterprise HR, Operations &amp; Management Platform preview"
+      content="NexusOS â€” Enterprise HR, Operations &amp; Management Platform preview"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Login - Nexus Enterprise ERP &amp; HRM" />
@@ -74,14 +77,14 @@
           data-bs-toggle="dropdown"
           aria-expanded="false"
           aria-label="Select language"
-          title="Language / Ngôn ngữ"
+          title="Select Language"
         >
           <i class="fa-solid fa-language" aria-hidden="true"></i>
         </button>
         <ul class="dropdown-menu dropdown-menu-end lang-dropdown-menu">
           <li>
             <div class="dropdown-header">
-              <i class="fa-solid fa-globe me-1" aria-hidden="true"></i> Ngôn ngữ / Language
+              <i class="fa-solid fa-globe me-1" aria-hidden="true"></i> NgÃ´n ngá»¯ / Language
             </div>
           </li>
           <li><hr class="dropdown-divider my-1" /></li>
@@ -89,7 +92,7 @@
             <button type="button" class="dropdown-item active" data-lang="vi">
               <div class="d-flex align-items-center gap-2">
                 <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
-                <span class="lang-name">Tiếng Việt</span>
+                <span class="lang-name">Tiáº¿ng Viá»‡t</span>
               </div>
               <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
             </button>
@@ -107,7 +110,7 @@
             <button type="button" class="dropdown-item" data-lang="jp">
               <div class="d-flex align-items-center gap-2">
                 <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
-                <span class="lang-name">日本語</span>
+                <span class="lang-name">æ—¥æœ¬èªž</span>
               </div>
               <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
             </button>
@@ -116,7 +119,7 @@
             <button type="button" class="dropdown-item" data-lang="cn">
               <div class="d-flex align-items-center gap-2">
                 <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
-                <span class="lang-name">中文</span>
+                <span class="lang-name">ä¸­æ–‡</span>
               </div>
               <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
             </button>
@@ -125,13 +128,24 @@
             <button type="button" class="dropdown-item" data-lang="fr">
               <div class="d-flex align-items-center gap-2">
                 <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
-                <span class="lang-name">Français</span>
+                <span class="lang-name">FranÃ§ais</span>
               </div>
               <i class="fa-solid fa-check lang-check" aria-hidden="true"></i>
             </button>
           </li>
         </ul>
       </div>
+
+      <button
+        type="button"
+        class="btn-icon-action"
+        id="paletteToggleBtn"
+        title="Switch to Monochrome Mode"
+        aria-label="Switch to Monochrome Mode"
+        aria-pressed="true"
+      >
+        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+      </button>
 
       <button
         type="button"
@@ -151,7 +165,7 @@
           class="auth-mobile-brand d-flex d-lg-none align-items-center justify-content-center gap-2 mb-3"
         >
           <img
-            src="../assets/logo.png"
+            src="../assets/logo-multi.png"
             alt="Nexus Logo"
             width="36"
             height="36"
@@ -166,7 +180,7 @@
             <div class="brand-header animate-item delay-1">
               <div class="brand-logo-frame">
                 <img
-                  src="../assets/logo.png"
+                  src="../assets/logo-multi.png"
                   alt="Nexus Logo"
                   width="40"
                   height="40"
@@ -321,7 +335,7 @@
                   name="password"
                   autocomplete="current-password"
                   class="form-input-custom"
-                  placeholder="••••••••••••"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                   required
                 />
                 <i class="fa-solid fa-lock form-input-icon" aria-hidden="true"></i>
@@ -601,7 +615,7 @@
                       id="newResetPassword"
                       autocomplete="new-password"
                       class="form-input-custom"
-                      placeholder="••••••••••••"
+                      placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                       oninput="onPasswordInput(this.value)"
                       required
                     />
@@ -700,7 +714,7 @@
                       id="confirmResetPassword"
                       autocomplete="new-password"
                       class="form-input-custom"
-                      placeholder="••••••••••••"
+                      placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                       oninput="onConfirmPasswordInput(this.value)"
                       required
                     />
@@ -776,9 +790,11 @@
 
       function updateThemeUI() {
         const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+        const currentPalette = document.documentElement.getAttribute("data-palette") || "multi";
         const isDark = currentTheme === "dark";
+        const isMulti = currentPalette === "multi";
         if (themeIcon) {
-          themeIcon.className = isDark ? "fa-regular fa-sun" : "fa-regular fa-moon";
+          themeIcon.className = isDark ? "fa-solid fa-sun" : "fa-regular fa-moon";
         }
         if (topicShowcase) {
           topicShowcase.classList.toggle("is-dark", isDark);
@@ -786,14 +802,17 @@
         document.documentElement.style.colorScheme = isDark ? "dark" : "light";
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) {
-          themeMeta.setAttribute("content", isDark ? "#121214" : "#f5f7fc");
+          themeMeta.setAttribute(
+            "content",
+            isDark ? (isMulti ? "#121214" : "#121110") : isMulti ? "#f5f7fc" : "#f7f5f3",
+          );
         }
       }
 
       const themeUIObserver = new MutationObserver(updateThemeUI);
       themeUIObserver.observe(document.documentElement, {
         attributes: true,
-        attributeFilter: ["data-theme"],
+        attributeFilter: ["data-theme", "data-palette"],
       });
 
       updateThemeUI();
@@ -1127,7 +1146,7 @@
 
         if (countLabel) {
           countLabel.textContent = `${metCount}/6 met`;
-          countLabel.style.color = metCount === 6 ? "#10b981" : "";
+          countLabel.style.color = metCount === 6 ? "#2a614b" : "";
         }
 
         let activeSegs = 0;
@@ -1139,19 +1158,19 @@
           text = "";
         } else if (metCount <= 2) {
           activeSegs = 1;
-          color = "#ef4444";
+          color = "#9e3338";
           text = "Weak";
         } else if (metCount <= 4) {
           activeSegs = 2;
-          color = "#f59e0b";
+          color = "#9c6a21";
           text = "Fair";
         } else if (metCount === 5) {
           activeSegs = 3;
-          color = "#3b82f6";
+          color = "#335170";
           text = "Good";
         } else {
           activeSegs = 4;
-          color = "#10b981";
+          color = "#2a614b";
           text = "Strong";
         }
 
@@ -1221,7 +1240,7 @@
         const btn = document.getElementById("updatePasswordBtn");
         btn.disabled = true;
         btn.innerHTML =
-          '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Updating Password...';
+          '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Updating Passwordâ€¦';
 
         setTimeout(() => {
           btn.disabled = false;

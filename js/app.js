@@ -185,7 +185,44 @@ function initMobileSidebarToggle() {
   });
 }
 
-/* 3. Dark/Light Theme Toggle Functionality */
+/* 3. Dark/Light Theme & Mono/Multi Palette Toggle Functionality */
+function withThemeSwitchFreeze(applyFn) {
+  const root = document.documentElement;
+  root.classList.add("theme-switching");
+  applyFn();
+  void root.offsetHeight;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      root.classList.remove("theme-switching");
+    });
+  });
+}
+
+function syncThemeColorMeta() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const isMulti = document.documentElement.getAttribute("data-palette") === "multi";
+  document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute(
+      "content",
+      isDark ? (isMulti ? "#121214" : "#121110") : isMulti ? "#f5f7fc" : "#f7f5f3",
+    );
+  }
+}
+
+function refreshThemedVisuals() {
+  if (typeof window.rethemeCharts === "function") {
+    window.rethemeCharts();
+  }
+  if (typeof window.initEmployeeOrgChart === "function") {
+    window.initEmployeeOrgChart();
+  }
+  if (typeof window.initApexMap === "function") {
+    window.initApexMap();
+  }
+}
+
 function initThemeToggle() {
   const themeToggleBtn = document.getElementById("themeToggleBtn");
   const savedTheme = localStorage.getItem("nexus_theme") || "light";
@@ -193,17 +230,70 @@ function initThemeToggle() {
   // Apply saved theme on initial load
   document.documentElement.setAttribute("data-theme", savedTheme);
   updateThemeIcon(savedTheme);
+  initPaletteToggle();
+  syncThemeColorMeta();
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
       const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
       const newTheme = currentTheme === "dark" ? "light" : "dark";
 
-      document.documentElement.setAttribute("data-theme", newTheme);
-      localStorage.setItem("nexus_theme", newTheme);
-      updateThemeIcon(newTheme);
+      withThemeSwitchFreeze(() => {
+        document.documentElement.setAttribute("data-theme", newTheme);
+        localStorage.setItem("nexus_theme", newTheme);
+        updateThemeIcon(newTheme);
+        syncThemeColorMeta();
+      });
+      refreshThemedVisuals();
     });
   }
+}
+
+function syncBrandLogos(palette) {
+  const targetSrc =
+    palette === "multi" ? "../assets/logo-multi.png" : "../assets/logo-mono.png";
+  document.querySelectorAll(".brand-logo-img").forEach((img) => {
+    if (img.getAttribute("src") !== targetSrc) {
+      img.setAttribute("src", targetSrc);
+    }
+  });
+}
+
+function initPaletteToggle() {
+  const paletteToggleBtn = document.getElementById("paletteToggleBtn");
+  const savedPalette = localStorage.getItem("nexus_palette") || "multi";
+
+  document.documentElement.setAttribute("data-palette", savedPalette);
+  updatePaletteIcon(savedPalette);
+  syncBrandLogos(savedPalette);
+
+  if (paletteToggleBtn) {
+    paletteToggleBtn.addEventListener("click", () => {
+      const currentPalette = document.documentElement.getAttribute("data-palette") || "multi";
+      const newPalette = currentPalette === "multi" ? "mono" : "multi";
+
+      withThemeSwitchFreeze(() => {
+        document.documentElement.setAttribute("data-palette", newPalette);
+        localStorage.setItem("nexus_palette", newPalette);
+        updatePaletteIcon(newPalette);
+        syncBrandLogos(newPalette);
+        syncThemeColorMeta();
+      });
+      refreshThemedVisuals();
+    });
+  }
+}
+
+function updatePaletteIcon(palette) {
+  const btn = document.getElementById("paletteToggleBtn");
+  if (!btn) return;
+  const label =
+    palette === "multi"
+      ? "Switch to Monochrome Mode"
+      : "Switch to Multi-Color Mode";
+  btn.setAttribute("title", label);
+  btn.setAttribute("aria-label", label);
+  btn.setAttribute("aria-pressed", palette === "multi" ? "true" : "false");
 }
 
 function updateThemeIcon(theme) {
@@ -212,9 +302,11 @@ function updateThemeIcon(theme) {
     if (theme === "dark") {
       icon.className = "fa-solid fa-sun";
       icon.parentElement.setAttribute("title", "Switch to Light Mode");
+      icon.parentElement.setAttribute("aria-label", "Switch to Light Mode");
     } else {
       icon.className = "fa-regular fa-moon";
       icon.parentElement.setAttribute("title", "Switch to Dark Mode");
+      icon.parentElement.setAttribute("aria-label", "Switch to Dark Mode");
     }
   }
 }
@@ -1384,7 +1476,7 @@ var EMP_DATA = {
     id: "#EMP003",
     avatar: null,
     initials: "TP",
-    avatarGrad: "linear-gradient(135deg,#8b5cf6,#6366f1)",
+    avatarGrad: "linear-gradient(135deg,#845279,#625c8a)",
     dept: "Human Resources",
     deptIcon: "fa-people-roof",
     deptClass: "badge-teal",
@@ -1462,7 +1554,7 @@ var EMP_DATA = {
     id: "#EMP005",
     avatar: null,
     initials: "HV",
-    avatarGrad: "linear-gradient(135deg,#f59e0b,#ef4444)",
+    avatarGrad: "linear-gradient(135deg,#b57f2d,#9e3338)",
     dept: "Product",
     deptIcon: "fa-cubes",
     deptClass: "badge-indigo",
@@ -1579,7 +1671,7 @@ var EMP_DATA = {
     id: "#EMP008",
     avatar: null,
     initials: "NB",
-    avatarGrad: "linear-gradient(135deg,#10b981,#059669)",
+    avatarGrad: "linear-gradient(135deg,#3d7d63,#2a614b)",
     dept: "Sales",
     deptIcon: "fa-chart-line",
     deptClass: "badge-rose",
@@ -1742,7 +1834,7 @@ var EMP_DATA = {
     id: "#EMP012",
     avatar: null,
     initials: "HD",
-    avatarGrad: "linear-gradient(135deg,#06b6d4,#3b82f6)",
+    avatarGrad: "linear-gradient(135deg,#3c7c91,#4c6f94)",
     dept: "Design",
     deptIcon: "fa-paintbrush",
     deptClass: "badge-amber",
@@ -1820,7 +1912,7 @@ var EMP_DATA = {
     id: "#EMP014",
     avatar: null,
     initials: "SH",
-    avatarGrad: "linear-gradient(135deg,#84cc16,#10b981)",
+    avatarGrad: "linear-gradient(135deg,#6b8048,#3d7d63)",
     dept: "Engineering",
     deptIcon: "fa-code",
     deptClass: "badge-blue",
@@ -1898,7 +1990,7 @@ var EMP_DATA = {
     id: "#EMP016",
     avatar: null,
     initials: "VN",
-    avatarGrad: "linear-gradient(135deg,#ec4899,#be185d)",
+    avatarGrad: "linear-gradient(135deg,#a65170,#823854)",
     dept: "Human Resources",
     deptIcon: "fa-people-roof",
     deptClass: "badge-teal",
@@ -2021,7 +2113,7 @@ var EMP_DATA = {
     id: "#EMP019",
     avatar: null,
     initials: "KP",
-    avatarGrad: "linear-gradient(135deg,#0ea5e9,#22d3ee)",
+    avatarGrad: "linear-gradient(135deg,#3c7c91,#6fa3b4)",
     dept: "Operations",
     deptIcon: "fa-gears",
     deptClass: "badge-orange",

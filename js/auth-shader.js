@@ -136,19 +136,35 @@
   const at = (c, l) => color.withLightness(c, Math.min(0.98, Math.max(0.04, l)));
   const sat = (c, k) => color.saturate(c, k);
 
-  /* ------------------------------------------------------------------ palettes (light & dark, zero violet) */
+  /* ------------------------------------------------------------------ palettes (mono espresso + multi blue, light & dark) */
   const PALETTES = {
-    light: {
-      bg: "#f5f7fc",
-      ink: "#1e293b",
-      muted: "#64748b",
-      accent: "#3b6fd8",
+    mono: {
+      light: {
+        bg: "#f7f5f3",
+        ink: "#1f1715",
+        muted: "#635652",
+        accent: "#4d201d",
+      },
+      dark: {
+        bg: "#121110",
+        ink: "#f5f1ec",
+        muted: "#a89f96",
+        accent: "#d4b08a",
+      },
     },
-    dark: {
-      bg: "#121214",
-      ink: "#f4f4f5",
-      muted: "#94a3b8",
-      accent: "#4f83d1",
+    multi: {
+      light: {
+        bg: "#f5f7fc",
+        ink: "#1e293b",
+        muted: "#64748b",
+        accent: "#3b6fd8",
+      },
+      dark: {
+        bg: "#121214",
+        ink: "#f4f4f5",
+        muted: "#94a3b8",
+        accent: "#4f83d1",
+      },
     },
   };
 
@@ -212,8 +228,22 @@
     return out;
   }
 
-  const lightSet = toLabToneSet(computeTones(PALETTES.light, "light"));
-  const darkSet = toLabToneSet(computeTones(PALETTES.dark, "dark"));
+  const isMultiPalette = () =>
+    document.documentElement.getAttribute("data-palette") === "multi";
+
+  const toneSets = {
+    mono: {
+      light: toLabToneSet(computeTones(PALETTES.mono.light, "light")),
+      dark: toLabToneSet(computeTones(PALETTES.mono.dark, "dark")),
+    },
+    multi: {
+      light: toLabToneSet(computeTones(PALETTES.multi.light, "light")),
+      dark: toLabToneSet(computeTones(PALETTES.multi.dark, "dark")),
+    },
+  };
+
+  let lightSet = isMultiPalette() ? toneSets.multi.light : toneSets.mono.light;
+  let darkSet = isMultiPalette() ? toneSets.multi.dark : toneSets.mono.dark;
 
   /* ------------------------------------------------------------------ shaders */
   const vertexSource = `
@@ -635,6 +665,9 @@
 
   const themeObserver = new MutationObserver(() => {
     targetDark = isDarkMode() ? 1 : 0;
+    const set = isMultiPalette() ? toneSets.multi : toneSets.mono;
+    lightSet = set.light;
+    darkSet = set.dark;
     if (prefersReducedMotion) {
       currentDark = targetDark;
       drawFrame(performance.now());
@@ -645,7 +678,7 @@
 
   themeObserver.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-theme"],
+    attributeFilter: ["data-theme", "data-palette"],
   });
 
   canvas.addEventListener("webglcontextlost", (event) => {

@@ -14,14 +14,17 @@
             document.documentElement.classList.add("sidebar-collapsed");
           }
           var theme = localStorage.getItem("nexus_theme");
+          var palette = localStorage.getItem("nexus_palette") || "multi";
+          document.documentElement.setAttribute("data-palette", palette);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
           if (theme === "dark") {
             document.documentElement.setAttribute("data-theme", theme);
             document.documentElement.style.colorScheme = "dark";
-            var themeMeta = document.querySelector('meta[name="theme-color"]');
-            if (themeMeta) themeMeta.setAttribute("content", "#121214");
+            if (themeMeta) themeMeta.setAttribute("content", palette === "multi" ? "#121214" : "#121110");
           } else {
             if (theme) document.documentElement.setAttribute("data-theme", theme);
             document.documentElement.style.colorScheme = "light";
+            if (themeMeta) themeMeta.setAttribute("content", palette === "multi" ? "#f5f7fc" : "#f7f5f3");
           }
         } catch (e) {}
       })();
@@ -54,7 +57,7 @@
       <!-- Sidebar -->
       <aside class="app-sidebar">
         <div class="sidebar-header">
-          <img src="../assets/logo.png" alt="Nexus Logo" class="brand-logo-img" />
+          <img src="../assets/logo-multi.png" alt="Nexus Logo" width="42" height="42" class="brand-logo-img" />
           <div class="sidebar-brand-info min-w-0 flex-grow-1">
             <h1 class="brand-title text-truncate" title="Nexus">Nexus</h1>
             <div class="brand-subtitle text-truncate" title="Human Resource & Sales">
@@ -176,14 +179,14 @@
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                   aria-label="Select language"
-                  title="Language / Ngôn ngữ"
+                  title="Select Language"
                 >
                   <i class="fa-solid fa-language"></i>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end lang-dropdown-menu">
                   <li>
                     <div class="dropdown-header">
-                      <i class="fa-solid fa-globe me-1"></i> Ngôn ngữ / Language
+                      <i class="fa-solid fa-globe me-1"></i> NgÃ´n ngá»¯ / Language
                     </div>
                   </li>
                   <li><hr class="dropdown-divider my-1" /></li>
@@ -191,7 +194,7 @@
                     <button type="button" class="dropdown-item active" data-lang="vi">
                       <div class="d-flex align-items-center gap-2">
                         <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
-                        <span class="lang-name">Tiếng Việt</span>
+                        <span class="lang-name">Tiáº¿ng Viá»‡t</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
                     </button>
@@ -209,7 +212,7 @@
                     <button type="button" class="dropdown-item" data-lang="jp">
                       <div class="d-flex align-items-center gap-2">
                         <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
-                        <span class="lang-name">日本語</span>
+                        <span class="lang-name">æ—¥æœ¬èªž</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
                     </button>
@@ -218,7 +221,7 @@
                     <button type="button" class="dropdown-item" data-lang="cn">
                       <div class="d-flex align-items-center gap-2">
                         <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
-                        <span class="lang-name">中文</span>
+                        <span class="lang-name">ä¸­æ–‡</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
                     </button>
@@ -227,7 +230,7 @@
                     <button type="button" class="dropdown-item" data-lang="fr">
                       <div class="d-flex align-items-center gap-2">
                         <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
-                        <span class="lang-name">Français</span>
+                        <span class="lang-name">FranÃ§ais</span>
                       </div>
                       <i class="fa-solid fa-check lang-check"></i>
                     </button>
@@ -235,8 +238,12 @@
                 </ul>
               </div>
 
+              <button type="button" class="btn-icon-action" id="paletteToggleBtn" title="Switch to Monochrome Mode" aria-label="Switch to Monochrome Mode" aria-pressed="true">
+                <i class="fa-solid fa-palette" aria-hidden="true"></i>
+              </button>
+
               <button type="button" class="btn-icon-action" id="themeToggleBtn" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
-                <i class="fa-regular fa-moon"></i>
+                <i class="fa-regular fa-moon" aria-hidden="true"></i>
               </button>
 
               <!-- Notifications Bell Dropdown -->
@@ -262,11 +269,11 @@
                 >
                   <div class="notif-header">
                     <div class="notif-title">
-                      <i class="fa-solid fa-bell text-primary"></i> Thông báo
-                      <span class="notif-count-badge" id="dropdownUnreadBadge">3 chưa đọc</span>
+                      <i class="fa-solid fa-bell text-primary"></i> ThÃ´ng bÃ¡o
+                      <span class="notif-count-badge" id="dropdownUnreadBadge">3 chÆ°a Ä‘á»c</span>
                     </div>
                     <button type="button" class="notif-action-btn" id="dropdownMarkAllReadBtn">
-                      <i class="fa-solid fa-check-double me-1"></i> Đánh dấu đã đọc
+                      <i class="fa-solid fa-check-double me-1"></i> ÄÃ¡nh dáº¥u Ä‘Ã£ Ä‘á»c
                     </button>
                   </div>
                   <div class="notif-body">
@@ -276,12 +283,12 @@
                       </div>
                       <div class="notif-content">
                         <div class="notif-item-title">
-                          <span>Nhân viên mới nhập học</span>
+                          <span>NhÃ¢n viÃªn má»›i nháº­p há»c</span>
                           <span class="unread-dot"></span>
                         </div>
-                        <div class="notif-item-desc">Nguyễn Văn A đã hoàn tất hồ sơ nhân sự.</div>
+                        <div class="notif-item-desc">Nguyá»…n VÄƒn A Ä‘Ã£ hoÃ n táº¥t há»“ sÆ¡ nhÃ¢n sá»±.</div>
                         <div class="notif-time">
-                          <i class="fa-regular fa-clock me-1"></i>10 phút trước
+                          <i class="fa-regular fa-clock me-1"></i>10 phÃºt trÆ°á»›c
                         </div>
                       </div>
                     </div>
@@ -291,12 +298,12 @@
                       </div>
                       <div class="notif-content">
                         <div class="notif-item-title">
-                          <span>Đơn xin nghỉ phép mới</span>
+                          <span>ÄÆ¡n xin nghá»‰ phÃ©p má»›i</span>
                           <span class="unread-dot"></span>
                         </div>
-                        <div class="notif-item-desc">Trần Thị B nộp đơn xin nghỉ phép 2 ngày.</div>
+                        <div class="notif-item-desc">Tráº§n Thá»‹ B ná»™p Ä‘Æ¡n xin nghá»‰ phÃ©p 2 ngÃ y.</div>
                         <div class="notif-time">
-                          <i class="fa-regular fa-clock me-1"></i>30 phút trước
+                          <i class="fa-regular fa-clock me-1"></i>30 phÃºt trÆ°á»›c
                         </div>
                       </div>
                     </div>
@@ -306,14 +313,14 @@
                       </div>
                       <div class="notif-content">
                         <div class="notif-item-title">
-                          <span>Hợp đồng sắp hết hạn</span>
+                          <span>Há»£p Ä‘á»“ng sáº¯p háº¿t háº¡n</span>
                           <span class="unread-dot"></span>
                         </div>
                         <div class="notif-item-desc">
-                          5 hợp đồng nhân sự sẽ hết hạn trong 7 ngày tới.
+                          5 há»£p Ä‘á»“ng nhÃ¢n sá»± sáº½ háº¿t háº¡n trong 7 ngÃ y tá»›i.
                         </div>
                         <div class="notif-time">
-                          <i class="fa-regular fa-clock me-1"></i>1 giờ trước
+                          <i class="fa-regular fa-clock me-1"></i>1 giá» trÆ°á»›c
                         </div>
                       </div>
                     </div>
@@ -323,11 +330,11 @@
                       </div>
                       <div class="notif-content">
                         <div class="notif-item-title">
-                          <span>Duyệt tăng lương</span>
+                          <span>Duyá»‡t tÄƒng lÆ°Æ¡ng</span>
                         </div>
-                        <div class="notif-item-desc">Đề xuất tăng lương Q3 đã được phê duyệt.</div>
+                        <div class="notif-item-desc">Äá» xuáº¥t tÄƒng lÆ°Æ¡ng Q3 Ä‘Ã£ Ä‘Æ°á»£c phÃª duyá»‡t.</div>
                         <div class="notif-time">
-                          <i class="fa-regular fa-clock me-1"></i>3 giờ trước
+                          <i class="fa-regular fa-clock me-1"></i>3 giá» trÆ°á»›c
                         </div>
                       </div>
                     </div>
@@ -337,11 +344,11 @@
                       </div>
                       <div class="notif-content">
                         <div class="notif-item-title">
-                          <span>Thông báo từ BQT</span>
+                          <span>ThÃ´ng bÃ¡o tá»« BQT</span>
                         </div>
-                        <div class="notif-item-desc">Lịch nghỉ lễ Quốc Khánh 2/9 chính thức.</div>
+                        <div class="notif-item-desc">Lá»‹ch nghá»‰ lá»… Quá»‘c KhÃ¡nh 2/9 chÃ­nh thá»©c.</div>
                         <div class="notif-time">
-                          <i class="fa-regular fa-clock me-1"></i>5 giờ trước
+                          <i class="fa-regular fa-clock me-1"></i>5 giá» trÆ°á»›c
                         </div>
                       </div>
                     </div>
@@ -354,7 +361,7 @@
                       data-bs-target="#nexusAllNotifModal"
                       id="openNotifModalBtn"
                     >
-                      <span>Xem tất cả thông báo</span>
+                      <span>Xem táº¥t cáº£ thÃ´ng bÃ¡o</span>
                       <i class="fa-solid fa-chevron-right fs-xs"></i>
                     </button>
                   </div>
@@ -436,11 +443,11 @@
 
           <!-- Quick Stat Summary Cards Row (4 Cards Layout - Top-Right Pill & Bottom-Right Icon) -->
           <div class="row row-cols-2 row-cols-xl-4 g-2 g-md-3 mb-4">
-            <!-- Card 1: Tổng Số Quốc Gia -->
+            <!-- Card 1: Tá»•ng Sá»‘ Quá»‘c Gia -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-purple">
                 <div class="metric-pastel-top">
-                  <span class="metric-pastel-title">TỔNG QUỐC GIA</span>
+                  <span class="metric-pastel-title">Tá»”NG QUá»C GIA</span>
                   <span class="metric-tag-pill">100% Global</span>
                 </div>
                 <div class="metric-pastel-mid">
@@ -450,16 +457,16 @@
                   </div>
                 </div>
                 <div class="metric-pastel-sub">
-                  <i class="fa-solid fa-layer-group me-1 text-primary"></i>Đồng bộ dữ liệu
+                  <i class="fa-solid fa-layer-group me-1 text-primary"></i>Äá»“ng bá»™ dá»¯ liá»‡u
                 </div>
               </div>
             </div>
 
-            <!-- Card 2: Quốc Gia Hoạt Động -->
+            <!-- Card 2: Quá»‘c Gia Hoáº¡t Äá»™ng -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-amber">
                 <div class="metric-pastel-top">
-                  <span class="metric-pastel-title">HOẠT ĐỘNG</span>
+                  <span class="metric-pastel-title">HOáº T Äá»˜NG</span>
                   <span class="metric-tag-pill">85.8% Active</span>
                 </div>
                 <div class="metric-pastel-mid">
@@ -469,16 +476,16 @@
                   </div>
                 </div>
                 <div class="metric-pastel-sub">
-                  <i class="fa-solid fa-shield-halved me-1 text-success"></i>Tuân thủ vận hành
+                  <i class="fa-solid fa-shield-halved me-1 text-success"></i>TuÃ¢n thá»§ váº­n hÃ nh
                 </div>
               </div>
             </div>
 
-            <!-- Card 3: Thị Trường Trọng Điểm -->
+            <!-- Card 3: Thá»‹ TrÆ°á»ng Trá»ng Äiá»ƒm -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-indigo">
                 <div class="metric-pastel-top">
-                  <span class="metric-pastel-title">TRỌNG ĐIỂM</span>
+                  <span class="metric-pastel-title">TRá»ŒNG ÄIá»‚M</span>
                   <span class="metric-tag-pill">40.0% Priority</span>
                 </div>
                 <div class="metric-pastel-mid">
@@ -488,16 +495,16 @@
                   </div>
                 </div>
                 <div class="metric-pastel-sub">
-                  <i class="fa-solid fa-fire me-1 text-danger"></i>Ưu tiên mở rộng
+                  <i class="fa-solid fa-fire me-1 text-danger"></i>Æ¯u tiÃªn má»Ÿ rá»™ng
                 </div>
               </div>
             </div>
 
-            <!-- Card 4: Vùng & Châu Lục -->
+            <!-- Card 4: VÃ¹ng & ChÃ¢u Lá»¥c -->
             <div class="col">
               <div class="metric-card-pastel card-pastel-mint">
                 <div class="metric-pastel-top">
-                  <span class="metric-pastel-title">VÙNG & CHÂU LỤC</span>
+                  <span class="metric-pastel-title">VÃ™NG & CHÃ‚U Lá»¤C</span>
                   <span class="metric-tag-pill">4 Regions</span>
                 </div>
                 <div class="metric-pastel-mid">
@@ -507,7 +514,7 @@
                   </div>
                 </div>
                 <div class="metric-pastel-sub">
-                  <i class="fa-solid fa-compass me-1 text-warning"></i>Phân bổ địa lý
+                  <i class="fa-solid fa-compass me-1 text-warning"></i>PhÃ¢n bá»• Ä‘á»‹a lÃ½
                 </div>
               </div>
             </div>
@@ -1103,7 +1110,7 @@
                       <div class="d-flex align-items-center gap-2">
                         <div
                           style="
-                            background: linear-gradient(135deg, #06b6d4, #0e7490);
+                            background: linear-gradient(135deg, #3c7c91, #295d6e);
                             width: 32px;
                             height: 32px;
                             border-radius: 50%;
@@ -1175,7 +1182,7 @@
                       <div class="d-flex align-items-center gap-2">
                         <div
                           style="
-                            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+                            background: linear-gradient(135deg, #4c6f94, #2a4460);
                             width: 32px;
                             height: 32px;
                             border-radius: 50%;
@@ -1247,7 +1254,7 @@
                       <div class="d-flex align-items-center gap-2">
                         <div
                           style="
-                            background: linear-gradient(135deg, #10b981, #047857);
+                            background: linear-gradient(135deg, #3d7d63, #245541);
                             width: 32px;
                             height: 32px;
                             border-radius: 50%;
@@ -1323,7 +1330,7 @@
                       <div class="d-flex align-items-center gap-2">
                         <div
                           style="
-                            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+                            background: linear-gradient(135deg, #845279, #583150);
                             width: 32px;
                             height: 32px;
                             border-radius: 50%;
@@ -1397,7 +1404,7 @@
                       <div class="d-flex align-items-center gap-2">
                         <div
                           style="
-                            background: linear-gradient(135deg, #f59e0b, #b45309);
+                            background: linear-gradient(135deg, #b57f2d, #875a1a);
                             width: 32px;
                             height: 32px;
                             border-radius: 50%;
@@ -1466,7 +1473,7 @@
               <div class="app-footer-left">
                 <div class="app-footer-counter">
                   <span id="countryResultCount"
-                    >Showing <strong>1 – 20</strong> of <strong>248</strong> items</span
+                    >Showing <strong>1 â€“ 20</strong> of <strong>248</strong> items</span
                   >
                 </div>
                 <div class="app-footer-divider"></div>
@@ -1515,7 +1522,7 @@
               <div class="app-footer-right" role="navigation" aria-label="Pagination Navigation">
                 <button type="button" class="app-page-btn"
                   id="reloadCountryTableBtn"
-                  title="Tải lại dữ liệu (Bootstrap Placeholders)"
+                  title="Táº£i láº¡i dá»¯ liá»‡u (Bootstrap Placeholders)"
                   aria-label="Reload table data"
                 >
                   <i class="fa-solid fa-rotate-right"></i>
@@ -1541,7 +1548,7 @@
                   <button type="button" class="app-page-btn active" aria-current="page" data-page="1">1</button>
                   <button type="button" class="app-page-btn" data-page="2">2</button>
                   <button type="button" class="app-page-btn" data-page="3">3</button>
-                  <span class="app-page-ellipsis">…</span>
+                  <span class="app-page-ellipsis">â€¦</span>
                   <button type="button" class="app-page-btn" data-page="21">21</button>
                 </div>
 
@@ -1687,12 +1694,12 @@
                         required
                       >
                         <option value="" disabled selected>Select Region...</option>
-                        <option value="Asia">Asia (Châu Á)</option>
-                        <option value="Europe">Europe (Châu Âu)</option>
-                        <option value="North America">North America (Bắc Mỹ)</option>
-                        <option value="South America">South America (Nam Mỹ)</option>
-                        <option value="Oceania">Oceania (Châu Đại Dương)</option>
-                        <option value="Africa">Africa (Châu Phi)</option>
+                        <option value="Asia">Asia (ChÃ¢u Ã)</option>
+                        <option value="Europe">Europe (ChÃ¢u Ã‚u)</option>
+                        <option value="North America">North America (Báº¯c Má»¹)</option>
+                        <option value="South America">South America (Nam Má»¹)</option>
+                        <option value="Oceania">Oceania (ChÃ¢u Äáº¡i DÆ°Æ¡ng)</option>
+                        <option value="Africa">Africa (ChÃ¢u Phi)</option>
                       </select>
                     </div>
                   </div>
@@ -1760,8 +1767,8 @@
                       ></span>
                       <select class="form-select custom-form-select" id="modalCountryPriority">
                         <option value="High">High (Cao)</option>
-                        <option value="Standard" selected>Standard (Tiêu chuẩn)</option>
-                        <option value="Low">Low (Thấp)</option>
+                        <option value="Standard" selected>Standard (TiÃªu chuáº©n)</option>
+                        <option value="Low">Low (Tháº¥p)</option>
                       </select>
                     </div>
                   </div>
@@ -1776,8 +1783,8 @@
                         ><i class="fa-solid fa-circle-check text-success"></i
                       ></span>
                       <select class="form-select custom-form-select" id="modalCountryStatus">
-                        <option value="Active" selected>Active (Đang hoạt động)</option>
-                        <option value="Inactive">Inactive (Tạm ngừng)</option>
+                        <option value="Active" selected>Active (Äang hoáº¡t Ä‘á»™ng)</option>
+                        <option value="Inactive">Inactive (Táº¡m ngá»«ng)</option>
                       </select>
                     </div>
                   </div>
@@ -2219,19 +2226,19 @@
             <!-- Warning Icon Circle -->
             <div
               class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
-              style="width: 52px; height: 52px; background-color: rgba(239, 68, 68, 0.12); color: #ef4444;"
+              style="width: 52px; height: 52px; background-color: rgba(158, 51, 56, 0.12); color: #9e3338;"
             >
               <i class="fa-solid fa-triangle-exclamation fs-4"></i>
             </div>
 
             <!-- Title -->
             <h5 class="fw-bold text-dark mb-2" id="countryDeleteConfirmModalTitle">
-              Xác nhận xóa
+              XÃ¡c nháº­n xÃ³a
             </h5>
 
             <!-- Message -->
             <p class="text-secondary small mb-4" id="deleteModalDesc">
-              Bạn có chắc chắn muốn xóa bản ghi này?
+              Báº¡n cÃ³ cháº¯c cháº¯n muá»‘n xÃ³a báº£n ghi nÃ y?
             </p>
 
             <!-- Action Buttons -->
@@ -2241,14 +2248,14 @@
                 class="btn btn-sm btn-light border px-3 py-2 rounded-3 fw-semibold flex-fill"
                 data-bs-dismiss="modal"
               >
-                Hủy
+                Há»§y
               </button>
               <button
                 type="button"
                 class="btn btn-sm btn-danger px-3 py-2 rounded-3 fw-semibold flex-fill shadow-xs"
                 id="confirmDeleteCountryBtn"
               >
-                Xác nhận
+                XÃ¡c nháº­n
               </button>
             </div>
           </div>
@@ -2288,7 +2295,7 @@
                   id="nexusAllNotifModalTitle"
                 >
                   <i class="fa-solid fa-inbox text-primary"></i>
-                  <span>Tất cả thông báo</span>
+                  <span>Táº¥t cáº£ thÃ´ng bÃ¡o</span>
                   <span
                     class="badge bg-primary-subtle text-primary fs-xs rounded-pill px-2 py-1"
                     id="modalTotalNotifBadge"
@@ -2313,13 +2320,13 @@
               <div class="col-md-7">
                 <div class="notif-modal-filter-tabs">
                   <button type="button" class="notif-filter-btn active" data-filter="all">
-                    Tất cả
+                    Táº¥t cáº£
                   </button>
                   <button type="button" class="notif-filter-btn" data-filter="unread">
-                    Chưa đọc
+                    ChÆ°a Ä‘á»c
                   </button>
                   <button type="button" class="notif-filter-btn" data-filter="work">
-                    Công việc
+                    CÃ´ng viá»‡c
                   </button>
                 </div>
               </div>
@@ -2329,7 +2336,7 @@
                   <input
                     type="text"
                     id="modalNotifSearchInput"
-                    placeholder="Tìm kiếm thông báo..."
+                    placeholder="TÃ¬m kiáº¿m thÃ´ng bÃ¡o..."
                   />
                 </div>
               </div>
@@ -2347,14 +2354,14 @@
                   id="modalUnreadBadge"
                 >
                   <i class="fa-solid fa-circle-dot me-1 fs-xs"></i
-                  ><span id="modalUnreadCountText">3</span> chưa đọc
+                  ><span id="modalUnreadCountText">3</span> chÆ°a Ä‘á»c
                 </span>
                 <span
                   class="badge bg-secondary-subtle text-secondary rounded-pill px-2 py-1"
                   id="modalReadBadge"
                 >
                   <i class="fa-solid fa-check me-1 fs-xs"></i
-                  ><span id="modalReadCountText">2</span> đã đọc
+                  ><span id="modalReadCountText">2</span> Ä‘Ã£ Ä‘á»c
                 </span>
               </div>
               <div class="d-flex align-items-center gap-3">
@@ -2363,7 +2370,7 @@
                   class="btn btn-link btn-xs text-decoration-none text-primary fw-semibold p-0"
                   id="modalMarkAllReadBtn"
                 >
-                  <i class="fa-solid fa-check-double me-1"></i>Đánh dấu tất cả đã đọc
+                  <i class="fa-solid fa-check-double me-1"></i>ÄÃ¡nh dáº¥u táº¥t cáº£ Ä‘Ã£ Ä‘á»c
                 </button>
                 <span class="text-muted opacity-40">|</span>
                 <button
@@ -2371,7 +2378,7 @@
                   class="btn btn-link btn-xs text-decoration-none text-danger fw-semibold p-0"
                   id="modalClearReadBtn"
                 >
-                  <i class="fa-solid fa-trash-can me-1"></i>Xóa đã đọc
+                  <i class="fa-solid fa-trash-can me-1"></i>XÃ³a Ä‘Ã£ Ä‘á»c
                 </button>
               </div>
             </div>
@@ -2386,21 +2393,21 @@
                     <h6
                       class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0"
                     >
-                      <span class="text-truncate">Nhân viên mới nhập học</span>
+                      <span class="text-truncate">NhÃ¢n viÃªn má»›i nháº­p há»c</span>
                       <span
                         class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0"
-                        >Mới</span
+                        >Má»›i</span
                       >
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"
-                        ><i class="fa-regular fa-clock me-1"></i>10 phút trước</span
+                        ><i class="fa-regular fa-clock me-1"></i>10 phÃºt trÆ°á»›c</span
                       >
                       <div class="notif-modal-actions ms-1">
                         <button
                           type="button"
                           class="notif-item-action-icon mark-read-item-btn"
-                          title="Đánh dấu đã đọc"
+                          title="ÄÃ¡nh dáº¥u Ä‘Ã£ Ä‘á»c"
                           data-id="1"
                         >
                           <i class="fa-solid fa-check"></i>
@@ -2408,7 +2415,7 @@
                         <button
                           type="button"
                           class="notif-item-action-icon delete delete-item-btn"
-                          title="Xóa thông báo"
+                          title="XÃ³a thÃ´ng bÃ¡o"
                           data-id="1"
                         >
                           <i class="fa-solid fa-trash-can"></i>
@@ -2417,7 +2424,7 @@
                     </div>
                   </div>
                   <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-                    Nguyễn Văn A đã hoàn tất hồ sơ nhân sự.
+                    Nguyá»…n VÄƒn A Ä‘Ã£ hoÃ n táº¥t há»“ sÆ¡ nhÃ¢n sá»±.
                   </p>
                 </div>
               </div>
@@ -2431,21 +2438,21 @@
                     <h6
                       class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0"
                     >
-                      <span class="text-truncate">Đơn xin nghỉ phép mới</span>
+                      <span class="text-truncate">ÄÆ¡n xin nghá»‰ phÃ©p má»›i</span>
                       <span
                         class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0"
-                        >Mới</span
+                        >Má»›i</span
                       >
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"
-                        ><i class="fa-regular fa-clock me-1"></i>30 phút trước</span
+                        ><i class="fa-regular fa-clock me-1"></i>30 phÃºt trÆ°á»›c</span
                       >
                       <div class="notif-modal-actions ms-1">
                         <button
                           type="button"
                           class="notif-item-action-icon mark-read-item-btn"
-                          title="Đánh dấu đã đọc"
+                          title="ÄÃ¡nh dáº¥u Ä‘Ã£ Ä‘á»c"
                           data-id="2"
                         >
                           <i class="fa-solid fa-check"></i>
@@ -2453,7 +2460,7 @@
                         <button
                           type="button"
                           class="notif-item-action-icon delete delete-item-btn"
-                          title="Xóa thông báo"
+                          title="XÃ³a thÃ´ng bÃ¡o"
                           data-id="2"
                         >
                           <i class="fa-solid fa-trash-can"></i>
@@ -2462,7 +2469,7 @@
                     </div>
                   </div>
                   <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-                    Trần Thị B nộp đơn xin nghỉ phép 2 ngày.
+                    Tráº§n Thá»‹ B ná»™p Ä‘Æ¡n xin nghá»‰ phÃ©p 2 ngÃ y.
                   </p>
                 </div>
               </div>
@@ -2476,21 +2483,21 @@
                     <h6
                       class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0"
                     >
-                      <span class="text-truncate">Hợp đồng sắp hết hạn</span>
+                      <span class="text-truncate">Há»£p Ä‘á»“ng sáº¯p háº¿t háº¡n</span>
                       <span
                         class="badge bg-indigo text-white fs-xs px-2 py-1 rounded-pill flex-shrink-0"
-                        >Mới</span
+                        >Má»›i</span
                       >
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"
-                        ><i class="fa-regular fa-clock me-1"></i>1 giờ trước</span
+                        ><i class="fa-regular fa-clock me-1"></i>1 giá» trÆ°á»›c</span
                       >
                       <div class="notif-modal-actions ms-1">
                         <button
                           type="button"
                           class="notif-item-action-icon mark-read-item-btn"
-                          title="Đánh dấu đã đọc"
+                          title="ÄÃ¡nh dáº¥u Ä‘Ã£ Ä‘á»c"
                           data-id="3"
                         >
                           <i class="fa-solid fa-check"></i>
@@ -2498,7 +2505,7 @@
                         <button
                           type="button"
                           class="notif-item-action-icon delete delete-item-btn"
-                          title="Xóa thông báo"
+                          title="XÃ³a thÃ´ng bÃ¡o"
                           data-id="3"
                         >
                           <i class="fa-solid fa-trash-can"></i>
@@ -2507,7 +2514,7 @@
                     </div>
                   </div>
                   <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-                    5 hợp đồng nhân sự sẽ hết hạn trong 7 ngày tới.
+                    5 há»£p Ä‘á»“ng nhÃ¢n sá»± sáº½ háº¿t háº¡n trong 7 ngÃ y tá»›i.
                   </p>
                 </div>
               </div>
@@ -2521,17 +2528,17 @@
                     <h6
                       class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0"
                     >
-                      <span class="text-truncate">Duyệt tăng lương</span>
+                      <span class="text-truncate">Duyá»‡t tÄƒng lÆ°Æ¡ng</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"
-                        ><i class="fa-regular fa-clock me-1"></i>3 giờ trước</span
+                        ><i class="fa-regular fa-clock me-1"></i>3 giá» trÆ°á»›c</span
                       >
                       <div class="notif-modal-actions ms-1">
                         <button
                           type="button"
                           class="notif-item-action-icon delete delete-item-btn"
-                          title="Xóa thông báo"
+                          title="XÃ³a thÃ´ng bÃ¡o"
                           data-id="4"
                         >
                           <i class="fa-solid fa-trash-can"></i>
@@ -2540,7 +2547,7 @@
                     </div>
                   </div>
                   <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-                    Đề xuất tăng lương Q3 đã được phê duyệt.
+                    Äá» xuáº¥t tÄƒng lÆ°Æ¡ng Q3 Ä‘Ã£ Ä‘Æ°á»£c phÃª duyá»‡t.
                   </p>
                 </div>
               </div>
@@ -2554,17 +2561,17 @@
                     <h6
                       class="fw-bold mb-0 text-dark fs-sm d-flex align-items-center gap-2 min-w-0"
                     >
-                      <span class="text-truncate">Thông báo từ BQT</span>
+                      <span class="text-truncate">ThÃ´ng bÃ¡o tá»« BQT</span>
                     </h6>
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       <span class="notif-time text-muted fs-xs"
-                        ><i class="fa-regular fa-clock me-1"></i>5 giờ trước</span
+                        ><i class="fa-regular fa-clock me-1"></i>5 giá» trÆ°á»›c</span
                       >
                       <div class="notif-modal-actions ms-1">
                         <button
                           type="button"
                           class="notif-item-action-icon delete delete-item-btn"
-                          title="Xóa thông báo"
+                          title="XÃ³a thÃ´ng bÃ¡o"
                           data-id="5"
                         >
                           <i class="fa-solid fa-trash-can"></i>
@@ -2573,7 +2580,7 @@
                     </div>
                   </div>
                   <p class="text-secondary fs-xs mb-0 leading-relaxed text-truncate">
-                    Lịch nghỉ lễ Quốc Khánh 2/9 chính thức.
+                    Lá»‹ch nghá»‰ lá»… Quá»‘c KhÃ¡nh 2/9 chÃ­nh thá»©c.
                   </p>
                 </div>
               </div>
@@ -2589,7 +2596,7 @@
               <span>Enterprise Live Sync</span>
               <span class="modal-footer-divider"></span>
               <span class="d-inline-flex align-items-center gap-1"
-                ><kbd class="kbd-badge">ESC</kbd> Đóng</span
+                ><kbd class="kbd-badge">ESC</kbd> ÄÃ³ng</span
               >
             </div>
             <div class="d-flex align-items-center gap-2 ms-auto">
@@ -2598,7 +2605,7 @@
                 class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3"
                 data-bs-dismiss="modal"
               >
-                <i class="fa-solid fa-xmark me-1"></i> Đóng
+                <i class="fa-solid fa-xmark me-1"></i> ÄÃ³ng
               </button>
             </div>
           </div>
