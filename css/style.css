@@ -5509,9 +5509,14 @@ apex-grid::part(paginator) {
 [data-theme=dark] .modal-content .btn-close {
   filter: invert(1) grayscale(100%) brightness(200%);
 }
-[data-theme=dark] .modal-content .input-group-text {
+[data-theme=dark] .modal-content .input-group:not(.custom-input-group) > .input-group-text {
   background-color: var(--bg-hover) !important;
   border-color: var(--border-color) !important;
+  color: var(--text-muted) !important;
+}
+[data-theme=dark] .modal-content .custom-input-group .input-group-text {
+  background-color: transparent !important;
+  border: none !important;
   color: var(--text-muted) !important;
 }
 [data-theme=dark] .custom-modal .modal-content,
