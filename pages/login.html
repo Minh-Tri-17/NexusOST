@@ -208,13 +208,13 @@
 
                 <div class="topic-media">
                   <img
-                    src="../assets/topic-light.png"
+                    src="../assets/topic-mutil-light.png"
                     alt="Nexus Enterprise Overview"
                     class="topic-img topic-img--light"
                     draggable="false"
                   />
                   <img
-                    src="../assets/topic-dark.png"
+                    src="../assets/topic-mutil-dark.png"
                     alt=""
                     aria-hidden="true"
                     class="topic-img topic-img--dark"
@@ -787,6 +787,8 @@
       // synced with the single theme toggle listener in js/app.js
       const themeIcon = document.getElementById("themeToggleIcon");
       const topicShowcase = document.getElementById("topicShowcase");
+      const topicImgLight = document.querySelector(".topic-img--light");
+      const topicImgDark = document.querySelector(".topic-img--dark");
 
       function updateThemeUI() {
         const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
@@ -798,6 +800,22 @@
         }
         if (topicShowcase) {
           topicShowcase.classList.toggle("is-dark", isDark);
+        }
+        if (topicImgLight) {
+          const lightSrc = isMulti
+            ? "../assets/topic-mutil-light.png"
+            : "../assets/topic-mono-light.png";
+          if (topicImgLight.getAttribute("src") !== lightSrc) {
+            topicImgLight.setAttribute("src", lightSrc);
+          }
+        }
+        if (topicImgDark) {
+          const darkSrc = isMulti
+            ? "../assets/topic-mutil-dark.png"
+            : "../assets/topic-mono-dark.png";
+          if (topicImgDark.getAttribute("src") !== darkSrc) {
+            topicImgDark.setAttribute("src", darkSrc);
+          }
         }
         document.documentElement.style.colorScheme = isDark ? "dark" : "light";
         const themeMeta = document.querySelector('meta[name="theme-color"]');
