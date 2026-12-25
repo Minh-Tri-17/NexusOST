@@ -1,0 +1,32 @@
+.country-avatar-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.country-avatar-badge.avatar-blue {
+  background: linear-gradient(135deg, #4c6f94, #2a4460);
+}
+.country-avatar-badge.avatar-green {
+  background: linear-gradient(135deg, #3d7d63, #245541);
+}
+.country-avatar-badge.avatar-purple {
+  background: linear-gradient(135deg, #845279, #583150);
+}
+.country-avatar-badge.avatar-amber {
+  background: linear-gradient(135deg, #b57f2d, #875a1a);
+}
+.country-avatar-badge.avatar-pink {
+  background: linear-gradient(135deg, #a65170, #823854);
+}
+.country-avatar-badge.avatar-red,
+.country-avatar-badge.avatar-deleted {
+  background: linear-gradient(135deg, #b03e42, #7d2428);
+  opacity: 0.85;
+}

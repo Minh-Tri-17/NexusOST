@@ -1,0 +1,137 @@
+.import-dropzone {
+  border: 2px dashed rgba(77, 32, 29, 0.38);
+  background: rgba(77, 32, 29, 0.04);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  position: relative;
+}
+.import-dropzone:hover,
+.import-dropzone.dragover {
+  border-color: var(--palette-brown-600, #4d201d);
+  background: rgba(77, 32, 29, 0.09);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -6px rgba(77, 32, 29, 0.16);
+}
+.dropzone-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(209, 154, 149, 0.16) 0%, rgba(77, 32, 29, 0.14) 100%);
+  color: var(--palette-brown-600, #4d201d);
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+.import-dropzone:hover .dropzone-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+.file-preview-card {
+  background: rgba(77, 32, 29, 0.06);
+  border: 1px solid rgba(77, 32, 29, 0.24);
+  border-radius: 14px;
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+[data-theme=dark] .import-dropzone:hover,
+[data-theme=dark] .import-dropzone.dragover {
+  border-color: #d19a95;
+  background: rgba(209, 154, 149, 0.12);
+  box-shadow: 0 8px 24px -6px rgba(209, 154, 149, 0.22);
+}
+.bg-indigo {
+  background-color: #625c8a !important;
+}
+.bg-soft-indigo {
+  background-color: rgba(98, 92, 138, 0.12) !important;
+}
+.custom-import-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent) !important;
+  overflow: hidden;
+}
+.custom-import-progress .progress-bar.bg-indigo {
+  background-color: var(--accent) !important;
+}
+.custom-radio-card {
+  transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out, background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+}
+.custom-radio-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent) !important;
+  background: color-mix(in srgb, var(--accent) 5%, transparent) !important;
+  transform: translateY(-1px);
+}
+.custom-radio-card:has(.form-check-input:checked) {
+  border-color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 9%, transparent) !important;
+  box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.custom-radio-card.disabled,
+.custom-radio-card:has(.form-check-input:disabled) {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  background: rgba(241, 237, 236, 0.6) !important;
+  border-color: var(--bs-border-color, #e2d7d5) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.custom-radio-card.disabled:hover,
+.custom-radio-card:has(.form-check-input:disabled):hover {
+  border-color: var(--bs-border-color, #e2d7d5) !important;
+  background: rgba(241, 237, 236, 0.6) !important;
+  transform: none !important;
+}
+[data-theme=dark] .import-dropzone {
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+[data-theme=dark] .dropzone-icon {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--accent-mid) 22%, transparent) 100%);
+  color: var(--accent-hover);
+}
+[data-theme=dark] .file-preview-card {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+[data-theme=dark] .bg-soft-indigo {
+  background-color: color-mix(in srgb, var(--soft-indigo-text) 18%, transparent) !important;
+}
+[data-theme=dark] .custom-import-progress {
+  background: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+}
+[data-theme=dark] .custom-radio-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme=dark] .custom-radio-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent) !important;
+  background: color-mix(in srgb, var(--accent) 9%, transparent) !important;
+}
+[data-theme=dark] .custom-radio-card:has(.form-check-input:checked) {
+  border-color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 14%, transparent) !important;
+  box-shadow: 0 4px 14px -3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+[data-theme=dark] .custom-radio-card.disabled,
+[data-theme=dark] .custom-radio-card:has(.form-check-input:disabled) {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+[data-theme=dark] .custom-radio-card.disabled:hover,
+[data-theme=dark] .custom-radio-card:has(.form-check-input:disabled):hover {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  transform: none !important;
+}

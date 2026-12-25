@@ -1,0 +1,52 @@
+#chartMonthlyOverview {
+  width: 100% !important;
+}
+#chartMonthlyOverview .apexcharts-canvas,
+#chartMonthlyOverview .apexcharts-svg {
+  width: 100% !important;
+}
+.live-pulse-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-success);
+  border-radius: 50%;
+  animation: pulseDotAnimation 1.8s infinite;
+}
+.apexcharts-gridline {
+  stroke: var(--border-color) !important;
+  stroke-dasharray: 4 !important;
+  stroke-opacity: 0.9 !important;
+}
+.apexcharts-datalabel-value,
+text.apexcharts-datalabel-value {
+  fill: var(--text-main) !important;
+}
+.apexcharts-datalabel-label,
+text.apexcharts-datalabel-label {
+  fill: var(--text-muted) !important;
+}
+.apexcharts-pie-series path,
+.apexcharts-donut-slice {
+  stroke: var(--apexcharts-donut-stroke) !important;
+}
+.donut-dot-1 { background-color: #4d201d; }
+.donut-dot-2 { background-color: #8f5738; }
+.donut-dot-3 { background-color: #c99b68; }
+.donut-dot-4 { background-color: #59524c; }
+.donut-dot-5 { background-color: #9c8d82; }
+.donut-dot-6 { background-color: #7a393a; }
+.donut-dot-7 { background-color: #d1c6be; }
+[data-theme="dark"] .donut-dot-1 { background-color: #d4b08a; }
+[data-theme="dark"] .donut-dot-2 { background-color: #9e5848; }
+[data-theme="dark"] .donut-dot-3 { background-color: #635b54; }
+[data-theme="dark"] .donut-dot-4 { background-color: #e8d5b7; }
+[data-theme="dark"] .donut-dot-5 { background-color: #b88454; }
+[data-theme="dark"] .donut-dot-6 { background-color: #8a8178; }
+[data-theme="dark"] .donut-dot-7 { background-color: #6b2f2a; }
+[data-palette="multi"] .donut-dot-1 { background-color: #60a5fa; }
+[data-palette="multi"] .donut-dot-2 { background-color: #c084fc; }
+[data-palette="multi"] .donut-dot-3 { background-color: #34d399; }
+[data-palette="multi"] .donut-dot-4 { background-color: #fbbf24; }
+[data-palette="multi"] .donut-dot-5 { background-color: #f472b6; }
+[data-palette="multi"] .donut-dot-6 { background-color: #38bdf8; }
+[data-palette="multi"] .donut-dot-7 { background-color: #a78bfa; }

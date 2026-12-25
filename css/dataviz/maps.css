@@ -1,0 +1,53 @@
+[data-theme=dark] #map .apexmaps-sphere {
+  fill: #121110 !important;
+}
+[data-theme=dark] #map .apexmaps-feature[fill="#eeeeee"],
+[data-theme=dark] #map .apexmaps-feature[fill="#EEEEEE"],
+[data-theme=dark] #map .apexmaps-feature[fill="#ebe5e1"] {
+  fill: #262320 !important;
+  stroke: #121110 !important;
+}
+[data-theme=dark] #map .apexmaps-label {
+  fill: var(--text-main) !important;
+  stroke: #121110 !important;
+  paint-order: stroke fill;
+}
+[data-theme=dark] #map .apexmaps-zoom {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme=dark] #map .apexmaps-zoom-button {
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme=dark] #map .apexmaps-zoom-button:hover {
+  background: var(--bg-hover) !important;
+}
+[data-theme=dark] #map .apexmaps-legend,
+[data-theme=dark] #map .apexmaps-legend-title,
+[data-theme=dark] #map .apexmaps-legend-item {
+  color: var(--text-muted) !important;
+}
+[data-theme=dark] #map .apexmaps-tooltip {
+  background: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+#map {
+  width: 100%;
+  min-height: 560px;
+  position: relative;
+}
+#map svg {
+  overflow: visible;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+#map svg text {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+#map svg g[class*=legend] text,
+#map svg text[class*=tick],
+#map svg text {
+  font-size: 10px !important;
+  font-weight: 500 !important;
+}

@@ -1,0 +1,109 @@
+.apextree-container-wrapper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.apextree-canvas-area {
+  width: 100%;
+  min-height: 520px;
+  height: 540px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+.apextree-canvas-area svg {
+  overflow: visible;
+}
+.apextree-edge,
+.apex-tree-edge,
+svg path.apex-tree-edge,
+svg path[class*=edge] {
+  stroke: var(--border-color) !important;
+  stroke-width: 2px !important;
+  transition: stroke 0.3s ease;
+}
+.apextree-sleek-card.selected,
+.apextree-sleek-card.active,
+svg g.selected .apextree-sleek-card,
+svg g[data-selected=true] .apextree-sleek-card,
+svg g.apextree-selected .apextree-sleek-card {
+  border-color: var(--primary-600) !important;
+  box-shadow: 0 0 0 3px rgba(77, 32, 29, 0.32), 0 10px 25px -5px rgba(77, 32, 29, 0.25) !important;
+  transform: translateY(-2px) scale(1.02);
+}
+[data-theme=dark] .apextree-container-wrapper {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme=dark] .apextree-container-wrapper foreignObject > div {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+[data-theme=dark] .apextree-container-wrapper .apextree-search {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+[data-theme=dark] .apextree-container-wrapper #toolbar {
+  background-color: color-mix(in srgb, var(--bg-surface) 94%, transparent) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+[data-theme=dark] .apextree-container-wrapper #toolbar button,
+[data-theme=dark] .apextree-container-wrapper #toolbar span,
+[data-theme=dark] .apextree-container-wrapper #toolbar svg {
+  color: var(--text-main) !important;
+  stroke: var(--text-main) !important;
+}
+[data-theme=dark] .apextree-container-wrapper .apextree-sleek-card {
+  background-color: var(--bg-surface) !important;
+  border-top-color: var(--border-color) !important;
+  border-right-color: var(--border-color) !important;
+  border-bottom-color: var(--border-color) !important;
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45) !important;
+}
+[data-theme=dark] .apextree-container-wrapper .apextree-sleek-card h4 {
+  color: var(--text-main) !important;
+}
+[data-theme=dark] .apextree-container-wrapper .apextree-sleek-card > div:first-child {
+  border-color: var(--border-color) !important;
+  background-color: var(--bg-hover) !important;
+}
+[data-theme=dark] .apextree-container-wrapper .apextree-sleek-card > div:last-child > div:nth-child(2) {
+  color: var(--text-main) !important;
+}
+[data-theme=dark] .apextree-container-wrapper .apextree-sleek-card > div:last-child > div:nth-child(3) {
+  color: var(--text-muted) !important;
+}
+[data-theme=dark] .apextree-container-wrapper .apextree-search-input,
+[data-theme=dark] .apextree-container-wrapper input[placeholder*=Search] {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme=dark] .apextree-container-wrapper .apextree-search-input::placeholder,
+[data-theme=dark] .apextree-container-wrapper input[placeholder*=Search]::placeholder {
+  color: var(--text-muted) !important;
+}
+[data-theme=dark] .apextree-container-wrapper [class*=toolbar] button,
+[data-theme=dark] .apextree-container-wrapper .apextree-toolbar button,
+[data-theme=dark] .apextree-container-wrapper [class*=apextree] button {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+[data-theme=dark] .apextree-container-wrapper [class*=toolbar] button svg,
+[data-theme=dark] .apextree-container-wrapper .apextree-toolbar button svg,
+[data-theme=dark] .apextree-container-wrapper [class*=apextree] button svg {
+  stroke: var(--text-main) !important;
+  color: var(--text-main) !important;
+}
+[data-theme=dark] .apextree-container-wrapper [class*=toolbar] button:hover,
+[data-theme=dark] .apextree-container-wrapper .apextree-toolbar button:hover,
+[data-theme=dark] .apextree-container-wrapper [class*=apextree] button:hover {
+  background-color: var(--bg-hover) !important;
+}

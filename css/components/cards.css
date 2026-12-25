@@ -1,0 +1,199 @@
+.erp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.erp-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+.row > [class*=col-] > .erp-card {
+  height: 100%;
+}
+.card-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.card-title-main {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.erp-card {
+  background: var(--erp-card-bg) !important;
+  border: 1px solid var(--erp-card-border) !important;
+  box-shadow: var(--erp-card-shadow) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.metric-card-pastel {
+  border-radius: var(--radius-xl);
+  padding: 0.9rem 1rem;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--accent) 5%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.metric-card-pastel:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.metric-pastel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.metric-pastel-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.metric-tag-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px !important;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.card-pastel-blue { background: var(--soft-blue-grad); border: 1px solid var(--badge-blue-border); }
+.card-pastel-blue .metric-pastel-icon-floating { color: var(--badge-blue-text); }
+.card-pastel-blue .metric-tag-pill { background: var(--badge-blue-bg); color: var(--badge-blue-text); border: 1px solid var(--badge-blue-border); }
+.card-pastel-purple { background: var(--soft-purple-grad); border: 1px solid var(--badge-purple-border); }
+.card-pastel-purple .metric-pastel-icon-floating { color: var(--badge-purple-text); }
+.card-pastel-purple .metric-tag-pill { background: var(--badge-purple-bg); color: var(--badge-purple-text); border: 1px solid var(--badge-purple-border); }
+.card-pastel-mint { background: var(--soft-green-grad); border: 1px solid var(--badge-green-border); }
+.card-pastel-mint .metric-pastel-icon-floating { color: var(--badge-green-text); }
+.card-pastel-mint .metric-tag-pill { background: var(--badge-green-bg); color: var(--badge-green-text); border: 1px solid var(--badge-green-border); }
+.card-pastel-rose { background: var(--soft-rose-grad); border: 1px solid var(--badge-rose-border); }
+.card-pastel-rose .metric-pastel-icon-floating { color: var(--badge-rose-text); }
+.card-pastel-rose .metric-tag-pill { background: var(--badge-rose-bg); color: var(--badge-rose-text); border: 1px solid var(--badge-rose-border); }
+.card-pastel-amber { background: var(--soft-amber-grad); border: 1px solid var(--badge-amber-border); }
+.card-pastel-amber .metric-pastel-icon-floating { color: var(--badge-amber-text); }
+.card-pastel-amber .metric-tag-pill { background: var(--badge-amber-bg); color: var(--badge-amber-text); border: 1px solid var(--badge-amber-border); }
+.card-pastel-orange { background: var(--soft-orange-grad); border: 1px solid var(--badge-orange-border); }
+.card-pastel-orange .metric-pastel-icon-floating { color: var(--badge-orange-text); }
+.card-pastel-orange .metric-tag-pill { background: var(--badge-orange-bg); color: var(--badge-orange-text); border: 1px solid var(--badge-orange-border); }
+.card-pastel-teal { background: var(--soft-teal-grad); border: 1px solid var(--badge-teal-border); }
+.card-pastel-teal .metric-pastel-icon-floating { color: var(--badge-teal-text); }
+.card-pastel-teal .metric-tag-pill { background: var(--badge-teal-bg); color: var(--badge-teal-text); border: 1px solid var(--badge-teal-border); }
+.card-pastel-slate { background: var(--soft-slate-grad); border: 1px solid var(--badge-slate-border); }
+.card-pastel-slate .metric-pastel-icon-floating { color: var(--badge-slate-text); }
+.card-pastel-slate .metric-tag-pill { background: var(--badge-slate-bg); color: var(--badge-slate-text); border: 1px solid var(--badge-slate-border); }
+.card-pastel-indigo { background: var(--soft-indigo-grad); border: 1px solid var(--badge-indigo-border); }
+.card-pastel-indigo .metric-pastel-icon-floating { color: var(--badge-indigo-text); }
+.card-pastel-indigo .metric-tag-pill { background: var(--badge-indigo-bg); color: var(--badge-indigo-text); border: 1px solid var(--badge-indigo-border); }
+.card-pastel-red { background: var(--soft-red-grad); border: 1px solid var(--badge-red-border); }
+.card-pastel-red .metric-pastel-icon-floating { color: var(--badge-red-text); }
+.card-pastel-red .metric-tag-pill { background: var(--badge-red-bg); color: var(--badge-red-text); border: 1px solid var(--badge-red-border); }
+.metric-pastel-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.metric-pastel-val {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+.metric-pastel-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.metric-pastel-icon-floating {
+  width: 38px;
+  height: 38px;
+  background: #ffffff;
+  color: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 12%, transparent);
+  flex-shrink: 0;
+}
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-blue .metric-pastel-sub i { color: var(--badge-blue-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-mint .metric-pastel-sub i { color: var(--badge-green-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-amber .metric-pastel-sub i { color: var(--badge-amber-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-rose .metric-pastel-sub i { color: var(--badge-rose-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-red .metric-pastel-sub i { color: var(--badge-red-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-purple .metric-pastel-sub i { color: var(--badge-purple-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-orange .metric-pastel-sub i { color: var(--badge-orange-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-teal .metric-pastel-sub i { color: var(--badge-teal-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-slate .metric-pastel-sub i { color: var(--badge-slate-text) !important; }
+[data-theme=dark]:not([data-palette="multi"]) .card-pastel-indigo .metric-pastel-sub i { color: var(--badge-indigo-text) !important; }
+[data-theme=dark] .metric-pastel-icon-floating {
+  background: rgba(255, 248, 240, 0.09);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent),
+    0 3px 10px rgba(0, 0, 0, 0.28);
+}
+@media (max-width: 575.98px) {
+  .metric-card-pastel {
+    padding: 0.8rem 0.85rem;
+    min-height: 0;
+    gap: 0.35rem;
+  }
+  .metric-pastel-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  .metric-pastel-title {
+    font-size: 0.64rem;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .metric-tag-pill {
+    font-size: 0.6rem;
+    padding: 0.14rem 0.45rem;
+  }
+  .metric-pastel-val {
+    font-size: 1.4rem;
+  }
+  .metric-pastel-icon-floating {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+  .metric-pastel-sub {
+    font-size: 0.68rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
