@@ -311,3 +311,19 @@
 .cursor-pointer {
   cursor: pointer !important;
 }
+
+.bg-secondary-subtle {
+  background-color: rgba(110, 92, 90, 0.14) !important;
+  background-color: color-mix(in srgb, var(--bs-secondary) 14%, transparent) !important;
+  color: var(--bs-secondary) !important;
+}
+[data-theme=dark] .bg-secondary-subtle {
+  background-color: rgba(168, 159, 150, 0.18) !important;
+  background-color: color-mix(in srgb, var(--bs-secondary) 20%, transparent) !important;
+  color: var(--text-main, #f5f1ec) !important;
+}
+[data-theme=dark] .bg-secondary-subtle.text-secondary,
+[data-theme=dark] .bg-secondary-subtle .text-secondary {
+  color: inherit !important;
+}
+
