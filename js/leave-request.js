@@ -131,7 +131,7 @@ function initLeaveCellQuickCreate() {
           ? `<span class="ot-cap-flag is-exceeded">Over</span>`
           : capLvl === "warning"
           ? `<span class="ot-cap-flag is-warning">Near</span>`
-          : "";
+          : `<span class="ot-cap-flag is-normal">Safe</span>`;
 
       let totalTd = tr.querySelector("td.col-leave-total");
       if (!totalTd) {

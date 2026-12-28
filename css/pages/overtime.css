@@ -179,6 +179,10 @@
   padding: 0.08rem 0.38rem;
   border-radius: 9999px;
 }
+.ot-cap-flag.is-normal {
+  background-color: #ccfbf1;
+  color: #0f766e;
+}
 .ot-cap-flag.is-warning {
   background-color: #fef3c7;
   color: #b45309;
@@ -186,6 +190,10 @@
 .ot-cap-flag.is-exceeded {
   background-color: #fee2e2;
   color: #b91c1c;
+}
+[data-theme="dark"] .ot-cap-flag.is-normal {
+  background-color: rgba(13, 148, 136, 0.22);
+  color: #2dd4bf;
 }
 [data-theme="dark"] .ot-cap-flag.is-warning {
   background-color: rgba(245, 158, 11, 0.22);
