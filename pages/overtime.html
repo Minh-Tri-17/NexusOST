@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fc" />
+    <script>
+      (function () {
+        try {
+          if (
+            localStorage.getItem("nexus_sidebar_collapsed") === "true" &&
+            window.innerWidth >= 992
+          ) {
+            document.documentElement.classList.add("sidebar-collapsed");
+          }
+          var theme = localStorage.getItem("nexus_theme");
+          var palette = localStorage.getItem("nexus_palette") || "multi";
+          document.documentElement.setAttribute("data-palette", palette);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (theme === "dark") {
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "dark";
+            if (themeMeta) themeMeta.setAttribute("content", palette === "multi" ? "#121214" : "#121110");
+          } else {
+            if (theme) document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = "light";
+            if (themeMeta) themeMeta.setAttribute("content", palette === "multi" ? "#f5f7fc" : "#f7f5f3");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+    <title>Overtime Management - Nexus Enterprise ERP & HRM</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome 6 -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a class="skip-to-content" href="#main-content">Skip to main content</a>
+    <div class="app-wrapper">
+      <!-- Sidebar -->
+      <aside class="app-sidebar">
+        <div class="sidebar-header">
+          <img src="../assets/logo-multi.png" alt="Nexus Logo" width="42" height="42" class="brand-logo-img" />
+          <div class="sidebar-brand-info min-w-0 flex-grow-1">
+            <h1 class="brand-title text-truncate" title="Nexus">Nexus</h1>
+            <div class="brand-subtitle text-truncate" title="Human Resource & Sales">
+              Human Resource &amp; Sales
+            </div>
+          </div>
+          <button
+            type="button"
+            class="sidebar-mobile-close d-lg-none"
+            aria-label="Close navigation menu"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-link" title="Dashboard">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="employees.html" class="nav-link" title="Employees">
+            <i class="fa-solid fa-user-group"></i>
+            <span>Employees</span>
+          </a>
+          <a href="recruitment.html" class="nav-link" title="Recruitment">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Recruitment</span>
+          </a>
+          <a href="leave-request.html" class="nav-link" title="Leave Management">
+            <i class="fa-solid fa-calendar-minus"></i>
+            <span>Leave Management</span>
+          </a>
+          <a href="overtime.html" class="nav-link active" title="Overtime">
+            <i class="fa-solid fa-business-time"></i>
+            <span>Overtime</span>
+          </a>
+          <div class="nav-item-collapsible">
+            <a
+              class="nav-link collapse-toggle collapsed"
+              data-bs-toggle="collapse"
+              href="#collapseCategories"
+              role="button"
+              aria-expanded="false"
+              aria-controls="collapseCategories"
+            >
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Categories</span>
+              <i class="fa-solid fa-plus toggle-chevron ms-auto"></i>
+            </a>
+            <div class="collapse" id="collapseCategories">
+              <div class="submenu-list">
+                <div class="submenu-header">Geography</div>
+                <a href="country.html" class="submenu-link">
+                  <i class="fa-solid fa-globe"></i>
+                  <span>Country</span>
+                </a>
+                <a href="province.html" class="submenu-link">
+                  <i class="fa-solid fa-map"></i>
+                  <span>Province</span>
+                </a>
+                <a href="ward.html" class="submenu-link">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>Ward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="settings.html" class="nav-link" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer-graphic">
+          <div class="sidebar-system-status-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="status-indicator-pill">
+                <span class="live-pulse-dot"></span>
+                <span class="status-text">Operational</span>
+              </div>
+              <span class="version-badge">v2.4.0</span>
+            </div>
+            <div class="status-brand-title">
+              <i class="fa-solid fa-cube brand-icon"></i>
+              <span>NexusOST Enterprise</span>
+            </div>
+            <div class="status-footer-sub">
+              <span>&copy; 2026 Suite</span>
+              <span class="status-dot-sep">&bull;</span>
+              <span class="uptime-tag"><i class="fa-solid fa-bolt me-1"></i>99.9% Uptime</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="app-main" id="main-content" tabindex="-1">
+        <!-- Top Navbar -->
+        <header class="app-topbar">
+          <div class="d-flex align-items-center gap-3">
+            <button type="button" class="btn btn-sm btn-light" id="sidebarToggleBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="topbar-search-box d-none d-sm-block position-relative">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="search"
+                name="topbarSearch"
+                aria-label="Global search"
+                id="topbarSearchInput"
+                placeholder="Search employees, sales deals, reports..."
+              />
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="topbar-action-group">
+              <div class="dropdown d-inline-block">
+                <button
+                  class="btn-icon-action"
+                  id="langTranslateBtn"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Select language"
+                  title="Select Language"
+                >
+                  <i class="fa-solid fa-language"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end lang-dropdown-menu">
+                  <li>
+                    <div class="dropdown-header">
+                      <i class="fa-solid fa-globe me-1"></i> Ngôn ngữ / Language
+                    </div>
+                  </li>
+                  <li><hr class="dropdown-divider my-1" /></li>
+                  <li>
+                    <button type="button" class="dropdown-item active" data-lang="vi">
+                      <div class="d-flex align-items-center gap-2">
+                        <img src="../assets/flag-vn.png" alt="" width="20" height="14" class="lang-flag" />
+                        <span class="lang-name">Tiếng Việt</span>
+                      </div>
+                      <i class="fa-solid fa-check lang-check"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="dropdown-item" data-lang="en">
+                      <div class="d-flex align-items-center gap-2">
+                        <img src="../assets/flag-us.png" alt="" width="20" height="14" class="lang-flag" />
+                        <span class="lang-name">English</span>
+                      </div>
+                      <i class="fa-solid fa-check lang-check"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="dropdown-item" data-lang="jp">
+                      <div class="d-flex align-items-center gap-2">
+                        <img src="../assets/flag-jp.png" alt="" width="20" height="14" class="lang-flag" />
+                        <span class="lang-name">日本語</span>
+                      </div>
+                      <i class="fa-solid fa-check lang-check"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="dropdown-item" data-lang="cn">
+                      <div class="d-flex align-items-center gap-2">
+                        <img src="../assets/flag-cn.png" alt="" width="20" height="14" class="lang-flag" />
+                        <span class="lang-name">中文</span>
+                      </div>
+                      <i class="fa-solid fa-check lang-check"></i>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="dropdown-item" data-lang="fr">
+                      <div class="d-flex align-items-center gap-2">
+                        <img src="../assets/flag-fr.png" alt="" width="20" height="14" class="lang-flag" />
+                        <span class="lang-name">Français</span>
+                      </div>
+                      <i class="fa-solid fa-check lang-check"></i>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <button type="button" class="btn-icon-action" id="paletteToggleBtn" title="Switch to Monochrome Mode" aria-label="Switch to Monochrome Mode" aria-pressed="true">
+                <i class="fa-solid fa-palette" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" class="btn-icon-action" id="themeToggleBtn" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">
+                <i class="fa-regular fa-moon" aria-hidden="true"></i>
+              </button>
+
+              <!-- Notifications Bell Dropdown -->
+              <div class="dropdown d-inline-block notif-wrapper">
+                <button
+                  type="button"
+                  class="btn-icon-action has-unread"
+                  aria-label="Notifications"
+                  id="notifBellBtn"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  aria-expanded="false"
+                  title="Notifications"
+                >
+                  <i class="fa-regular fa-bell"></i>
+                  <span class="badge-dot" aria-hidden="true">3</span>
+                </button>
+
+                <div
+                  class="dropdown-menu dropdown-menu-end notif-dropdown p-0"
+                  aria-labelledby="notifBellBtn"
+                  id="nexusNotifDropdownMenu"
+                >
+                  <div class="notif-header">
+                    <div class="notif-title">
+                      <i class="fa-solid fa-bell text-primary"></i> Thông báo
+                      <span class="notif-count-badge" id="dropdownUnreadBadge">3 chưa đọc</span>
+                    </div>
+                    <button type="button" class="notif-action-btn" id="dropdownMarkAllReadBtn">
+                      <i class="fa-solid fa-check-double me-1"></i> Đánh dấu đã đọc
+                    </button>
+                  </div>
+                  <div class="notif-body">
+                    <div class="notif-item unread" data-notif-id="1">
+                      <div class="notif-icon bg-warning-subtle text-warning">
+                        <i class="fa-solid fa-business-time"></i>
+                      </div>
+                      <div class="notif-content">
+                        <div class="notif-item-title">
+                          <span>Overtime Cap Warning</span>
+                          <span class="unread-dot"></span>
+                        </div>
+                        <div class="notif-item-desc">Minh Quan Nguyen reached 38.5 / 40h monthly OT cap.</div>
+                        <div class="notif-time"><i class="fa-regular fa-clock me-1"></i>12 mins ago</div>
+                      </div>
+                    </div>
+                    <div class="notif-item unread" data-notif-id="2">
+                      <div class="notif-icon bg-primary-subtle text-primary">
+                        <i class="fa-solid fa-users"></i>
+                      </div>
+                      <div class="notif-content">
+                        <div class="notif-item-title">
+                          <span>Group OT Request Submitted</span>
+                          <span class="unread-dot"></span>
+                        </div>
+                        <div class="notif-item-desc">Platform Release Squad submitted 4 weekend OT requests.</div>
+                        <div class="notif-time"><i class="fa-regular fa-clock me-1"></i>35 mins ago</div>
+                      </div>
+                    </div>
+                    <div class="notif-item unread" data-notif-id="3">
+                      <div class="notif-icon bg-danger-subtle text-danger">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                      </div>
+                      <div class="notif-content">
+                        <div class="notif-item-title">
+                          <span>Monthly OT Limit Exceeded</span>
+                          <span class="unread-dot"></span>
+                        </div>
+                        <div class="notif-item-desc">Hoang Nam Pham exceeded 40h/month threshold (42.0h).</div>
+                        <div class="notif-time"><i class="fa-regular fa-clock me-1"></i>1 hour ago</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="notif-footer">
+                    <button
+                      type="button"
+                      class="notif-show-more"
+                      data-bs-toggle="modal"
+                      data-bs-target="#nexusAllNotifModal"
+                      id="openNotifModalBtn"
+                    >
+                      <span>Xem tất cả thông báo</span>
+                      <i class="fa-solid fa-chevron-right fs-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dropdown">
+              <button
+                type="button"
+                class="user-profile-menu dropdown-toggle"
+                data-bs-toggle="dropdown"
+                data-bs-display="static"
+                aria-expanded="false"
+              >
+                <div class="avatar-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
+                    alt="Tristan Nguyen Avatar"
+                    width="40" height="40" class="user-avatar-img"
+                  />
+                  <span class="avatar-status-online" title="Online"></span>
+                </div>
+                <div class="user-info-text d-none d-md-block text-start">
+                  <p class="user-name">Tristan Nguyen</p>
+                  <p class="user-role">Administrator</p>
+                </div>
+                <i class="fa-solid fa-chevron-down dropdown-chevron ms-1 text-muted"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
+                <li class="dropdown-header-info">
+                  <img
+                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
+                    alt="Tristan Nguyen"
+                    width="38" height="38" class="header-avatar"
+                  />
+                  <div class="header-details">
+                    <div class="header-name">Tristan Nguyen</div>
+                    <div class="header-email">tristan.nguyen@nexusost.com</div>
+                  </div>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="settings.html">
+                    <span class="dropdown-icon-box"><i class="fa-regular fa-user"></i></span>
+                    <span class="flex-grow-1">Profile</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="settings.html">
+                    <span class="dropdown-icon-box"><i class="fa-solid fa-sliders"></i></span>
+                    <span class="flex-grow-1">Preferences</span>
+                  </a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item dropdown-item-danger text-danger" href="login.html">
+                    <span class="dropdown-icon-box danger"
+                      ><i class="fa-solid fa-right-from-bracket"></i
+                    ></span>
+                    <span class="flex-grow-1">Log out</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content Container -->
+        <div class="page-container">
+          <!-- Page Header -->
+          <div class="mb-4">
+            <h2 class="h3 fw-bold text-dark mb-1">Overtime Management</h2>
+            <p class="text-muted mb-0">
+              Review overtime requests, verify rate multipliers (150% / 200% / 300%), enforce labor law caps, and manage paid vs. comp-off balances.
+            </p>
+          </div>
+
+          <!-- Quick Stat Summary Cards Row (4 Cards Layout) -->
+          <div class="row row-cols-2 row-cols-xl-4 g-2 g-md-3 mb-4">
+            <div class="col">
+              <div class="metric-card-pastel card-pastel-blue">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">TOTAL OT HOURS</span>
+                  <span class="metric-tag-pill" id="kpiMonthTag">May 2025</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="kpiTotalHours">0.0 hrs</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-clock"></i>
+                  </div>
+                </div>
+                <div class="metric-pastel-sub" id="kpiHoursSplit">
+                  <i class="fa-solid fa-wallet text-primary me-1"></i>0h Paid &bull; 0h Comp-off
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div
+                class="metric-card-pastel card-pastel-amber ot-kpi-clickable"
+                id="kpiPendingCard"
+                role="button"
+                tabindex="0"
+                title="Click to filter Pending OT requests"
+              >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">PENDING APPROVALS</span>
+                  <span class="metric-tag-pill">Action Required</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="kpiPendingCount">0 Requests</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                  </div>
+                </div>
+                <div class="metric-pastel-sub">
+                  <i class="fa-solid fa-filter text-warning me-1"></i>Click to triage pending queue
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="metric-card-pastel card-pastel-mint">
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">PAYABLE EQUIVALENT</span>
+                  <span class="metric-tag-pill">Weighted</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="kpiPayableHours">0.0 hrs</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-coins"></i>
+                  </div>
+                </div>
+                <div class="metric-pastel-sub" id="kpiAvgMultiplier">
+                  <i class="fa-solid fa-percent text-success me-1"></i>Avg multiplier 1.50x
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div
+                class="metric-card-pastel card-pastel-purple ot-kpi-clickable"
+                id="kpiCapAlertCard"
+                role="button"
+                tabindex="0"
+                title="Click to filter employees near or over 40h/month cap"
+              >
+                <div class="metric-pastel-top">
+                  <span class="metric-pastel-title">CAP COMPLIANCE ALERTS</span>
+                  <span class="metric-tag-pill">40h / Mo Limit</span>
+                </div>
+                <div class="metric-pastel-mid">
+                  <h3 class="metric-pastel-val" id="kpiCapAlertCount">0 Staff</h3>
+                  <div class="metric-pastel-icon-floating" aria-hidden="true">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
+                </div>
+                <div class="metric-pastel-sub" id="kpiCapAlertSub">
+                  <i class="fa-solid fa-triangle-exclamation text-danger me-1"></i>Click to inspect at-risk staff
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main ERP Card Wrapper -->
+          <div class="erp-card shadow-sm rounded-4">
+            <!-- Unified Command Dock -->
+            <div
+              class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 filter-toolbar-border"
+            >
+              <!-- Left Controls: Search & Filter Toggle -->
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="position-relative" style="min-width: 245px">
+                  <i
+                    class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 filter-search-icon"
+                  ></i>
+                  <input
+                    type="search"
+                    aria-label="Search overtime requests"
+                    id="otSearchInput"
+                    class="form-control form-control-sm ps-5 pe-3 rounded-3 filter-input"
+                    placeholder="Search employee, ID, project..."
+                  />
+                </div>
+
+                <button
+                  class="btn btn-sm btn-pastel-slate d-inline-flex align-items-center gap-2 px-3 rounded-3"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#otFilterCollapse"
+                  aria-expanded="false"
+                  aria-controls="otFilterCollapse"
+                  id="otFilterToggleBtn"
+                >
+                  <i class="fa-solid fa-sliders text-primary"></i> Filter
+                </button>
+              </div>
+
+              <!-- Right Controls: View Mode Toggle + Action Buttons -->
+              <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
+                <!-- View Mode Toggle (Heatmap Default vs List) -->
+                <div class="view-toggle-group" role="group" aria-label="View mode">
+                  <button
+                    type="button"
+                    class="view-toggle-btn active"
+                    id="otHeatmapViewBtn"
+                    title="Monthly OT Heatmap Grid"
+                  >
+                    <i class="fa-solid fa-table-cells"></i>
+                    <span class="d-none d-md-inline">Heatmap</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="view-toggle-btn"
+                    id="otListViewBtn"
+                    title="Request List View"
+                  >
+                    <i class="fa-solid fa-list"></i>
+                    <span class="d-none d-md-inline">List</span>
+                  </button>
+                </div>
+
+                <div class="action-bar-divider mx-1"></div>
+
+                <!-- Record CRUD Group -->
+                <div class="d-flex align-items-center gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-green d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                    id="addOtBtn"
+                  >
+                    <i class="fa-solid fa-plus"></i> Create
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-orange d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                    id="editOtBtn"
+                    title="Edit selected OT request"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-red d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                    id="deleteOtBtn"
+                    title="Delete selected OT requests"
+                  >
+                    <i class="fa-solid fa-trash-can"></i> Delete
+                  </button>
+                </div>
+
+                <div class="action-bar-divider mx-1"></div>
+
+                <!-- Data IO Group -->
+                <div class="d-flex align-items-center gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                    id="importOtBtn"
+                    data-bs-toggle="modal"
+                    data-bs-target="#otImportModal"
+                  >
+                    <i class="fa-solid fa-file-import"></i> Import
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-indigo d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 shadow-xs"
+                    id="exportOtBtn"
+                  >
+                    <i class="fa-solid fa-file-export"></i> Export
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Filter Chips Bar (Dynamically populated) -->
+            <div class="active-filter-chips-bar mb-3 d-none" id="otActiveChipsBar"></div>
+
+            <!-- Expandable Smart Filter Matrix -->
+            <div class="collapse" id="otFilterCollapse">
+              <div class="smart-filter-matrix mb-3">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                  <span class="fw-bold small text-muted text-uppercase tracking-wider">
+                    <i class="fa-solid fa-sliders text-primary me-2"></i>Overtime Filter Matrix
+                  </span>
+                  <button type="button" class="btn btn-link btn-sm text-muted p-0 text-decoration-none" id="otResetFiltersBtn">
+                    <i class="fa-solid fa-rotate-left me-1"></i>Reset Filters
+                  </button>
+                </div>
+                <div class="row g-3">
+                  <div class="col-sm-6 col-md-3 col-xl">
+                    <label class="form-label small fw-semibold text-muted" for="filterOtRate">OT Rate Type</label>
+                    <select class="form-select form-select-sm rounded-3 filter-select w-100" id="filterOtRate">
+                      <option value="">All Rates</option>
+                      <option value="150">150% — Weekday</option>
+                      <option value="200">200% — Weekend</option>
+                      <option value="300">300% — Holiday</option>
+                      <option value="night">Night Shift (+30%)</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6 col-md-3 col-xl">
+                    <label class="form-label small fw-semibold text-muted" for="filterOtStatus">Approval Status</label>
+                    <select class="form-select form-select-sm rounded-3 filter-select w-100" id="filterOtStatus">
+                      <option value="">All Statuses</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Approved">Approved</option>
+                      <option value="Rejected">Rejected</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6 col-md-3 col-xl">
+                    <label class="form-label small fw-semibold text-muted" for="filterOtComp">Compensation</label>
+                    <select class="form-select form-select-sm rounded-3 filter-select w-100" id="filterOtComp">
+                      <option value="">All Modes</option>
+                      <option value="Paid">Paid OT</option>
+                      <option value="Comp-off">Comp-off</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6 col-md-3 col-xl">
+                    <label class="form-label small fw-semibold text-muted" for="filterOtDept">Department</label>
+                    <select class="form-select form-select-sm rounded-3 filter-select w-100" id="filterOtDept">
+                      <option value="">All Departments</option>
+                      <option value="Engineering">Engineering</option>
+                      <option value="Product & QA">Product &amp; QA</option>
+                      <option value="Operations">Operations</option>
+                      <option value="Finance">Finance</option>
+                      <option value="Sales">Sales</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6 col-md-3 col-xl">
+                    <label class="form-label small fw-semibold text-muted" for="filterOtMonth">Month</label>
+                    <input
+                      type="month"
+                      class="form-control form-control-sm rounded-3 filter-input w-100 cursor-pointer"
+                      id="filterOtMonth"
+                      value="2025-05"
+                      aria-label="Filter by month"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contextual Bulk Action Bar (Visible when >= 1 checkbox selected) -->
+            <div class="ot-bulk-bar d-none" id="otBulkBar" role="region" aria-label="Bulk actions">
+              <div class="ot-bulk-count-pill">
+                <span class="ot-bulk-count-badge" id="otBulkCount">0</span>
+                <span>requests selected</span>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-pastel-green rounded-3 px-3" id="bulkApproveOtBtn">
+                  <i class="fa-solid fa-check me-1"></i> Approve Selected
+                </button>
+                <button type="button" class="btn btn-sm btn-pastel-red rounded-3 px-3" id="bulkRejectOtBtn">
+                  <i class="fa-solid fa-xmark me-1"></i> Reject Selected
+                </button>
+                <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" id="bulkClearOtBtn">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════════════
+                 VIEW 1: MONTHLY OT HEATMAP GRID VIEW (Default)
+            ══════════════════════════════════════════════════════════════ -->
+            <div id="otHeatmapView">
+              <div class="ot-heatmap-nav d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-slate rounded-3 px-2 py-1"
+                    id="heatmapPrevMonthBtn"
+                    title="Previous Month"
+                    aria-label="Previous Month"
+                  >
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <span class="ot-heatmap-month-label fw-bold px-2" id="heatmapMonthLabel">
+                    <i class="fa-regular fa-calendar text-primary me-1"></i>
+                    May 2025
+                  </span>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-pastel-slate rounded-3 px-2 py-1"
+                    id="heatmapNextMonthBtn"
+                    title="Next Month"
+                    aria-label="Next Month"
+                  >
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                  <button type="button" class="btn btn-sm btn-pastel-blue rounded-3 px-3 py-1" id="heatmapCurrentMonthBtn">
+                    Today
+                  </button>
+                </div>
+                <input
+                  type="month"
+                  class="form-control form-control-sm rounded-3 filter-input ot-heatmap-month-input cursor-pointer"
+                  id="heatmapMonthPicker"
+                  value="2025-05"
+                  aria-label="Select heatmap month"
+                />
+              </div>
+
+              <div class="ot-heatmap-wrapper mb-3">
+                <table class="ot-heatmap-table" id="otHeatmapTable">
+                  <thead id="otHeatmapHead"></thead>
+                  <tbody id="otHeatmapBody"></tbody>
+                </table>
+              </div>
+
+              <div class="ot-heatmap-legend">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <span class="fw-semibold text-dark">Daily Intensity:</span>
+                  <span><span class="ot-legend-swatch ot-heat-1 me-1"></span> &le; 2.0h</span>
+                  <span><span class="ot-legend-swatch ot-heat-2 me-1"></span> 2.5–4.0h</span>
+                  <span><span class="ot-legend-swatch ot-heat-3 me-1"></span> 4.5–6.0h</span>
+                  <span><span class="ot-legend-swatch ot-heat-4 me-1"></span> &gt; 6.0h</span>
+                  <span class="ms-1">
+                    <span class="ot-legend-swatch ot-heat-2 me-1" style="border-style: dashed; border-width: 1.5px;"></span>
+                    Pending Approval
+                  </span>
+                </div>
+                <div class="small text-muted">
+                  <i class="fa-regular fa-hand-pointer me-1"></i>Click a filled cell for details, or an empty cell to add OT.
+                </div>
+              </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════════════
+                 VIEW 2: REQUEST LIST VIEW
+            ══════════════════════════════════════════════════════════════ -->
+            <div id="otListView" class="d-none">
+              <div class="table-responsive rounded-3 app-table-scroll">
+                <table class="app-list-table" id="otListTable">
+                  <thead>
+                    <tr>
+                      <th class="col-pin" style="width: 36px">
+                        <input
+                          type="checkbox"
+                          id="otSelectAllCheckbox"
+                          aria-label="Select all overtime requests"
+                        />
+                      </th>
+                      <th style="width: 118px">Actions</th>
+                      <th>Employee</th>
+                      <th>Date &amp; Time Slot</th>
+                      <th>Rate &amp; Payable</th>
+                      <th>Compensation</th>
+                      <th>Monthly Cap (40h)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="otListTableBody"></tbody>
+                </table>
+              </div>
+
+              <!-- Empty State -->
+              <div class="text-center py-5 d-none" id="otListEmptyState">
+                <div class="mb-2 text-muted fs-2">
+                  <i class="fa-regular fa-clock"></i>
+                </div>
+                <h6 class="fw-bold text-dark mb-1">No overtime requests match your filters</h6>
+                <p class="text-muted small mb-3">Try clearing active filters or create a new OT request.</p>
+                <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" id="otEmptyResetBtn">
+                  <i class="fa-solid fa-rotate-left me-1"></i> Reset All Filters
+                </button>
+              </div>
+
+              <!-- Enterprise Table Footer & Pagination (Synced with NexusOST pages) -->
+              <div class="app-table-footer mt-3" role="region" aria-label="Table pagination footer">
+                <!-- Left Zone: Counter & Rows per page -->
+                <div class="app-footer-left">
+                  <div class="app-footer-counter">
+                    <span id="otResultCount">Showing <strong>0</strong> of <strong>0</strong> items</span>
+                  </div>
+                  <div class="app-footer-divider"></div>
+                  <div class="app-page-size-picker">
+                    <span>Rows per page:</span>
+                    <select id="otPageSizeSelect" class="app-size-select" aria-label="Rows per page">
+                      <option value="10" selected>10</option>
+                      <option value="20">20</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Center Zone: Quick Jump Widget -->
+                <div class="app-footer-center">
+                  <span class="app-jump-label">Go to page:</span>
+                  <form id="otPageJumpForm" class="app-jump-form" onsubmit="return false;">
+                    <input
+                      type="number"
+                      id="otPageJumpInput"
+                      class="app-jump-input"
+                      min="1"
+                      max="1"
+                      value="1"
+                      aria-label="Jump to page number"
+                    />
+                    <span class="app-jump-total">/ <span id="otTotalPages">1</span></span>
+                    <button
+                      type="submit"
+                      class="app-jump-btn"
+                      id="otJumpGoBtn"
+                      title="Jump to page"
+                      aria-label="Jump to page"
+                    >
+                      <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Right Zone: Pagination Controls -->
+                <div class="app-footer-right" role="navigation" aria-label="Pagination Navigation">
+                  <button
+                    type="button"
+                    class="app-page-btn"
+                    id="otFirstBtn"
+                    disabled
+                    title="First page"
+                    aria-label="First page"
+                  >
+                    <i class="fa-solid fa-angles-left"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="app-page-btn"
+                    id="otPrevBtn"
+                    disabled
+                    title="Previous page"
+                    aria-label="Previous page"
+                  >
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+
+                  <div class="d-flex align-items-center gap-1" id="otPageNumbersGroup"></div>
+
+                  <button
+                    type="button"
+                    class="app-page-btn"
+                    id="otNextBtn"
+                    title="Next page"
+                    aria-label="Next page"
+                  >
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="app-page-btn"
+                    id="otLastBtn"
+                    title="Last page"
+                    aria-label="Last page"
+                  >
+                    <i class="fa-solid fa-angles-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         MODAL 1: CREATE / EDIT OT REQUEST (Single & Team/Group Mode)
+    ══════════════════════════════════════════════════════════════════════ -->
+    <div class="modal fade" id="otFormModal" tabindex="-1" aria-labelledby="otFormModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+          <div class="modal-header px-4 py-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge-soft badge-blue">
+                <i class="fa-solid fa-business-time"></i>
+              </span>
+              <div>
+                <h5 class="modal-title fw-bold mb-0" id="otFormModalTitle">Create Overtime Request</h5>
+                <div class="text-muted small">Auto-calculates hours, rate multipliers, and 40h monthly cap impact.</div>
+              </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <form id="otRequestForm" novalidate>
+            <div class="modal-body px-4 py-3">
+              <input type="hidden" id="otFormEditId" value="" />
+
+              <!-- Single vs Group Mode Switcher -->
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3" id="otFormModeRow">
+                <div class="ot-mode-switcher" role="tablist" aria-label="Request mode">
+                  <button type="button" class="ot-mode-btn active" id="otModeSingleBtn" data-mode="single">
+                    <i class="fa-solid fa-user"></i> Single Employee
+                  </button>
+                  <button type="button" class="ot-mode-btn" id="otModeGroupBtn" data-mode="group">
+                    <i class="fa-solid fa-users"></i> Team / Group OT
+                  </button>
+                </div>
+                <span class="small text-muted" id="otModeHint">Submit an overtime record for one employee</span>
+              </div>
+
+              <!-- Single Employee Picker -->
+              <div id="otSingleEmpSection" class="mb-3">
+                <label class="form-label small fw-semibold" for="otEmpSelect">Employee <span class="text-danger">*</span></label>
+                <select class="form-select form-select-sm rounded-3" id="otEmpSelect" required></select>
+                <div class="small text-muted mt-1" id="otSingleEmpCapHint"></div>
+              </div>
+
+              <!-- Group Employee Multi-Picker -->
+              <div id="otGroupEmpSection" class="mb-3 d-none">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <label class="form-label small fw-semibold mb-0">
+                    Select Team Members <span class="text-danger">*</span>
+                    <span class="badge-soft badge-slate ms-1" id="otGroupSelectedCount">0 selected</span>
+                  </label>
+                  <div class="d-flex flex-wrap gap-1" id="otGroupDeptQuickBtns"></div>
+                </div>
+                <div class="ot-group-chip-grid" id="otGroupChipGrid"></div>
+              </div>
+
+              <!-- Date, Time & Break Row -->
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6 col-md-4">
+                  <label class="form-label small fw-semibold" for="otDateInput">OT Date <span class="text-danger">*</span></label>
+                  <input type="date" class="form-control form-control-sm rounded-3" id="otDateInput" required />
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label small fw-semibold" for="otStartTimeInput">Start Time <span class="text-danger">*</span></label>
+                  <input type="time" class="form-control form-control-sm rounded-3" id="otStartTimeInput" value="18:00" required />
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label small fw-semibold" for="otEndTimeInput">End Time <span class="text-danger">*</span></label>
+                  <input type="time" class="form-control form-control-sm rounded-3" id="otEndTimeInput" value="21:00" required />
+                </div>
+                <div class="col-sm-6 col-md-2">
+                  <label class="form-label small fw-semibold" for="otBreakInput">Break (m)</label>
+                  <input type="number" class="form-control form-control-sm rounded-3" id="otBreakInput" value="0" min="0" max="120" step="15" />
+                </div>
+              </div>
+
+              <!-- Compensation & Holiday Override -->
+              <div class="row g-3 mb-3 align-items-end">
+                <div class="col-sm-6">
+                  <label class="form-label small fw-semibold" for="otCompModeSelect">Compensation Mode</label>
+                  <select class="form-select form-select-sm rounded-3" id="otCompModeSelect">
+                    <option value="Paid">Paid OT (Payroll Payout)</option>
+                    <option value="Comp-off">Comp-off (Time-off in Lieu)</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-check form-switch pb-1">
+                    <input class="form-check-input" type="checkbox" id="otHolidayCheck" />
+                    <label class="form-check-label small fw-semibold" for="otHolidayCheck">
+                      Public Holiday Rate (300%)
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Calculator Preview Box -->
+              <div class="ot-calc-preview mb-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <span class="small fw-bold text-uppercase text-muted">
+                    <i class="fa-solid fa-calculator text-primary me-1"></i>Live OT Calculation
+                  </span>
+                  <div class="d-flex align-items-center gap-2" id="otCalcRateBadges"></div>
+                </div>
+                <div class="ot-calc-stat-grid">
+                  <div class="ot-calc-stat">
+                    <div class="ot-calc-stat-label">Raw OT Hours</div>
+                    <div class="ot-calc-stat-val" id="otCalcRawHours">3.00 hrs</div>
+                  </div>
+                  <div class="ot-calc-stat">
+                    <div class="ot-calc-stat-label">Applied Multiplier</div>
+                    <div class="ot-calc-stat-val" id="otCalcMultiplier">150%</div>
+                  </div>
+                  <div class="ot-calc-stat">
+                    <div class="ot-calc-stat-label">Payable Equivalent</div>
+                    <div class="ot-calc-stat-val" id="otCalcPayableHours">4.50 hrs</div>
+                  </div>
+                </div>
+                <div class="ot-compliance-alert d-none" id="otCalcComplianceAlert" role="alert"></div>
+              </div>
+
+              <!-- Project & Reason -->
+              <div class="row g-3">
+                <div class="col-md-5">
+                  <label class="form-label small fw-semibold" for="otProjectInput">Project / Initiative <span class="text-danger">*</span></label>
+                  <input
+                    type="text"
+                    class="form-control form-control-sm rounded-3"
+                    id="otProjectInput"
+                    placeholder="e.g., Q2 Payroll Cutover, Release v2.4"
+                    required
+                  />
+                </div>
+                <div class="col-md-7">
+                  <label class="form-label small fw-semibold" for="otReasonInput">Work Description / Reason <span class="text-danger">*</span></label>
+                  <input
+                    type="text"
+                    class="form-control form-control-sm rounded-3"
+                    id="otReasonInput"
+                    placeholder="Briefly describe deliverables requiring overtime..."
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer px-4 py-3 border-top d-flex justify-content-between">
+              <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-sm btn-pastel-green rounded-3 px-4" id="otFormSubmitBtn">
+                <i class="fa-solid fa-paper-plane me-1"></i> Submit OT Request
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         MODAL 2: CENTERED OT DETAIL & APPROVAL MODAL
+    ══════════════════════════════════════════════════════════════════════ -->
+    <div class="modal fade" id="otDetailModal" tabindex="-1" aria-labelledby="otDetailModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+          <div class="modal-header px-4 py-3 border-bottom">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <img src="../assets/avatar-male.jpg" alt="" class="ot-emp-avatar" id="detailOtAvatar" />
+              <div class="min-w-0">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <h5 class="modal-title fw-bold mb-0 text-truncate" id="otDetailModalTitle">OT Request Details</h5>
+                  <span class="badge-soft badge-slate" id="detailOtIdBadge">OT-000</span>
+                  <span id="detailOtStatusBadge"></span>
+                </div>
+                <div class="small text-muted text-truncate" id="detailOtEmpMeta">Employee &bull; Department</div>
+              </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body px-4 py-3">
+            <!-- Core Info Grid -->
+            <div class="ot-detail-info-grid mb-3">
+              <div class="ot-detail-info-box">
+                <div class="ot-detail-label">Date &amp; Time Slot</div>
+                <div class="ot-detail-value" id="detailOtSchedule">—</div>
+                <div class="small text-muted mt-1" id="detailOtBreakNote">Break: 0 mins</div>
+              </div>
+              <div class="ot-detail-info-box">
+                <div class="ot-detail-label">Rate &amp; Payable Hours</div>
+                <div class="d-flex align-items-center gap-2 flex-wrap mt-1" id="detailOtRateRow"></div>
+                <div class="small text-muted mt-1" id="detailOtPayableNote">—</div>
+              </div>
+              <div class="ot-detail-info-box">
+                <div class="ot-detail-label">Compensation Mode</div>
+                <div class="mt-1" id="detailOtCompBadge"></div>
+              </div>
+              <div class="ot-detail-info-box">
+                <div class="ot-detail-label">Project / Task</div>
+                <div class="ot-detail-value" id="detailOtProject">—</div>
+              </div>
+            </div>
+
+            <!-- Reason Box -->
+            <div class="ot-detail-info-box mb-3">
+              <div class="ot-detail-label">Work Description / Justification</div>
+              <div class="small text-dark" id="detailOtReason">—</div>
+            </div>
+
+            <!-- Labor Law Compliance Guardrails -->
+            <div class="ot-detail-info-box mb-3">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="ot-detail-label mb-0">
+                  <i class="fa-solid fa-scale-balanced me-1 text-primary"></i>Labor Law Cap Compliance (VN)
+                </div>
+                <span class="small text-muted">Monthly 40h &bull; Yearly 200h</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="ot-cap-header">
+                    <span class="text-muted">Monthly Usage</span>
+                    <span class="ot-cap-value" id="detailCapMonthText">0 / 40h</span>
+                  </div>
+                  <div class="ot-cap-track">
+                    <div class="ot-cap-fill" id="detailCapMonthFill" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="ot-cap-header">
+                    <span class="text-muted">Yearly Usage</span>
+                    <span class="ot-cap-value" id="detailCapYearText">0 / 200h</span>
+                  </div>
+                  <div class="ot-cap-track">
+                    <div class="ot-cap-fill" id="detailCapYearFill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rejection Note Display (When Rejected) -->
+            <div class="ot-compliance-alert is-exceeded mb-3 d-none" id="detailRejectionNoteBox"></div>
+
+            <!-- Inline Reject Reason Box (When Manager Clicks Reject in Modal) -->
+            <div class="mb-3 d-none" id="detailRejectInputBox">
+              <label class="form-label small fw-semibold text-danger" for="detailRejectReasonInput">
+                Rejection Reason <span class="text-danger">*</span>
+              </label>
+              <textarea
+                class="form-control form-control-sm rounded-3"
+                id="detailRejectReasonInput"
+                rows="2"
+                placeholder="Provide a brief reason for rejecting this overtime request..."
+              ></textarea>
+            </div>
+
+            <!-- Approval Timeline -->
+            <div>
+              <div class="ot-detail-label mb-2">Approval Workflow</div>
+              <div class="timeline-vertical" id="detailOtTimeline"></div>
+            </div>
+          </div>
+
+          <div class="modal-footer px-4 py-3 border-top d-flex flex-wrap justify-content-between gap-2">
+            <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">
+              Close
+            </button>
+            <div class="d-flex align-items-center gap-2" id="detailApprovalActions">
+              <button type="button" class="btn btn-sm btn-pastel-red rounded-3 px-3" id="detailRejectBtn">
+                <i class="fa-solid fa-xmark me-1"></i> Reject
+              </button>
+              <button type="button" class="btn btn-sm btn-pastel-green rounded-3 px-3" id="detailApproveBtn">
+                <i class="fa-solid fa-check me-1"></i> Approve Request
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         MODAL 3: QUICK REJECT REASON MODAL (Row 1-Click & Bulk Reject)
+    ══════════════════════════════════════════════════════════════════════ -->
+    <div class="modal fade" id="otRejectModal" tabindex="-1" aria-labelledby="otRejectModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+          <div class="modal-header px-4 py-3 border-bottom">
+            <h6 class="modal-title fw-bold mb-0" id="otRejectModalTitle">
+              <i class="fa-solid fa-circle-xmark text-danger me-2"></i>Reject Overtime Request
+            </h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-4 py-3">
+            <p class="small text-muted mb-2" id="otRejectTargetSummary">Please enter a rejection reason for the employee.</p>
+            <textarea
+              class="form-control form-control-sm rounded-3"
+              id="otQuickRejectReason"
+              rows="3"
+              placeholder="e.g., Exceeds monthly department OT budget, please reschedule to regular hours..."
+            ></textarea>
+          </div>
+          <div class="modal-footer px-4 py-3 border-top">
+            <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-sm btn-pastel-red rounded-3 px-3" id="confirmQuickRejectBtn">
+              Confirm Rejection
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         MODAL 4: IMPORT OT MODAL
+    ══════════════════════════════════════════════════════════════════════ -->
+    <div class="modal fade" id="otImportModal" tabindex="-1" aria-labelledby="otImportModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+          <div class="modal-header px-4 py-3 border-bottom">
+            <h6 class="modal-title fw-bold mb-0" id="otImportModalTitle">
+              <i class="fa-solid fa-file-import text-primary me-2"></i>Import Overtime Records
+            </h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-4 py-3">
+            <p class="small text-muted mb-3">
+              Upload a CSV or Excel sheet containing Employee ID, Date, Start/End Time, Compensation Mode, and Project.
+            </p>
+            <input type="file" class="form-control form-control-sm rounded-3 mb-3" id="otImportFileInput" accept=".csv,.xlsx,.xls" />
+            <div class="small text-muted">
+              <i class="fa-solid fa-circle-info me-1 text-primary"></i>
+              Imported rows automatically compute 150%/200%/300% multipliers and validate against the 40h monthly cap.
+            </div>
+          </div>
+          <div class="modal-footer px-4 py-3 border-top">
+            <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-sm btn-pastel-green rounded-3 px-3" id="confirmOtImportBtn">
+              <i class="fa-solid fa-upload me-1"></i> Import Sample Batch
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         MODAL 5: ALL NOTIFICATIONS MODAL (Topbar Bell)
+    ══════════════════════════════════════════════════════════════════════ -->
+    <div class="modal fade" id="nexusAllNotifModal" tabindex="-1" aria-labelledby="nexusAllNotifModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+          <div class="modal-header px-4 py-3 border-bottom">
+            <h5 class="modal-title fw-bold mb-0" id="nexusAllNotifModalLabel">
+              <i class="fa-solid fa-bell text-primary me-2"></i>All Notifications
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body px-4 py-3">
+            <p class="small text-muted mb-0">All overtime cap alerts and approval notifications are up to date.</p>
+          </div>
+          <div class="modal-footer px-4 py-3 border-top">
+            <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Main Application JS -->
+    <script src="../js/app.js"></script>
+    <!-- Overtime Module JS -->
+    <script src="../js/overtime.js"></script>
+  </body>
+</html>
