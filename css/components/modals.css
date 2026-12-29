@@ -635,9 +635,18 @@
 .modal-dialog-scrollable .custom-modal .modal-content > .modal-body,
 .modal-dialog-scrollable .candidate-detail-modal-shell > .modal-body,
 .modal-dialog-scrollable .emp-detail-modal-shell > .modal-body,
-.modal-dialog-scrollable .notif-modal-shell > .modal-body {
+.modal-dialog-scrollable .notif-modal-shell > .modal-body,
+.modal-dialog-scrollable .modal-content > form > .modal-body {
   flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+}
+.modal-dialog-scrollable .modal-content > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
 }
 @media (max-width: 639.98px) {
   .app-modal-body {

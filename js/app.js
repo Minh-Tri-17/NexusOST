@@ -462,11 +462,6 @@ function updateNotifModalCounts() {
   if (readText) readText.innerText = readCount;
 }
 
-function ensureNotifModalCreated() {
-  // Modal is defined directly in static HTML
-  bindNotifModalEvents();
-}
-
 function bindNotifModalEvents() {
   const modalEl = document.getElementById("nexusAllNotifModal");
   if (!modalEl) return;
@@ -534,15 +529,6 @@ function bindNotifModalEvents() {
       }
     });
   });
-}
-
-function openNotificationModal() {
-  bindNotifModalEvents();
-  const modalEl = document.getElementById("nexusAllNotifModal");
-  if (modalEl) {
-    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
-    modal.show();
-  }
 }
 
 /* 6. Nexus Enterprise Toast Notification System */

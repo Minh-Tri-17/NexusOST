@@ -220,7 +220,7 @@
   border: 2px dashed var(--primary-500) !important;
   transform: scale(1.01);
 }
-/* Pipeline status colors */
+
 .pipeline-column.column-applied {
   border-top: 4px solid #3b82f6 !important;
 }

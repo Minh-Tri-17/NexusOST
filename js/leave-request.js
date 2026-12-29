@@ -116,7 +116,8 @@ function initLeaveCellQuickCreate() {
       let totalDays = 0;
       Array.from(tr.children).forEach((td) => {
         if (td.classList.contains("col-employee") || td.classList.contains("col-leave-total")) return;
-        if (td.querySelector(".leave-pill-block")) {
+        const pill = td.querySelector(".leave-pill-block");
+        if (pill && !pill.classList.contains("is-rejected")) {
           totalDays += parseInt(td.getAttribute("colspan") || "1", 10);
         }
       });
@@ -282,7 +283,7 @@ function initLeaveCellQuickCreate() {
         startCell.removeAttribute("aria-label");
         if (actualSpan > 1) startCell.setAttribute("colspan", String(actualSpan));
         startCell.innerHTML = `
-          <div class="leave-pill-block ${pillClass}">
+          <div class="leave-pill-block ${pillClass}${statusSelect && statusSelect.value === "Pending" ? " is-pending" : ""}">
             <div class="leave-pill-title">${category}</div>
             <div class="leave-pill-subtitle">${subtitle}</div>
           </div>`;

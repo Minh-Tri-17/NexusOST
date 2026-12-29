@@ -4,7 +4,6 @@
   --accent-hover: #1d4ed8;
   --nav-tint: #eef4ff;
 
-  /* Primitives */
   --palette-blue-50: #eff6ff;
   --palette-blue-100: #dbeafe;
   --palette-blue-200: #bfdbfe;
@@ -82,7 +81,6 @@
   --palette-slate-500: #64748b;
   --palette-slate-800: #0f172a;
 
-  /* Brand & Primary aliases */
   --primary-50: #eff6ff;
   --primary-100: #dbeafe;
   --primary-200: #bfdbfe;
@@ -93,7 +91,6 @@
   --primary-700: #1d4ed8;
   --primary-color: #2563eb;
 
-  /* Surfaces & typography */
   --bg-app: #f5f7fc;
   --bg-surface: #ffffff;
   --bg-sidebar: #ffffff;
@@ -111,20 +108,17 @@
   --scrollbar-thumb: #cbd5e1;
   --scrollbar-thumb-hover: #94a3b8;
 
-  /* Sidebar */
   --bg-sidebar-hover: #eff6ff;
   --bg-sidebar-active: #eef4ff;
   --text-sidebar-hover: #2563eb;
   --text-sidebar-active: #2563eb;
   --border-sidebar-indicator: #2563eb;
 
-  /* Shadows */
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02);
   --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
   --shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
   --shadow-focus: 0 0 0 4px rgba(59, 130, 246, 0.16);
 
-  /* Status colors */
   --color-primary: #2563eb;
   --color-info: #0284c7;
   --color-success: #15803d;
@@ -134,7 +128,6 @@
   --color-primary-subtle-override: #2563eb;
   --theme-toggle-color: #6366f1;
 
-  /* Soft color families */
   --soft-purple-bg: #f5eeff;
   --soft-purple-bg-hover: #ece0ff;
   --soft-purple-border: #e9d5ff;
@@ -202,7 +195,6 @@
   --soft-slate-grad: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
   --soft-slate-grad-hover: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
 
-  /* Buttons */
   --btn-pastel-success-bg: var(--soft-green-grad);
   --btn-pastel-success-bg-hover: var(--soft-green-grad-hover);
   --btn-pastel-success-text: #15803d;
@@ -266,7 +258,6 @@
   --btn-pastel-io-shadow: rgba(55, 48, 163, 0.12);
   --btn-pastel-io-shadow-hover: rgba(55, 48, 163, 0.22);
 
-  /* Bootstrap overrides */
   --bs-primary: #2563eb;
   --bs-primary-rgb: 37, 99, 235;
   --bs-primary-text-emphasis: #1e3a8a;

@@ -11,7 +11,6 @@
   --color-primary-subtle-override: #60a5fa;
   --bg-primary-subtle-override: rgba(37, 99, 235, 0.2);
 
-  /* Surfaces */
   --bg-app: #121214;
   --bg-surface: #1e1e24;
   --bg-sidebar: #0e0e10;
@@ -34,7 +33,6 @@
   --modal-border: rgba(255, 255, 255, 0.12);
   --modal-header-footer-bg: #1e1e24;
 
-  /* Sidebar */
   --bg-sidebar-hover: var(--bg-surface);
   --bg-sidebar-active: rgba(59, 130, 246, 0.16);
   --text-sidebar-hover: #60a5fa;
@@ -49,7 +47,6 @@
   --submenu-node-active-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
   --shadow-focus: 0 0 0 4px rgba(96, 165, 250, 0.25);
 
-  /* Soft color families */
   --soft-purple-bg: rgba(126, 34, 206, 0.25);
   --soft-purple-border: rgba(168, 85, 247, 0.4);
   --soft-purple-text: #c084fc;
@@ -106,7 +103,6 @@
   --soft-slate-grad: linear-gradient(135deg, rgba(71, 85, 105, 0.25) 0%, rgba(51, 65, 85, 0.35) 100%);
   --soft-slate-grad-hover: linear-gradient(135deg, rgba(71, 85, 105, 0.4) 0%, rgba(51, 65, 85, 0.55) 100%);
 
-  /* Pastel action buttons */
   --btn-pastel-success-bg: var(--soft-green-grad);
   --btn-pastel-success-bg-hover: var(--soft-green-grad-hover);
   --btn-pastel-success-text: #6ee7b7;
@@ -156,7 +152,6 @@
   --btn-pastel-io-border: rgba(129, 140, 248, 0.4);
   --btn-pastel-io-border-hover: rgba(165, 180, 252, 0.65);
 
-  /* Bootstrap overrides */
   --bs-primary: #60a5fa;
   --bs-primary-rgb: 96, 165, 250;
   --bs-primary-text-emphasis: #dbeafe;

@@ -745,9 +745,104 @@
                     <span class="ot-legend-swatch ot-heat-2 me-1" style="border-style: dashed; border-width: 1.5px;"></span>
                     Pending Approval
                   </span>
+                  <span class="ms-1">
+                    <span class="ot-legend-swatch ot-heat-2 is-rejected me-1"></span>
+                    Rejected
+                  </span>
                 </div>
                 <div class="small text-muted">
                   <i class="fa-regular fa-hand-pointer me-1"></i>Click a filled cell for details, or an empty cell to add OT.
+                </div>
+              </div>
+
+              <!-- Heatmap Enterprise Table Footer & Pagination -->
+              <div class="app-table-footer mt-3" role="region" aria-label="Heatmap pagination footer">
+                <!-- Left Zone: Counter & Rows per page -->
+                <div class="app-footer-left">
+                  <div class="app-footer-counter">
+                    <span id="heatmapResultCount">Showing <strong>0</strong> of <strong>0</strong> employees</span>
+                  </div>
+                  <div class="app-footer-divider"></div>
+                  <div class="app-page-size-picker">
+                    <span>Rows per page:</span>
+                    <select id="heatmapPageSizeSelect" class="app-size-select" aria-label="Heatmap rows per page">
+                      <option value="10" selected>10</option>
+                      <option value="20">20</option>
+                      <option value="50">50</option>
+                      <option value="100">100</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Center Zone: Quick Jump Widget -->
+                <div class="app-footer-center">
+                  <span class="app-jump-label">Go to page:</span>
+                  <form id="heatmapPageJumpForm" class="app-jump-form" onsubmit="return false;">
+                    <input
+                      type="number"
+                      id="heatmapPageJumpInput"
+                      class="app-jump-input"
+                      min="1"
+                      max="1"
+                      value="1"
+                      aria-label="Jump to heatmap page number"
+                    />
+                    <span class="app-jump-total">/ <span id="heatmapTotalPages">1</span></span>
+                    <button
+                      type="submit"
+                      class="app-jump-btn"
+                      id="heatmapJumpGoBtn"
+                      title="Jump to page"
+                      aria-label="Jump to page"
+                    >
+                      <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Right Zone: Pagination Controls -->
+                <div class="app-footer-right" role="navigation" aria-label="Heatmap Pagination Navigation">
+                  <button
+                    type="button"
+                    class="app-page-btn"
+                    id="heatmapFirstBtn"
+                    disabled
+                    title="First page"
+                    aria-label="First page"
+                  >
+                    <i class="fa-solid fa-angles-left"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="app-page-btn"
+                    id="heatmapPrevBtn"
+                    disabled
+                    title="Previous page"
+                    aria-label="Previous page"
+                  >
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+
+                  <div class="d-flex align-items-center gap-1" id="heatmapPageNumbersGroup"></div>
+
+                  <button
+                    type="button"
+                    class="app-page-btn"
+                    id="heatmapNextBtn"
+                    title="Next page"
+                    aria-label="Next page"
+                  >
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="app-page-btn"
+                    id="heatmapLastBtn"
+                    title="Last page"
+                    aria-label="Last page"
+                  >
+                    <i class="fa-solid fa-angles-right"></i>
+                  </button>
                 </div>
               </div>
             </div>
@@ -889,156 +984,274 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         MODAL 1: CREATE / EDIT OT REQUEST (Single & Team/Group Mode)
+         MODAL 1: CREATE / EDIT OT REQUEST (Country Enterprise Modal Pattern)
     ══════════════════════════════════════════════════════════════════════ -->
-    <div class="modal fade" id="otFormModal" tabindex="-1" aria-labelledby="otFormModalTitle" aria-hidden="true">
+    <div
+      class="modal fade custom-modal"
+      id="otFormModal"
+      tabindex="-1"
+      aria-labelledby="otFormModalTitle"
+      aria-hidden="true"
+    >
       <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content rounded-4 border-0 shadow-lg">
-          <div class="modal-header px-4 py-3 border-bottom">
-            <div class="d-flex align-items-center gap-2">
-              <span class="badge-soft badge-blue">
+        <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
+          <!-- Ambient Radial Glow Backdrop & Top Accent Line -->
+          <div class="modal-bg-glow"></div>
+          <div class="modal-top-accent-bar"></div>
+
+          <!-- Modal Header -->
+          <div
+            class="modal-header border-0 px-4 pt-4 pb-3 position-relative d-flex align-items-start justify-content-between z-1"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <div class="modal-icon-badge">
                 <i class="fa-solid fa-business-time"></i>
-              </span>
+              </div>
               <div>
-                <h5 class="modal-title fw-bold mb-0" id="otFormModalTitle">Create Overtime Request</h5>
-                <div class="text-muted small">Auto-calculates hours, rate multipliers, and 40h monthly cap impact.</div>
+                <div class="modal-eyebrow-tag mb-1">
+                  <span class="eyebrow-dot"></span> OVERTIME MANAGEMENT MODULE
+                </div>
+                <h5
+                  class="modal-title fw-bold text-dark mb-0 d-flex align-items-center gap-2"
+                  id="otFormModalTitle"
+                >
+                  Create Overtime Request
+                </h5>
               </div>
             </div>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge-soft badge-teal d-none d-sm-inline-flex">
+                <i class="fa-solid fa-bolt"></i> Auto Calculator
+              </span>
+              <button
+                type="button"
+                class="custom-btn-close ms-1"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
           </div>
 
           <form id="otRequestForm" novalidate>
-            <div class="modal-body px-4 py-3">
+            <div class="modal-body px-4 py-3 position-relative z-1">
               <input type="hidden" id="otFormEditId" value="" />
 
-              <!-- Single vs Group Mode Switcher -->
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3" id="otFormModeRow">
-                <div class="ot-mode-switcher" role="tablist" aria-label="Request mode">
-                  <button type="button" class="ot-mode-btn active" id="otModeSingleBtn" data-mode="single">
-                    <i class="fa-solid fa-user"></i> Single Employee
-                  </button>
-                  <button type="button" class="ot-mode-btn" id="otModeGroupBtn" data-mode="group">
-                    <i class="fa-solid fa-users"></i> Team / Group OT
-                  </button>
-                </div>
-                <span class="small text-muted" id="otModeHint">Submit an overtime record for one employee</span>
-              </div>
-
-              <!-- Single Employee Picker -->
-              <div id="otSingleEmpSection" class="mb-3">
-                <label class="form-label small fw-semibold" for="otEmpSelect">Employee <span class="text-danger">*</span></label>
-                <select class="form-select form-select-sm rounded-3" id="otEmpSelect" required></select>
-                <div class="small text-muted mt-1" id="otSingleEmpCapHint"></div>
-              </div>
-
-              <!-- Group Employee Multi-Picker -->
-              <div id="otGroupEmpSection" class="mb-3 d-none">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                  <label class="form-label small fw-semibold mb-0">
-                    Select Team Members <span class="text-danger">*</span>
-                    <span class="badge-soft badge-slate ms-1" id="otGroupSelectedCount">0 selected</span>
-                  </label>
-                  <div class="d-flex flex-wrap gap-1" id="otGroupDeptQuickBtns"></div>
-                </div>
-                <div class="ot-group-chip-grid" id="otGroupChipGrid"></div>
-              </div>
-
-              <!-- Date, Time & Break Row -->
-              <div class="row g-3 mb-3">
-                <div class="col-sm-6 col-md-4">
-                  <label class="form-label small fw-semibold" for="otDateInput">OT Date <span class="text-danger">*</span></label>
-                  <input type="date" class="form-control form-control-sm rounded-3" id="otDateInput" required />
-                </div>
-                <div class="col-6 col-md-3">
-                  <label class="form-label small fw-semibold" for="otStartTimeInput">Start Time <span class="text-danger">*</span></label>
-                  <input type="time" class="form-control form-control-sm rounded-3" id="otStartTimeInput" value="18:00" required />
-                </div>
-                <div class="col-6 col-md-3">
-                  <label class="form-label small fw-semibold" for="otEndTimeInput">End Time <span class="text-danger">*</span></label>
-                  <input type="time" class="form-control form-control-sm rounded-3" id="otEndTimeInput" value="21:00" required />
-                </div>
-                <div class="col-sm-6 col-md-2">
-                  <label class="form-label small fw-semibold" for="otBreakInput">Break (m)</label>
-                  <input type="number" class="form-control form-control-sm rounded-3" id="otBreakInput" value="0" min="0" max="120" step="15" />
-                </div>
-              </div>
-
-              <!-- Compensation & Holiday Override -->
-              <div class="row g-3 mb-3 align-items-end">
-                <div class="col-sm-6">
-                  <label class="form-label small fw-semibold" for="otCompModeSelect">Compensation Mode</label>
-                  <select class="form-select form-select-sm rounded-3" id="otCompModeSelect">
-                    <option value="Paid">Paid OT (Payroll Payout)</option>
-                    <option value="Comp-off">Comp-off (Time-off in Lieu)</option>
-                  </select>
-                </div>
-                <div class="col-sm-6">
-                  <div class="form-check form-switch pb-1">
-                    <input class="form-check-input" type="checkbox" id="otHolidayCheck" />
-                    <label class="form-check-label small fw-semibold" for="otHolidayCheck">
-                      Public Holiday Rate (300%)
-                    </label>
+              <!-- Form Section 1: Assignment Mode & Staff -->
+              <div class="form-section-card mb-4">
+                <div class="form-section-header">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-users text-primary"></i>
+                    <span class="fw-bold">ASSIGNMENT &amp; STAFF SELECTION</span>
                   </div>
-                </div>
-              </div>
-
-              <!-- Live Calculator Preview Box -->
-              <div class="ot-calc-preview mb-3">
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                  <span class="small fw-bold text-uppercase text-muted">
-                    <i class="fa-solid fa-calculator text-primary me-1"></i>Live OT Calculation
+                  <span class="badge-soft badge-indigo">
+                    <i class="fa-solid fa-list-check"></i> 2 fields
                   </span>
-                  <div class="d-flex align-items-center gap-2" id="otCalcRateBadges"></div>
                 </div>
-                <div class="ot-calc-stat-grid">
-                  <div class="ot-calc-stat">
-                    <div class="ot-calc-stat-label">Raw OT Hours</div>
-                    <div class="ot-calc-stat-val" id="otCalcRawHours">3.00 hrs</div>
+
+                <!-- Single vs Group Mode Switcher -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3" id="otFormModeRow">
+                  <div class="ot-mode-switcher" role="tablist" aria-label="Request mode">
+                    <button type="button" class="ot-mode-btn active" id="otModeSingleBtn" data-mode="single">
+                      <i class="fa-solid fa-user"></i> Single Employee
+                    </button>
+                    <button type="button" class="ot-mode-btn" id="otModeGroupBtn" data-mode="group">
+                      <i class="fa-solid fa-users"></i> Team / Group OT
+                    </button>
                   </div>
-                  <div class="ot-calc-stat">
-                    <div class="ot-calc-stat-label">Applied Multiplier</div>
-                    <div class="ot-calc-stat-val" id="otCalcMultiplier">150%</div>
-                  </div>
-                  <div class="ot-calc-stat">
-                    <div class="ot-calc-stat-label">Payable Equivalent</div>
-                    <div class="ot-calc-stat-val" id="otCalcPayableHours">4.50 hrs</div>
-                  </div>
+                  <span class="small text-muted" id="otModeHint">Submit an overtime record for one employee</span>
                 </div>
-                <div class="ot-compliance-alert d-none" id="otCalcComplianceAlert" role="alert"></div>
+
+                <!-- Single Employee Picker -->
+                <div id="otSingleEmpSection">
+                  <label class="form-label custom-form-label" for="otEmpSelect">
+                    Employee <span class="text-danger fw-bold">*</span>
+                  </label>
+                  <div class="input-group custom-input-group">
+                    <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+                    <select class="form-select custom-form-select" id="otEmpSelect" required></select>
+                  </div>
+                  <div class="form-text-hint" id="otSingleEmpCapHint"></div>
+                </div>
+
+                <!-- Group Employee Multi-Picker -->
+                <div id="otGroupEmpSection" class="d-none">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                    <label class="form-label custom-form-label mb-0">
+                      Select Team Members <span class="text-danger fw-bold">*</span>
+                      <span class="badge-soft badge-slate ms-1" id="otGroupSelectedCount">0 selected</span>
+                    </label>
+                    <div class="d-flex flex-wrap gap-1" id="otGroupDeptQuickBtns"></div>
+                  </div>
+                  <div class="ot-group-chip-grid" id="otGroupChipGrid"></div>
+                </div>
               </div>
 
-              <!-- Project & Reason -->
-              <div class="row g-3">
-                <div class="col-md-5">
-                  <label class="form-label small fw-semibold" for="otProjectInput">Project / Initiative <span class="text-danger">*</span></label>
-                  <input
-                    type="text"
-                    class="form-control form-control-sm rounded-3"
-                    id="otProjectInput"
-                    placeholder="e.g., Q2 Payroll Cutover, Release v2.4"
-                    required
-                  />
+              <!-- Form Section 2: Schedule, Multiplier & Live Calculation -->
+              <div class="form-section-card mb-4">
+                <div class="form-section-header">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-calculator text-primary"></i>
+                    <span class="fw-bold">SCHEDULE &amp; LIVE RATE CALCULATION</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div class="d-flex align-items-center gap-1" id="otCalcRateBadges"></div>
+                    <span class="badge-soft badge-indigo">
+                      <i class="fa-solid fa-list-check"></i> 6 fields
+                    </span>
+                  </div>
                 </div>
-                <div class="col-md-7">
-                  <label class="form-label small fw-semibold" for="otReasonInput">Work Description / Reason <span class="text-danger">*</span></label>
-                  <input
-                    type="text"
-                    class="form-control form-control-sm rounded-3"
-                    id="otReasonInput"
-                    placeholder="Briefly describe deliverables requiring overtime..."
-                    required
-                  />
+
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6 col-md-4">
+                    <label class="form-label custom-form-label" for="otDateInput">
+                      OT Date <span class="text-danger fw-bold">*</span>
+                    </label>
+                    <div class="input-group custom-input-group">
+                      <span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+                      <input type="date" class="form-control custom-form-control" id="otDateInput" required />
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label custom-form-label" for="otStartTimeInput">
+                      Start <span class="text-danger fw-bold">*</span>
+                    </label>
+                    <div class="input-group custom-input-group">
+                      <span class="input-group-text"><i class="fa-regular fa-clock"></i></span>
+                      <input type="time" class="form-control custom-form-control" id="otStartTimeInput" value="18:00" required />
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label custom-form-label" for="otEndTimeInput">
+                      End <span class="text-danger fw-bold">*</span>
+                    </label>
+                    <div class="input-group custom-input-group">
+                      <span class="input-group-text"><i class="fa-solid fa-clock"></i></span>
+                      <input type="time" class="form-control custom-form-control" id="otEndTimeInput" value="21:00" required />
+                    </div>
+                  </div>
+                  <div class="col-sm-6 col-md-2">
+                    <label class="form-label custom-form-label" for="otBreakInput">Break (m)</label>
+                    <input type="number" class="form-control custom-form-control" id="otBreakInput" value="0" min="0" max="120" step="15" />
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-3 align-items-end">
+                  <div class="col-sm-6">
+                    <label class="form-label custom-form-label" for="otCompModeSelect">Compensation Mode</label>
+                    <div class="input-group custom-input-group">
+                      <span class="input-group-text"><i class="fa-solid fa-wallet"></i></span>
+                      <select class="form-select custom-form-select" id="otCompModeSelect">
+                        <option value="Paid">Paid OT (Payroll Payout)</option>
+                        <option value="Comp-off">Comp-off (Time-off in Lieu)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check form-switch pb-2">
+                      <input class="form-check-input" type="checkbox" id="otHolidayCheck" />
+                      <label class="form-check-label small fw-semibold" for="otHolidayCheck">
+                        Public Holiday Rate (300%)
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Calculation Output Strip -->
+                <div class="ot-calc-preview">
+                  <div class="ot-calc-stat-grid">
+                    <div class="ot-calc-stat">
+                      <div class="ot-calc-stat-label">Raw OT Hours</div>
+                      <div class="ot-calc-stat-val" id="otCalcRawHours">3.00 hrs</div>
+                    </div>
+                    <div class="ot-calc-stat">
+                      <div class="ot-calc-stat-label">Applied Multiplier</div>
+                      <div class="ot-calc-stat-val" id="otCalcMultiplier">150%</div>
+                    </div>
+                    <div class="ot-calc-stat">
+                      <div class="ot-calc-stat-label">Payable Equivalent</div>
+                      <div class="ot-calc-stat-val" id="otCalcPayableHours">4.50 hrs</div>
+                    </div>
+                  </div>
+                  <div class="ot-compliance-alert d-none" id="otCalcComplianceAlert" role="alert"></div>
+                </div>
+              </div>
+
+              <!-- Form Section 3: Project & Justification -->
+              <div class="form-section-card">
+                <div class="form-section-header">
+                  <div class="d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-briefcase text-primary"></i>
+                    <span class="fw-bold">PROJECT &amp; JUSTIFICATION</span>
+                  </div>
+                  <span class="badge-soft badge-amber">
+                    <i class="fa-solid fa-list-check"></i> 2 fields
+                  </span>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-5">
+                    <label class="form-label custom-form-label" for="otProjectInput">
+                      Project / Initiative <span class="text-danger fw-bold">*</span>
+                    </label>
+                    <div class="input-group custom-input-group">
+                      <span class="input-group-text"><i class="fa-solid fa-folder-open"></i></span>
+                      <input
+                        type="text"
+                        class="form-control custom-form-control"
+                        id="otProjectInput"
+                        placeholder="e.g., Q2 Payroll Cutover"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-7">
+                    <label class="form-label custom-form-label" for="otReasonInput">
+                      Work Description / Reason <span class="text-danger fw-bold">*</span>
+                    </label>
+                    <div class="input-group custom-input-group">
+                      <span class="input-group-text"><i class="fa-solid fa-align-left"></i></span>
+                      <input
+                        type="text"
+                        class="form-control custom-form-control"
+                        id="otReasonInput"
+                        placeholder="Briefly describe deliverables requiring overtime..."
+                        required
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="modal-footer px-4 py-3 border-top d-flex justify-content-between">
-              <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">
-                Cancel
-              </button>
-              <button type="submit" class="btn btn-sm btn-pastel-green rounded-3 px-4" id="otFormSubmitBtn">
-                <i class="fa-solid fa-paper-plane me-1"></i> Submit OT Request
-              </button>
+            <!-- Modal Footer -->
+            <div
+              class="modal-footer px-4 py-3 border-top-0 d-flex align-items-center justify-content-between modal-footer-custom z-1"
+            >
+              <div class="d-none d-md-flex align-items-center gap-2 text-muted small">
+                <i class="fa-solid fa-shield-halved text-primary opacity-75"></i>
+                <span>Enterprise encrypted</span>
+                <span class="modal-footer-divider"></span>
+                <span class="d-inline-flex align-items-center gap-1"
+                  ><kbd class="kbd-badge">ESC</kbd> Close</span
+                >
+              </div>
+              <div class="d-flex align-items-center gap-2 ms-auto">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3"
+                  data-bs-dismiss="modal"
+                >
+                  <i class="fa-solid fa-xmark me-1"></i> Close
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-sm btn-pastel-purple px-4 py-2 rounded-3"
+                  id="otFormSubmitBtn"
+                >
+                  <i class="fa-solid fa-floppy-disk me-1"></i> Submit OT Request
+                </button>
+              </div>
             </div>
           </form>
         </div>
@@ -1046,62 +1259,91 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         MODAL 2: CENTERED OT DETAIL & APPROVAL MODAL
+         MODAL 2: CENTERED OT DETAIL & APPROVAL MODAL (Country Pattern)
     ══════════════════════════════════════════════════════════════════════ -->
-    <div class="modal fade" id="otDetailModal" tabindex="-1" aria-labelledby="otDetailModalTitle" aria-hidden="true">
+    <div
+      class="modal fade custom-modal"
+      id="otDetailModal"
+      tabindex="-1"
+      aria-labelledby="otDetailModalTitle"
+      aria-hidden="true"
+    >
       <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content rounded-4 border-0 shadow-lg">
-          <div class="modal-header px-4 py-3 border-bottom">
+        <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
+          <div class="modal-bg-glow"></div>
+          <div class="modal-top-accent-bar"></div>
+
+          <!-- Modal Header -->
+          <div
+            class="modal-header border-0 px-4 pt-4 pb-3 position-relative d-flex align-items-start justify-content-between z-1"
+          >
             <div class="d-flex align-items-center gap-3 min-w-0">
               <img src="../assets/avatar-male.jpg" alt="" class="ot-emp-avatar" id="detailOtAvatar" />
               <div class="min-w-0">
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                  <h5 class="modal-title fw-bold mb-0 text-truncate" id="otDetailModalTitle">OT Request Details</h5>
-                  <span class="badge-soft badge-slate" id="detailOtIdBadge">OT-000</span>
+                <div class="modal-eyebrow-tag mb-1 d-flex align-items-center gap-2 flex-wrap">
+                  <span class="eyebrow-dot"></span>
+                  <span id="detailOtIdBadge">OT-000</span>
                   <span id="detailOtStatusBadge"></span>
                 </div>
+                <h5 class="modal-title fw-bold text-dark mb-0 text-truncate" id="otDetailModalTitle">
+                  OT Request Details
+                </h5>
                 <div class="small text-muted text-truncate" id="detailOtEmpMeta">Employee &bull; Department</div>
               </div>
             </div>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <button
+              type="button"
+              class="custom-btn-close ms-2"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
           </div>
 
-          <div class="modal-body px-4 py-3">
-            <!-- Core Info Grid -->
-            <div class="ot-detail-info-grid mb-3">
-              <div class="ot-detail-info-box">
-                <div class="ot-detail-label">Date &amp; Time Slot</div>
-                <div class="ot-detail-value" id="detailOtSchedule">—</div>
-                <div class="small text-muted mt-1" id="detailOtBreakNote">Break: 0 mins</div>
-              </div>
-              <div class="ot-detail-info-box">
-                <div class="ot-detail-label">Rate &amp; Payable Hours</div>
-                <div class="d-flex align-items-center gap-2 flex-wrap mt-1" id="detailOtRateRow"></div>
-                <div class="small text-muted mt-1" id="detailOtPayableNote">—</div>
-              </div>
-              <div class="ot-detail-info-box">
-                <div class="ot-detail-label">Compensation Mode</div>
-                <div class="mt-1" id="detailOtCompBadge"></div>
-              </div>
-              <div class="ot-detail-info-box">
-                <div class="ot-detail-label">Project / Task</div>
-                <div class="ot-detail-value" id="detailOtProject">—</div>
-              </div>
-            </div>
-
-            <!-- Reason Box -->
-            <div class="ot-detail-info-box mb-3">
-              <div class="ot-detail-label">Work Description / Justification</div>
-              <div class="small text-dark" id="detailOtReason">—</div>
-            </div>
-
-            <!-- Labor Law Compliance Guardrails -->
-            <div class="ot-detail-info-box mb-3">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <div class="ot-detail-label mb-0">
-                  <i class="fa-solid fa-scale-balanced me-1 text-primary"></i>Labor Law Cap Compliance (VN)
+          <div class="modal-body px-4 py-3 position-relative z-1">
+            <!-- Section 1: Overtime Breakdown -->
+            <div class="form-section-card mb-4">
+              <div class="form-section-header">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-clock text-primary"></i>
+                  <span class="fw-bold">OVERTIME BREAKDOWN</span>
                 </div>
-                <span class="small text-muted">Monthly 40h &bull; Yearly 200h</span>
+                <div id="detailOtCompBadge"></div>
+              </div>
+              <div class="ot-detail-info-grid mb-3">
+                <div class="ot-detail-info-box">
+                  <div class="ot-detail-label">Date &amp; Time Slot</div>
+                  <div class="ot-detail-value" id="detailOtSchedule">—</div>
+                  <div class="small text-muted mt-1" id="detailOtBreakNote">Break: 0 mins</div>
+                </div>
+                <div class="ot-detail-info-box">
+                  <div class="ot-detail-label">Rate &amp; Payable Hours</div>
+                  <div class="d-flex align-items-center gap-2 flex-wrap mt-1" id="detailOtRateRow"></div>
+                  <div class="small text-muted mt-1" id="detailOtPayableNote">—</div>
+                </div>
+                <div class="ot-detail-info-box">
+                  <div class="ot-detail-label">Project / Task</div>
+                  <div class="ot-detail-value" id="detailOtProject">—</div>
+                </div>
+                <div class="ot-detail-info-box">
+                  <div class="ot-detail-label">Work Description / Justification</div>
+                  <div class="small text-dark" id="detailOtReason">—</div>
+                </div>
+              </div>
+
+              <!-- Rejection Note Display (When Rejected) -->
+              <div class="ot-compliance-alert is-exceeded mb-0 d-none" id="detailRejectionNoteBox"></div>
+            </div>
+
+            <!-- Section 2: Labor Law Cap Compliance -->
+            <div class="form-section-card mb-4">
+              <div class="form-section-header">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-scale-balanced text-primary"></i>
+                  <span class="fw-bold">LABOR LAW CAP COMPLIANCE (VN)</span>
+                </div>
+                <span class="badge-soft badge-slate">40h/Mo &bull; 200h/Yr</span>
               </div>
               <div class="row g-3">
                 <div class="col-md-6">
@@ -1125,39 +1367,146 @@
               </div>
             </div>
 
-            <!-- Rejection Note Display (When Rejected) -->
-            <div class="ot-compliance-alert is-exceeded mb-3 d-none" id="detailRejectionNoteBox"></div>
-
             <!-- Inline Reject Reason Box (When Manager Clicks Reject in Modal) -->
-            <div class="mb-3 d-none" id="detailRejectInputBox">
-              <label class="form-label small fw-semibold text-danger" for="detailRejectReasonInput">
-                Rejection Reason <span class="text-danger">*</span>
+            <div class="form-section-card mb-4 d-none" id="detailRejectInputBox">
+              <label class="form-label custom-form-label text-danger" for="detailRejectReasonInput">
+                Rejection Reason <span class="text-danger fw-bold">*</span>
               </label>
-              <textarea
-                class="form-control form-control-sm rounded-3"
-                id="detailRejectReasonInput"
-                rows="2"
-                placeholder="Provide a brief reason for rejecting this overtime request..."
-              ></textarea>
+              <div class="input-group custom-input-group">
+                <span class="input-group-text"><i class="fa-solid fa-comment-slash text-danger"></i></span>
+                <textarea
+                  class="form-control custom-form-control"
+                  id="detailRejectReasonInput"
+                  rows="2"
+                  placeholder="Provide a brief reason for rejecting this overtime request..."
+                ></textarea>
+              </div>
             </div>
 
-            <!-- Approval Timeline -->
-            <div>
-              <div class="ot-detail-label mb-2">Approval Workflow</div>
+            <!-- Section 3: Approval Workflow -->
+            <div class="form-section-card">
+              <div class="form-section-header">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-code-branch text-primary"></i>
+                  <span class="fw-bold">APPROVAL WORKFLOW</span>
+                </div>
+              </div>
               <div class="timeline-vertical" id="detailOtTimeline"></div>
             </div>
           </div>
 
-          <div class="modal-footer px-4 py-3 border-top d-flex flex-wrap justify-content-between gap-2">
-            <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">
-              Close
-            </button>
-            <div class="d-flex align-items-center gap-2" id="detailApprovalActions">
-              <button type="button" class="btn btn-sm btn-pastel-red rounded-3 px-3" id="detailRejectBtn">
-                <i class="fa-solid fa-xmark me-1"></i> Reject
+          <!-- Modal Footer -->
+          <div
+            class="modal-footer px-4 py-3 border-top-0 d-flex align-items-center justify-content-between modal-footer-custom z-1"
+          >
+            <div class="d-none d-md-flex align-items-center gap-2 text-muted small">
+              <i class="fa-solid fa-shield-halved text-primary opacity-75"></i>
+              <span>Audit trail active</span>
+              <span class="modal-footer-divider"></span>
+              <span class="d-inline-flex align-items-center gap-1"
+                ><kbd class="kbd-badge">ESC</kbd> Close</span
+              >
+            </div>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3"
+                data-bs-dismiss="modal"
+              >
+                <i class="fa-solid fa-xmark me-1"></i> Close
               </button>
-              <button type="button" class="btn btn-sm btn-pastel-green rounded-3 px-3" id="detailApproveBtn">
-                <i class="fa-solid fa-check me-1"></i> Approve Request
+              <div class="d-flex align-items-center gap-2" id="detailApprovalActions">
+                <button type="button" class="btn btn-sm btn-pastel-red px-3 py-2 rounded-3" id="detailRejectBtn">
+                  <i class="fa-solid fa-xmark me-1"></i> Reject
+                </button>
+                <button type="button" class="btn btn-sm btn-pastel-green px-3 py-2 rounded-3" id="detailApproveBtn">
+                  <i class="fa-solid fa-check me-1"></i> Approve Request
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         MODAL 3: QUICK REJECT REASON MODAL (Country Pattern)
+    ══════════════════════════════════════════════════════════════════════ -->
+    <div
+      class="modal fade custom-modal"
+      id="otRejectModal"
+      tabindex="-1"
+      aria-labelledby="otRejectModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
+          <div class="modal-bg-glow"></div>
+          <div class="modal-top-accent-bar"></div>
+
+          <div
+            class="modal-header border-0 px-4 pt-4 pb-3 position-relative d-flex align-items-start justify-content-between z-1"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <div class="modal-icon-badge text-danger">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </div>
+              <div>
+                <div class="modal-eyebrow-tag mb-1">
+                  <span class="eyebrow-dot"></span> APPROVAL ACTION
+                </div>
+                <h5 class="modal-title fw-bold text-dark mb-0" id="otRejectModalTitle">
+                  Reject Overtime Request
+                </h5>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="custom-btn-close ms-1"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="modal-body px-4 py-3 position-relative z-1">
+            <div class="form-section-card">
+              <p class="small text-muted mb-2" id="otRejectTargetSummary">
+                Please enter a rejection reason for the employee.
+              </p>
+              <div class="input-group custom-input-group">
+                <span class="input-group-text"><i class="fa-solid fa-comment-slash text-danger"></i></span>
+                <textarea
+                  class="form-control custom-form-control"
+                  id="otQuickRejectReason"
+                  rows="3"
+                  placeholder="e.g., Exceeds monthly department OT budget, please reschedule to regular hours..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal-footer px-4 py-3 border-top-0 d-flex align-items-center justify-content-between modal-footer-custom z-1"
+          >
+            <span class="d-none d-sm-inline-flex align-items-center gap-1 text-muted small">
+              <kbd class="kbd-badge">ESC</kbd> Cancel
+            </span>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3"
+                data-bs-dismiss="modal"
+              >
+                <i class="fa-solid fa-xmark me-1"></i> Cancel
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-red px-4 py-2 rounded-3"
+                id="confirmQuickRejectBtn"
+              >
+                <i class="fa-solid fa-ban me-1"></i> Confirm Rejection
               </button>
             </div>
           </div>
@@ -1166,63 +1515,85 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         MODAL 3: QUICK REJECT REASON MODAL (Row 1-Click & Bulk Reject)
+         MODAL 4: IMPORT OT MODAL (Country Pattern)
     ══════════════════════════════════════════════════════════════════════ -->
-    <div class="modal fade" id="otRejectModal" tabindex="-1" aria-labelledby="otRejectModalTitle" aria-hidden="true">
+    <div
+      class="modal fade custom-modal"
+      id="otImportModal"
+      tabindex="-1"
+      aria-labelledby="otImportModalTitle"
+      aria-hidden="true"
+    >
       <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow-lg">
-          <div class="modal-header px-4 py-3 border-bottom">
-            <h6 class="modal-title fw-bold mb-0" id="otRejectModalTitle">
-              <i class="fa-solid fa-circle-xmark text-danger me-2"></i>Reject Overtime Request
-            </h6>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body px-4 py-3">
-            <p class="small text-muted mb-2" id="otRejectTargetSummary">Please enter a rejection reason for the employee.</p>
-            <textarea
-              class="form-control form-control-sm rounded-3"
-              id="otQuickRejectReason"
-              rows="3"
-              placeholder="e.g., Exceeds monthly department OT budget, please reschedule to regular hours..."
-            ></textarea>
-          </div>
-          <div class="modal-footer px-4 py-3 border-top">
-            <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">Cancel</button>
-            <button type="button" class="btn btn-sm btn-pastel-red rounded-3 px-3" id="confirmQuickRejectBtn">
-              Confirm Rejection
+        <div class="modal-content border-0 shadow-2xl rounded-5 overflow-hidden">
+          <div class="modal-bg-glow"></div>
+          <div class="modal-top-accent-bar"></div>
+
+          <div
+            class="modal-header border-0 px-4 pt-4 pb-3 position-relative d-flex align-items-start justify-content-between z-1"
+          >
+            <div class="d-flex align-items-center gap-3">
+              <div class="modal-icon-badge">
+                <i class="fa-solid fa-file-import"></i>
+              </div>
+              <div>
+                <div class="modal-eyebrow-tag mb-1">
+                  <span class="eyebrow-dot"></span> DATA IMPORT UTILITY
+                </div>
+                <h5 class="modal-title fw-bold text-dark mb-0" id="otImportModalTitle">
+                  Import Overtime Records
+                </h5>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="custom-btn-close ms-1"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            >
+              <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ══════════════════════════════════════════════════════════════════════
-         MODAL 4: IMPORT OT MODAL
-    ══════════════════════════════════════════════════════════════════════ -->
-    <div class="modal fade" id="otImportModal" tabindex="-1" aria-labelledby="otImportModalTitle" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow-lg">
-          <div class="modal-header px-4 py-3 border-bottom">
-            <h6 class="modal-title fw-bold mb-0" id="otImportModalTitle">
-              <i class="fa-solid fa-file-import text-primary me-2"></i>Import Overtime Records
-            </h6>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body px-4 py-3">
-            <p class="small text-muted mb-3">
-              Upload a CSV or Excel sheet containing Employee ID, Date, Start/End Time, Compensation Mode, and Project.
-            </p>
-            <input type="file" class="form-control form-control-sm rounded-3 mb-3" id="otImportFileInput" accept=".csv,.xlsx,.xls" />
-            <div class="small text-muted">
-              <i class="fa-solid fa-circle-info me-1 text-primary"></i>
-              Imported rows automatically compute 150%/200%/300% multipliers and validate against the 40h monthly cap.
+          <div class="modal-body px-4 py-3 position-relative z-1">
+            <div class="form-section-card">
+              <p class="small text-muted mb-3">
+                Upload a CSV or Excel sheet containing Employee ID, Date, Start/End Time, Compensation Mode, and Project.
+              </p>
+              <input
+                type="file"
+                class="form-control custom-form-control mb-2"
+                id="otImportFileInput"
+                accept=".csv,.xlsx,.xls"
+              />
+              <div class="form-text-hint">
+                <i class="fa-solid fa-circle-info"></i> Imported rows automatically compute 150%/200%/300% multipliers and validate against the 40h monthly cap.
+              </div>
             </div>
           </div>
-          <div class="modal-footer px-4 py-3 border-top">
-            <button type="button" class="btn btn-sm btn-pastel-slate rounded-3 px-3" data-bs-dismiss="modal">Cancel</button>
-            <button type="button" class="btn btn-sm btn-pastel-green rounded-3 px-3" id="confirmOtImportBtn">
-              <i class="fa-solid fa-upload me-1"></i> Import Sample Batch
-            </button>
+
+          <div
+            class="modal-footer px-4 py-3 border-top-0 d-flex align-items-center justify-content-between modal-footer-custom z-1"
+          >
+            <span class="d-none d-sm-inline-flex align-items-center gap-1 text-muted small">
+              <kbd class="kbd-badge">ESC</kbd> Cancel
+            </span>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3"
+                data-bs-dismiss="modal"
+              >
+                <i class="fa-solid fa-xmark me-1"></i> Cancel
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-pastel-purple px-4 py-2 rounded-3"
+                id="confirmOtImportBtn"
+              >
+                <i class="fa-solid fa-upload me-1"></i> Import Sample Batch
+              </button>
+            </div>
           </div>
         </div>
       </div>

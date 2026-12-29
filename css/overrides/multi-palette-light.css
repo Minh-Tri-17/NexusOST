@@ -1,4 +1,3 @@
-/* .card-pastel-*, .btn-primary, .btn-outline-primary & .form-check-input inherit dynamically from semantic tokens */
 [data-palette="multi"] .app-nav-tabs .nav-link::after {
   background: linear-gradient(90deg, #2563eb 0%, #6366f1 100%);
   box-shadow: 0 -2px 8px rgba(37, 99, 235, 0.4);

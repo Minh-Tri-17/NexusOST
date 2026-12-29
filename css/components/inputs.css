@@ -28,7 +28,7 @@
   padding-left: 2.6rem !important;
 }
 @media (max-width: 767.98px) {
-  /* Mobile: search inputs & filter toolbars */
+
   .filter-toolbar-border {
     flex-direction: column !important;
     align-items: stretch !important;
@@ -97,11 +97,7 @@
     padding-left: 2.6rem !important;
     height: 38px !important;
   }
-  /* Hide vertical dividers on mobile toolbar */
-  /* Toolbar right action buttons wrapper on mobile */
-  /* Each button group div inside ms-auto (CUD & IO) spans 100% width horizontally */
-  /* Distribute buttons equally inside their respective row groups */
-  /* Filter button under search box */
+
   .filter-toolbar-border > .d-flex > .btn {
     width: 100% !important;
     justify-content: center !important;
@@ -152,7 +148,7 @@
     font-size: 0.95rem;
     flex-wrap: wrap;
   }
-  /* Mobile: org chart search */
+
   .apextree-canvas-area {
     min-height: 380px;
     height: 400px !important;

@@ -1,24 +1,7 @@
 @charset "UTF-8";
 
-/*
- * ==========================================================================
- * NexusOST Master Stylesheet — entry point (modular)
- * Default Theme: Multi-Color (v1 Vibrant) | Dual Palette: Multi / Mono (#4d201d)
- * --------------------------------------------------------------------------
- * Structure (order matters — cascade is identical to the former single file):
- *   tokens/      02.x design tokens (light, dark, fallbacks, multi palette)
- *   base/        03-05 reset, Bootstrap 5 overrides, keyframes
- *   layout/      06.x shell, sidebar, topbar, notifications, language switcher
- *   components/  07-11 buttons, forms, cards, badges, tables, modals, toast, tabs
- *   dataviz/     12.x ApexCharts, org chart, maps
- *   pages/       13-18 dashboard, employees, recruitment, leave, settings, auth
- *   overrides/   19.x multi-palette component overrides (must stay last)
- * ==========================================================================
- */
-
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
-/* tokens */
 @import url('tokens/light.css');
 @import url('tokens/dark.css');
 @import url('tokens/color-mix-fallbacks.css');
@@ -26,19 +9,16 @@
 @import url('tokens/palette-multi-light.css');
 @import url('tokens/palette-multi-dark.css');
 
-/* base */
 @import url('base/reset.css');
 @import url('base/bootstrap-overrides.css');
 @import url('base/animations.css');
 
-/* layout */
 @import url('layout/shell.css');
 @import url('layout/sidebar.css');
 @import url('layout/topbar.css');
 @import url('layout/notifications.css');
 @import url('layout/language-switcher.css');
 
-/* components */
 @import url('components/buttons.css');
 @import url('components/action-bar.css');
 @import url('components/inputs.css');
@@ -54,12 +34,10 @@
 @import url('components/toast.css');
 @import url('components/tabs.css');
 
-/* dataviz */
 @import url('dataviz/charts.css');
 @import url('dataviz/org-chart.css');
 @import url('dataviz/maps.css');
 
-/* pages */
 @import url('pages/dashboard.css');
 @import url('pages/employees.css');
 @import url('pages/recruitment.css');
@@ -70,6 +48,5 @@
 @import url('pages/auth-login.css');
 @import url('pages/auth-forgot-password.css');
 
-/* overrides */
 @import url('overrides/multi-palette-light.css');
 @import url('overrides/multi-palette-dark.css');

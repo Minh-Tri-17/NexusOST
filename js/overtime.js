@@ -909,6 +909,18 @@
     return "ot-heat-4";
   }
 
+  function getVisibleHeatmapEmployees(monthStr) {
+    const q = state.search.trim().toLowerCase();
+    return EMPLOYEES.filter((emp) => {
+      if (state.dept && emp.dept !== state.dept) return false;
+      if (q && !`${emp.name} ${emp.id} ${emp.dept}`.toLowerCase().includes(q)) return false;
+      if (state.capAlertOnly && getCapLevel(getEmployeeMonthlyHours(emp.id, monthStr)) === "normal") {
+        return false;
+      }
+      return true;
+    });
+  }
+
   function renderHeatmapView() {
     const monthStr = state.month || "2025-05";
     const [year, month] = monthStr.split("-").map(Number);
@@ -937,23 +949,64 @@
     headHtml += `<th class="col-ot-total">Total / 40h Cap</th></tr>`;
     headEl.innerHTML = headHtml;
 
-    // Filter employees by search / dept / capAlert
-    const q = state.search.trim().toLowerCase();
-    const visibleEmployees = EMPLOYEES.filter((emp) => {
-      if (state.dept && emp.dept !== state.dept) return false;
-      if (q && !`${emp.name} ${emp.id} ${emp.dept}`.toLowerCase().includes(q)) return false;
-      if (state.capAlertOnly && getCapLevel(getEmployeeMonthlyHours(emp.id, monthStr)) === "normal") {
-        return false;
+    const visibleEmployees = getVisibleHeatmapEmployees(monthStr);
+
+    // Heatmap Pagination (reusing shared state.page & state.pageSize)
+    const totalEmp = visibleEmployees.length;
+    const totalPages = Math.max(1, Math.ceil(totalEmp / state.pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+
+    const startIdx = (state.page - 1) * state.pageSize;
+    const endIdx = Math.min(startIdx + state.pageSize, totalEmp);
+    const pagedEmployees = visibleEmployees.slice(startIdx, endIdx);
+
+    const resultCountEl = document.getElementById("heatmapResultCount");
+    const totalPagesEl = document.getElementById("heatmapTotalPages");
+    const jumpInput = document.getElementById("heatmapPageJumpInput");
+    const pageNumbersGroup = document.getElementById("heatmapPageNumbersGroup");
+    const firstBtn = document.getElementById("heatmapFirstBtn");
+    const prevBtn = document.getElementById("heatmapPrevBtn");
+    const nextBtn = document.getElementById("heatmapNextBtn");
+    const lastBtn = document.getElementById("heatmapLastBtn");
+    const heatmapSizeSelect = document.getElementById("heatmapPageSizeSelect");
+    if (heatmapSizeSelect) heatmapSizeSelect.value = String(state.pageSize);
+
+    if (totalPagesEl) totalPagesEl.textContent = String(totalPages);
+    if (jumpInput) {
+      jumpInput.max = String(totalPages);
+      jumpInput.value = String(state.page);
+    }
+    if (resultCountEl) {
+      resultCountEl.innerHTML =
+        totalEmp === 0
+          ? `Showing <strong>0</strong> of <strong>0</strong> employees`
+          : `Showing <strong>${startIdx + 1} – ${endIdx}</strong> of <strong>${totalEmp}</strong> employees`;
+    }
+    if (firstBtn) firstBtn.disabled = state.page <= 1 || totalEmp === 0;
+    if (prevBtn) prevBtn.disabled = state.page <= 1 || totalEmp === 0;
+    if (nextBtn) nextBtn.disabled = state.page >= totalPages || totalEmp === 0;
+    if (lastBtn) lastBtn.disabled = state.page >= totalPages || totalEmp === 0;
+    if (pageNumbersGroup) {
+      let numsHtml = "";
+      for (let p = 1; p <= totalPages; p++) {
+        const isCurrent = p === state.page;
+        numsHtml += `<button type="button" class="app-page-btn ${isCurrent ? "active" : ""}" ${
+          isCurrent ? 'aria-current="page"' : ""
+        } data-heatmap-page="${p}">${p}</button>`;
       }
-      return true;
-    });
+      pageNumbersGroup.innerHTML = numsHtml;
+    }
+
+    if (pagedEmployees.length === 0) {
+      bodyEl.innerHTML = `<tr><td colspan="${daysInMonth + 2}" class="text-center py-4 text-muted small">No employees match your current filters.</td></tr>`;
+      return;
+    }
 
     // Body Rows
-    bodyEl.innerHTML = visibleEmployees
+    bodyEl.innerHTML = pagedEmployees
       .map((emp) => {
         const empMonthReqs = otRequests.filter((r) => {
           if (r.empId !== emp.id || !r.date.startsWith(monthStr)) return false;
-          if (!state.status && r.status === "Rejected") return false;
           if (state.status && r.status !== state.status) return false;
           if (state.compMode && r.compMode !== state.compMode) return false;
           if (state.rate) {
@@ -992,13 +1045,15 @@
             </td>`;
           } else {
             const totalDayHrs = dayReqs.reduce((s, r) => s + calculateOtMetrics(r).rawHours, 0);
-            const hasPending = dayReqs.some((r) => r.status === "Pending");
+            const allRejected = dayReqs.every((r) => r.status === "Rejected");
+            const hasPending = !allRejected && dayReqs.some((r) => r.status === "Pending");
+            const statusClass = allRejected ? "is-rejected" : hasPending ? "is-pending" : "";
             const firstReq = dayReqs[0];
             const firstMetrics = calculateOtMetrics(firstReq);
             const tooltip = `${emp.name} • ${totalDayHrs.toFixed(1)}h (${firstMetrics.totalPercent}%) • ${firstReq.status}`;
 
             rowHtml += `<td class="${isWknd ? "is-weekend" : ""}">
-              <button type="button" class="ot-heat-cell ${getHeatClass(totalDayHrs)} ${hasPending ? "is-pending" : ""}" data-heat-detail="${firstReq.id}" title="${tooltip}" aria-label="${tooltip}">
+              <button type="button" class="ot-heat-cell ${getHeatClass(totalDayHrs)} ${statusClass}" data-heat-detail="${firstReq.id}" title="${tooltip}" aria-label="${tooltip}">
                 ${totalDayHrs.toFixed(1)}h
               </button>
             </td>`;
@@ -1402,15 +1457,18 @@
     // View Switcher
     document.getElementById("otListViewBtn").addEventListener("click", () => {
       state.view = "list";
+      state.page = 1;
       document.getElementById("otListViewBtn").classList.add("active");
       document.getElementById("otHeatmapViewBtn").classList.remove("active");
       document.getElementById("otListView").classList.remove("d-none");
       document.getElementById("otHeatmapView").classList.add("d-none");
-      renderBulkBar();
+      document.getElementById("otPageSizeSelect").value = String(state.pageSize);
+      renderListView();
     });
 
     document.getElementById("otHeatmapViewBtn").addEventListener("click", () => {
       state.view = "heatmap";
+      state.page = 1;
       document.getElementById("otHeatmapViewBtn").classList.add("active");
       document.getElementById("otListViewBtn").classList.remove("active");
       document.getElementById("otHeatmapView").classList.remove("d-none");
@@ -1707,6 +1765,59 @@
       state.month = e.target.value || "2025-05";
       document.getElementById("filterOtMonth").value = state.month;
       renderAll();
+    });
+
+    // Heatmap Enterprise Pagination controls
+    const getHeatmapTotalPages = () =>
+      Math.max(1, Math.ceil(getVisibleHeatmapEmployees(state.month || "2025-05").length / state.pageSize));
+
+    document.getElementById("heatmapPageSizeSelect").addEventListener("change", (e) => {
+      state.pageSize = Number(e.target.value) || 10;
+      state.page = 1;
+      document.getElementById("otPageSizeSelect").value = String(state.pageSize);
+      renderHeatmapView();
+    });
+
+    document.getElementById("heatmapPageJumpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const totalPages = getHeatmapTotalPages();
+      const target = Math.min(
+        totalPages,
+        Math.max(1, Number(document.getElementById("heatmapPageJumpInput").value) || 1)
+      );
+      state.page = target;
+      renderHeatmapView();
+    });
+
+    document.getElementById("heatmapFirstBtn").addEventListener("click", () => {
+      state.page = 1;
+      renderHeatmapView();
+    });
+
+    document.getElementById("heatmapPrevBtn").addEventListener("click", () => {
+      if (state.page > 1) {
+        state.page -= 1;
+        renderHeatmapView();
+      }
+    });
+
+    document.getElementById("heatmapNextBtn").addEventListener("click", () => {
+      if (state.page < getHeatmapTotalPages()) {
+        state.page += 1;
+        renderHeatmapView();
+      }
+    });
+
+    document.getElementById("heatmapLastBtn").addEventListener("click", () => {
+      state.page = getHeatmapTotalPages();
+      renderHeatmapView();
+    });
+
+    document.getElementById("heatmapPageNumbersGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-heatmap-page]");
+      if (!btn) return;
+      state.page = Number(btn.getAttribute("data-heatmap-page")) || 1;
+      renderHeatmapView();
     });
 
     document.getElementById("otHeatmapBody").addEventListener("click", (e) => {

@@ -23,7 +23,7 @@
   --color-warning: #ebc98c;
   --color-danger: #fca5a5;
   --primary-color: var(--accent);
-  /* Button roles: primary | utility | destructive */
+
   --btn-pastel-primary-bg: #d4b08a;
   --btn-pastel-primary-bg-hover: #e5c7a7;
   --btn-pastel-primary-text: #1b1412;
@@ -57,17 +57,17 @@
   --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.52);
   --shadow-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.62);
   --shadow-focus: 0 0 0 4px rgba(212, 176, 138, 0.24);
-  /* Custom Scrollbar Tokens */
+
   --scrollbar-thumb: #403b35;
   --scrollbar-thumb-hover: #5a534b;
-  /* Modal & Popup Tokens */
+
   --modal-bg: #1b1917;
   --modal-color: var(--text-main);
   --modal-border: rgba(245, 241, 236, 0.11);
   --modal-header-footer-bg: #1b1917;
   --modal-header-footer-border: rgba(245, 241, 236, 0.08);
   --btn-close-filter: invert(1) grayscale(100%) brightness(200%);
-  /* Soft color families */
+
   --soft-blue-bg: rgba(122, 54, 48, 0.34);
   --soft-blue-border: rgba(212, 162, 146, 0.36);
   --soft-blue-text: #f2ddd4;
@@ -123,7 +123,7 @@
   --soft-slate-text: #d6cec5;
   --soft-slate-grad: linear-gradient(135deg, #22201e 0%, #1a1817 100%);
   --soft-slate-grad-hover: linear-gradient(135deg, #2c2926 0%, #221f1d 100%);
-  /* GROUP A: TOPBAR & NAVIGATION TOKENS */
+
   --topbar-bg: transparent;
   --topbar-border: transparent;
   --topbar-scrolled-bg: color-mix(in srgb, var(--bg-surface) 88%, transparent);
@@ -150,7 +150,7 @@
   --btn-icon-action-hover-color: #ffffff;
   --theme-toggle-color: #dfb47e;
   --sidebar-nav-link-color: var(--text-muted);
-  /* GROUP B: DROPDOWN TOKENS */
+
   --dropdown-bg: var(--bg-surface);
   --dropdown-border: rgba(235, 221, 219, 0.1);
   --dropdown-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.65), 0 0 1px rgba(235, 221, 219, 0.08);
@@ -173,7 +173,7 @@
   --dropdown-header-email-color: var(--text-muted);
   --dropdown-header-avatar-border: var(--bg-surface);
   --badge-dot-border: var(--bg-surface);
-  /* GROUP C: SIDEBAR COLLAPSED SUBMENU TOKENS */
+
   --submenu-rail-bg: var(--border-color);
   --submenu-node-bg: var(--bg-app);
   --submenu-node-border: var(--border-color);
@@ -188,7 +188,7 @@
   --submenu-node-active-border: var(--accent);
   --submenu-node-active-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent);
   --submenu-node-active-color: #ffffff;
-  /* GROUP D: FORM, TABLE, SCROLLBAR & CARD TOKENS */
+
   --form-input-bg: var(--bg-app);
   --form-input-color: var(--text-main);
   --form-input-border: var(--border-color);
@@ -219,7 +219,7 @@
   --donut-legend-val-color: var(--text-main);
   --timeline-activity-border: var(--border-color);
   --apexcharts-donut-stroke: var(--bg-surface);
-  /* GROUP E: TYPOGRAPHY & BOOTSTRAP OVERRIDE TOKENS */
+
   --color-text-dark-override: var(--text-main);
   --color-text-muted-override: var(--text-muted);
   --page-header-subtitle-color: var(--text-muted);
@@ -234,7 +234,7 @@
     var(--bg-sidebar) 100%
   );
   --sidebar-footer-graphic-border: var(--border-color);
-  /* Bootstrap overrides */
+
   --bs-primary: #d4b08a;
   --bs-primary-rgb: 212, 176, 138;
   --bs-primary-text-emphasis: #f5e6d5;
@@ -270,6 +270,6 @@
   --bs-tertiary-color: var(--text-light);
   --bs-dark-rgb: 243, 238, 233;
   --bs-body-color-rgb: 243, 238, 233;
-  /* Color scheme */
+
   color-scheme: dark;
 }

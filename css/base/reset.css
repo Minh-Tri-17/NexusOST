@@ -41,7 +41,7 @@ body {
   color: var(--text-main);
   margin: 0;
   padding: 0;
-  /* overflow-x intentionally not set: it would block apex-grid horizontal scroll */
+
   font-size: 0.925rem;
   -webkit-font-smoothing: antialiased;
 }
