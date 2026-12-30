@@ -61,6 +61,8 @@ function initLeaveCellQuickCreate() {
   const startInput = document.getElementById("leaveModalStartDate");
   const endInput = document.getElementById("leaveModalEndDate");
   const durationPreview = document.getElementById("leaveModalDurationPreview");
+  const empCapHint = document.getElementById("leaveModalEmpCapHint");
+  const complianceAlert = document.getElementById("leaveModalComplianceAlert");
   const noteInput = document.getElementById("leaveModalNote");
   const monthPicker = document.getElementById("scheduleMonthPicker");
 
@@ -159,19 +161,57 @@ function initLeaveCellQuickCreate() {
       .join("");
   }
 
+  function getEmployeeUsedDays(empName) {
+    const matchEmp = employees.find((item) => item.name === empName);
+    if (!matchEmp) return 0;
+    let used = 0;
+    Array.from(matchEmp.tr.children).forEach((td) => {
+      if (td.classList.contains("col-employee") || td.classList.contains("col-leave-total")) return;
+      const pill = td.querySelector(".leave-pill-block");
+      if (pill && !pill.classList.contains("is-rejected")) {
+        used += parseInt(td.getAttribute("colspan") || "1", 10);
+      }
+    });
+    return used;
+  }
+
   function updateDurationPreview() {
+    let reqDays = 0;
     if (!startInput.value || !endInput.value) {
       durationPreview.textContent = "—";
-      return;
+    } else {
+      const start = new Date(startInput.value + "T00:00:00");
+      const end = new Date(endInput.value + "T00:00:00");
+      const diff = Math.round((end - start) / 86400000) + 1;
+      if (diff <= 0) {
+        durationPreview.textContent = "Invalid range";
+      } else {
+        reqDays = diff;
+        durationPreview.textContent = `${diff} ${diff === 1 ? "Day" : "Days"}`;
+      }
     }
-    const start = new Date(startInput.value + "T00:00:00");
-    const end = new Date(endInput.value + "T00:00:00");
-    const diff = Math.round((end - start) / 86400000) + 1;
-    if (diff <= 0) {
-      durationPreview.textContent = "Invalid range";
-      return;
+
+    const empName = empSelect ? empSelect.value : "";
+    const usedDays = getEmployeeUsedDays(empName);
+    if (empCapHint) {
+      empCapHint.innerHTML = `<i class="fa-solid fa-circle-info"></i> Current usage: <strong>${usedDays} / ${LEAVE_MONTHLY_CAP_DAYS}d</strong> this month`;
     }
-    durationPreview.textContent = `${diff} ${diff === 1 ? "Day" : "Days"}`;
+
+    if (complianceAlert) {
+      const projected = usedDays + reqDays;
+      if (reqDays > 0 && projected > LEAVE_MONTHLY_CAP_DAYS) {
+        complianceAlert.className = "ot-compliance-alert mt-0 is-exceeded";
+        complianceAlert.innerHTML = `<i class="fa-solid fa-triangle-exclamation mt-1"></i>
+          <div><strong>Monthly Leave Cap Exceeded (&gt;${LEAVE_MONTHLY_CAP_DAYS}d/month):</strong> ${empName} will reach <strong>${projected}d</strong> this month (${usedDays}d used + ${reqDays}d new). Submitting requires HR approval.</div>`;
+      } else if (reqDays > 0 && projected >= LEAVE_MONTHLY_CAP_DAYS - 1) {
+        complianceAlert.className = "ot-compliance-alert mt-0 is-warning";
+        complianceAlert.innerHTML = `<i class="fa-solid fa-circle-exclamation mt-1"></i>
+          <div><strong>Approaching ${LEAVE_MONTHLY_CAP_DAYS}d Monthly Limit:</strong> ${empName} will reach <strong>${projected}/${LEAVE_MONTHLY_CAP_DAYS}d</strong> this month (${usedDays}d used + ${reqDays}d new).</div>`;
+      } else {
+        complianceAlert.className = "ot-compliance-alert mt-0 d-none";
+        complianceAlert.innerHTML = "";
+      }
+    }
   }
 
   function openLeaveCreateModal(prefill = {}) {
@@ -189,6 +229,9 @@ function initLeaveCellQuickCreate() {
     bootstrap.Modal.getOrCreateInstance(modalEl).show();
   }
 
+  if (empSelect) {
+    empSelect.addEventListener("change", updateDurationPreview);
+  }
   startInput.addEventListener("change", () => {
     if (endInput.value && endInput.value < startInput.value) {
       endInput.value = startInput.value;
