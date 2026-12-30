@@ -3,8 +3,7 @@
 .btn-pastel-red,
 .btn-pastel-slate,
 .btn-pastel-cyan,
-.btn-pastel-blue,
-.btn-pastel-purple,
+.btn-pastel-primary,
 .btn-pastel-indigo {
   height: 38px !important;
   font-weight: 600 !important;
@@ -23,8 +22,7 @@
 .btn-pastel-red i,
 .btn-pastel-slate i,
 .btn-pastel-cyan i,
-.btn-pastel-blue i,
-.btn-pastel-purple i,
+.btn-pastel-primary i,
 .btn-pastel-indigo i {
   transition: color 0.2s ease, transform 0.2s ease !important;
 }
@@ -33,8 +31,7 @@
 .btn-pastel-red:active,
 .btn-pastel-slate:active,
 .btn-pastel-cyan:active,
-.btn-pastel-blue:active,
-.btn-pastel-purple:active,
+.btn-pastel-primary:active,
 .btn-pastel-indigo:active {
   transform: translateY(0) scale(0.97) !important;
   box-shadow: none !important;
@@ -49,10 +46,8 @@
 .btn-pastel-slate:focus,
 .btn-pastel-cyan:hover,
 .btn-pastel-cyan:focus,
-.btn-pastel-blue:hover,
-.btn-pastel-blue:focus,
-.btn-pastel-purple:hover,
-.btn-pastel-purple:focus,
+.btn-pastel-primary:hover,
+.btn-pastel-primary:focus,
 .btn-pastel-indigo:hover,
 .btn-pastel-indigo:focus {
   transform: translateY(-1.5px) !important;
@@ -62,8 +57,7 @@
 .btn-pastel-red:hover i,
 .btn-pastel-slate:hover i,
 .btn-pastel-cyan:hover i,
-.btn-pastel-blue:hover i,
-.btn-pastel-purple:hover i,
+.btn-pastel-primary:hover i,
 .btn-pastel-indigo:hover i {
   transform: scale(1.08) !important;
 }
@@ -167,26 +161,16 @@
 .btn-pastel-cyan:focus i {
   color: var(--btn-pastel-search-text-hover) !important;
 }
-.btn-pastel-blue,
-.btn-pastel-purple,
 .btn-pastel-primary {
   background: var(--btn-pastel-primary-bg) !important;
   border: 1px solid var(--btn-pastel-primary-border) !important;
   color: var(--btn-pastel-primary-text) !important;
   box-shadow: 0 2px 6px var(--btn-pastel-primary-shadow) !important;
 }
-.btn-pastel-blue i,
-.btn-pastel-purple i,
 .btn-pastel-primary i,
-.btn-pastel-blue span,
-.btn-pastel-purple span,
 .btn-pastel-primary span {
   color: var(--btn-pastel-primary-text) !important;
 }
-.btn-pastel-blue:hover,
-.btn-pastel-blue:focus,
-.btn-pastel-purple:hover,
-.btn-pastel-purple:focus,
 .btn-pastel-primary:hover,
 .btn-pastel-primary:focus {
   background: var(--btn-pastel-primary-bg-hover) !important;
@@ -194,16 +178,8 @@
   color: var(--btn-pastel-primary-text-hover) !important;
   box-shadow: 0 4px 12px var(--btn-pastel-primary-shadow-hover) !important;
 }
-.btn-pastel-blue:hover i,
-.btn-pastel-blue:focus i,
-.btn-pastel-purple:hover i,
-.btn-pastel-purple:focus i,
 .btn-pastel-primary:hover i,
 .btn-pastel-primary:focus i,
-.btn-pastel-blue:hover span,
-.btn-pastel-blue:focus span,
-.btn-pastel-purple:hover span,
-.btn-pastel-purple:focus span,
 .btn-pastel-primary:hover span,
 .btn-pastel-primary:focus span {
   color: var(--btn-pastel-primary-text-hover) !important;

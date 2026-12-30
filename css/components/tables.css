@@ -206,29 +206,6 @@ tr:hover td.col-pin,
   z-index: 5;
   background-color: var(--table-header-bg);
 }
-.match-purple {
-  background: var(--badge-purple-bg);
-  color: var(--badge-purple-text);
-  border: 1px solid var(--badge-purple-border);
-}
-.skeleton-row {
-  transition: opacity 0.25s ease;
-}
-.skeleton-row td {
-  padding: 1rem 0.75rem !important;
-  vertical-align: middle;
-}
-.skeleton-row .placeholder {
-  display: inline-block;
-  vertical-align: middle;
-  border-radius: 4px;
-}
-[data-theme='dark'] .skeleton-row .placeholder {
-  background-color: rgba(255, 255, 255, 0.14) !important;
-}
-[data-theme='dark'] .placeholder-glow .placeholder {
-  animation-duration: 1.6s;
-}
 .dialog-icon-wrapper {
   width: 56px;
   height: 56px;

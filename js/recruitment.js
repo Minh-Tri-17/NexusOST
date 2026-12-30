@@ -150,7 +150,7 @@ var RECRUITMENT_DATA = [
     role: "Backend Developer",
     department: "Engineering",
     matchScore: 85,
-    matchClass: "match-purple",
+    matchClass: "match-high",
     avatar:
       "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80",
     stage: "interview",
