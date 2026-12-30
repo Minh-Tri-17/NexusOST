@@ -3,7 +3,7 @@
 */
 
 function initApexMap() {
-  const container = document.getElementById("map") || document.getElementById("chartApexMap");
+  const container = document.getElementById("map");
   if (!container) return;
 
   if (typeof ApexMaps === "undefined") {

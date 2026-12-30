@@ -26,10 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ) {
     initEmployeeOrgChart();
   }
-  if (
-    (document.getElementById("map") || document.getElementById("chartApexMap")) &&
-    typeof initApexMap === "function"
-  ) {
+  if (document.getElementById("map") && typeof initApexMap === "function") {
     initApexMap();
   }
 });
@@ -613,9 +610,7 @@ function initFilterChipsSystem() {
     if (removeBtn) {
       const chip = removeBtn.closest(".filter-chip");
       if (chip) {
-        const chipsBar = chip.parentElement;
         chip.remove();
-        updateActiveFilterBadgeCount(chipsBar);
         showToast({
           title: "Filter Removed",
           message: "Filter criteria updated.",
@@ -631,7 +626,6 @@ function initFilterChipsSystem() {
       if (chipsBar) {
         const chips = chipsBar.querySelectorAll(".filter-chip");
         chips.forEach((c) => c.remove());
-        updateActiveFilterBadgeCount(chipsBar);
         showToast({
           title: "Filters Cleared",
           message: "All active filter criteria have been reset.",
@@ -641,19 +635,6 @@ function initFilterChipsSystem() {
       }
     }
   });
-}
-
-function updateActiveFilterBadgeCount(chipsBar) {
-  if (!chipsBar) return;
-  const count = chipsBar.querySelectorAll(".filter-chip").length;
-  const container = chipsBar.closest(".container-fluid, body, main") || document;
-  const badge = container.querySelector("#activeFilterCountBadge, #empActiveFilterCount");
-  if (badge) {
-    badge.textContent = count;
-    if (count === 0) {
-      badge.className = "badge-soft badge-slate ms-1";
-    }
-  }
 }
 
 /* ==========================================================================

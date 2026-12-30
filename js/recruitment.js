@@ -763,8 +763,6 @@ function renderPipelineBoard() {
   if (inScreeningEl) inScreeningEl.textContent = stageCounts.screening + 81;
   const interviewingEl = document.getElementById("statInterviewing");
   if (interviewingEl) interviewingEl.textContent = stageCounts.interview + 49;
-  const offersSentEl = document.getElementById("statOffersSent");
-  if (offersSentEl) offersSentEl.textContent = stageCounts.offer + 25;
   const totalHiredEl = document.getElementById("statTotalHired");
   if (totalHiredEl) totalHiredEl.textContent = stageCounts.hired + 13;
 
@@ -943,31 +941,16 @@ function toggleStarCandidate(e, id) {
 
 function initRecruitmentFilters() {
   const searchInput = document.getElementById("recruitmentSearchInput");
-  const clearBtn = document.getElementById("clearRecruitmentSearchBtn");
   const deptSelect = document.getElementById("filterDepartment");
   const roleSelect = document.getElementById("filterRole");
   const stageSelect = document.getElementById("filterStage");
 
   if (searchInput) {
     searchInput.addEventListener("input", () => {
-      if (clearBtn) {
-        if (searchInput.value.trim() !== "") {
-          clearBtn.classList.remove("d-none");
-        } else {
-          clearBtn.classList.add("d-none");
-        }
-      }
       renderPipelineBoard();
     });
   }
 
-  if (clearBtn) {
-    clearBtn.addEventListener("click", () => {
-      if (searchInput) searchInput.value = "";
-      clearBtn.classList.add("d-none");
-      renderPipelineBoard();
-    });
-  }
 
   [deptSelect, roleSelect, stageSelect].forEach((select) => {
     if (select) select.addEventListener("change", renderPipelineBoard);
@@ -1034,14 +1017,8 @@ function openCandidateDetailModal(id) {
   }
 
   // Ensure View-Only Mode
-  const stageControlBox = document.getElementById("modalStageControlBox");
   const closeBtn = document.getElementById("modalCloseBtn");
-  const rejectBtn = document.getElementById("modalRejectBtn");
-  const saveBtn = document.getElementById("modalSaveBtn");
 
-  if (stageControlBox) stageControlBox.classList.add("d-none");
-  if (rejectBtn) rejectBtn.classList.add("d-none");
-  if (saveBtn) saveBtn.classList.add("d-none");
   if (closeBtn) closeBtn.innerHTML = `<i class="fa-solid fa-xmark me-1"></i> Close`;
 
   const bsModal = new bootstrap.Modal(modalEl);

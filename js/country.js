@@ -56,7 +56,6 @@ function initCountryPageModal() {
       const elCode = document.getElementById("modalCountryCode");
       const elName = document.getElementById("modalCountryName");
       const elRegion = document.getElementById("modalCountryRegion");
-      const elDial = document.getElementById("modalDialCode");
       const elPriority = document.getElementById("modalCountryPriority");
       const elStatus = document.getElementById("modalCountryStatus");
 
@@ -71,14 +70,12 @@ function initCountryPageModal() {
         if (elCode) elCode.value = code;
         if (elName) elName.value = name;
         if (elRegion) elRegion.value = region;
-        if (elDial) elDial.value = "+84";
         if (elPriority) elPriority.value = "High";
         if (elStatus) elStatus.value = "Active";
       } else {
         if (elCode) elCode.value = "VN";
         if (elName) elName.value = "Vietnam";
         if (elRegion) elRegion.value = "Asia";
-        if (elDial) elDial.value = "+84";
         if (elPriority) elPriority.value = "High";
         if (elStatus) elStatus.value = "Active";
       }

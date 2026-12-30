@@ -13,14 +13,10 @@ function initLeaveManagementPage() {
   }
 
   // 0. View Mode Toggle (Schedule vs List)
-  const scheduleViewBtn =
-    document.getElementById("scheduleViewBtn") || document.getElementById("calendarViewBtn");
-  const listViewBtn =
-    document.getElementById("listViewBtn") || document.getElementById("tableViewBtn");
-  const leaveScheduleView =
-    document.getElementById("leaveScheduleView") || document.getElementById("leaveCalendarView");
-  const leaveListView =
-    document.getElementById("leaveListView") || document.getElementById("leaveTableView");
+  const scheduleViewBtn = document.getElementById("scheduleViewBtn");
+  const listViewBtn = document.getElementById("listViewBtn");
+  const leaveScheduleView = document.getElementById("leaveScheduleView");
+  const leaveListView = document.getElementById("leaveListView");
 
   if (scheduleViewBtn && listViewBtn && leaveScheduleView && leaveListView) {
     scheduleViewBtn.addEventListener("click", () => {
