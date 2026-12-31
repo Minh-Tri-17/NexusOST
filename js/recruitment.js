@@ -16,7 +16,7 @@ var RECRUITMENT_DATA = [
     matchScore: 72,
     matchClass: "match-medium",
     avatar:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "applied",
     starred: true,
     subtext: "Applied 2h ago",
@@ -38,7 +38,7 @@ var RECRUITMENT_DATA = [
     matchScore: 68,
     matchClass: "match-fair",
     avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "applied",
     starred: false,
     subtext: "Applied 5h ago",
@@ -60,7 +60,7 @@ var RECRUITMENT_DATA = [
     matchScore: 64,
     matchClass: "match-fair",
     avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "applied",
     starred: false,
     subtext: "Applied 1d ago",
@@ -84,7 +84,7 @@ var RECRUITMENT_DATA = [
     matchScore: 81,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "screening",
     starred: false,
     subtext: "Screening | Today, 11:30 AM",
@@ -106,7 +106,7 @@ var RECRUITMENT_DATA = [
     matchScore: 76,
     matchClass: "match-medium",
     avatar:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "screening",
     starred: false,
     subtext: "Screening | Today, 02:00 PM",
@@ -128,7 +128,7 @@ var RECRUITMENT_DATA = [
     matchScore: 69,
     matchClass: "match-fair",
     avatar:
-      "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "screening",
     starred: false,
     subtext: "Screening | Tomorrow, 10:00 AM",
@@ -152,7 +152,7 @@ var RECRUITMENT_DATA = [
     matchScore: 85,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "interview",
     starred: false,
     subtext: "Round 2 | Today, 03:00 PM",
@@ -174,7 +174,7 @@ var RECRUITMENT_DATA = [
     matchScore: 80,
     matchClass: "match-medium",
     avatar:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "interview",
     starred: false,
     subtext: "Round 1 | Today, 04:30 PM",
@@ -196,7 +196,7 @@ var RECRUITMENT_DATA = [
     matchScore: 74,
     matchClass: "match-medium",
     avatar:
-      "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "interview",
     starred: false,
     subtext: "Round 2 | Tomorrow, 09:30 AM",
@@ -218,7 +218,7 @@ var RECRUITMENT_DATA = [
     matchScore: 91,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "interview",
     starred: true,
     subtext: "Round 3 | Today, 05:00 PM",
@@ -240,7 +240,7 @@ var RECRUITMENT_DATA = [
     matchScore: 84,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "interview",
     starred: false,
     subtext: "Round 2 | Tomorrow, 02:00 PM",
@@ -262,7 +262,7 @@ var RECRUITMENT_DATA = [
     matchScore: 78,
     matchClass: "match-medium",
     avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "interview",
     starred: false,
     subtext: "Round 1 | Friday, 10:00 AM",
@@ -284,7 +284,7 @@ var RECRUITMENT_DATA = [
     matchScore: 87,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "interview",
     starred: true,
     subtext: "Round 2 | Friday, 03:00 PM",
@@ -306,7 +306,7 @@ var RECRUITMENT_DATA = [
     matchScore: 92,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "interview",
     starred: false,
     subtext: "Round 3 | Next Monday",
@@ -330,7 +330,7 @@ var RECRUITMENT_DATA = [
     matchScore: 88,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "offer",
     starred: false,
     subtext: "Offer Sent | May 20, 2024",
@@ -352,7 +352,7 @@ var RECRUITMENT_DATA = [
     matchScore: 82,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "offer",
     starred: false,
     subtext: "Offer Sent | May 19, 2024",
@@ -374,7 +374,7 @@ var RECRUITMENT_DATA = [
     matchScore: 78,
     matchClass: "match-medium",
     avatar:
-      "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "offer",
     starred: false,
     subtext: "Negotiation | May 18, 2024",
@@ -398,7 +398,7 @@ var RECRUITMENT_DATA = [
     matchScore: 91,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "hired",
     starred: false,
     subtext: "Joined | May 16, 2024",
@@ -420,7 +420,7 @@ var RECRUITMENT_DATA = [
     matchScore: 89,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "hired",
     starred: false,
     subtext: "Joined | May 15, 2024",
@@ -442,7 +442,7 @@ var RECRUITMENT_DATA = [
     matchScore: 86,
     matchClass: "match-high",
     avatar:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "hired",
     starred: false,
     subtext: "Joined | May 14, 2024",
@@ -466,7 +466,7 @@ var RECRUITMENT_DATA = [
     matchScore: 54,
     matchClass: "match-fair",
     avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-male.jpg",
     stage: "rejected",
     starred: false,
     subtext: "Rejected | Tech Test",
@@ -488,7 +488,7 @@ var RECRUITMENT_DATA = [
     matchScore: 61,
     matchClass: "match-fair",
     avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
+      "../assets/avatar-female.jpg",
     stage: "rejected",
     starred: false,
     subtext: "Rejected | Salary Expectation",

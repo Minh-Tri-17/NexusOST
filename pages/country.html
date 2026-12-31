@@ -383,7 +383,7 @@
               >
                 <div class="avatar-wrapper">
                   <img
-                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
+                    src="../assets/avatar-male.jpg"
                     alt="Tristan Nguyen Avatar"
                     width="40" height="40" class="user-avatar-img"
                   />
@@ -398,7 +398,7 @@
               <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
                 <li class="dropdown-header-info">
                   <img
-                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80"
+                    src="../assets/avatar-male.jpg"
                     alt="Tristan Nguyen"
                     width="38" height="38" class="header-avatar"
                   />
@@ -2133,24 +2133,24 @@
       aria-labelledby="countryDeleteConfirmModalTitle"
       aria-hidden="true"
     >
-      <div class="modal-dialog modal-dialog-centered" style="max-width: 400px">
-        <div class="modal-content border-0 shadow-lg rounded-4 p-2">
+      <div class="modal-dialog modal-dialog-centered modal-confirm-dialog">
+        <div class="modal-content border-0">
           <div class="modal-body p-4 text-center">
             <!-- Warning Icon Circle -->
             <div
-              class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
-              style="width: 52px; height: 52px; background-color: rgba(158, 51, 56, 0.12); color: #9e3338;"
+              class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle dialog-icon-wrapper"
+              style="width: 50px; height: 50px; background-color: rgba(239, 68, 68, 0.12); color: #ef4444;"
             >
               <i class="fa-solid fa-triangle-exclamation fs-4"></i>
             </div>
 
             <!-- Title -->
-            <h5 class="fw-bold text-dark mb-2" id="countryDeleteConfirmModalTitle">
+            <h5 class="fw-bold text-dark mb-2 dialog-title" id="countryDeleteConfirmModalTitle">
               Xác nhận xóa
             </h5>
 
             <!-- Message -->
-            <p class="text-secondary small mb-4" id="deleteModalDesc">
+            <p class="text-secondary small mb-4 dialog-message" id="deleteModalDesc">
               Bạn có chắc chắn muốn xóa bản ghi này?
             </p>
 
@@ -2158,14 +2158,14 @@
             <div class="d-flex align-items-center justify-content-center gap-2">
               <button
                 type="button"
-                class="btn btn-sm btn-light border px-3 py-2 rounded-3 fw-semibold flex-fill"
+                class="btn btn-sm btn-pastel-slate px-3 py-2 rounded-3 fw-semibold flex-fill"
                 data-bs-dismiss="modal"
               >
                 Hủy
               </button>
               <button
                 type="button"
-                class="btn btn-sm btn-danger px-3 py-2 rounded-3 fw-semibold flex-fill shadow-xs"
+                class="btn btn-sm btn-pastel-red px-3 py-2 rounded-3 fw-semibold flex-fill"
                 id="confirmDeleteCountryBtn"
               >
                 Xác nhận

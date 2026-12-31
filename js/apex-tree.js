@@ -31,7 +31,7 @@ function initEmployeeOrgChart() {
     id: "ceo",
     data: {
       imageURL:
-        "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&auto=format&fit=crop&q=80",
+        "../assets/avatar-male.jpg",
       name: "Tristan Nguyen",
       title: "Chief Executive Officer",
       subtitle: "Executive Team",
@@ -43,7 +43,7 @@ function initEmployeeOrgChart() {
         id: "vp_ops",
         data: {
           imageURL:
-            "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&auto=format&fit=crop&q=80",
+            "../assets/avatar-female.jpg",
           name: "Elena Rostova",
           title: "VP, Retail & Operations",
           subtitle: "Store Operations",
@@ -55,7 +55,7 @@ function initEmployeeOrgChart() {
             id: "mgr_nam",
             data: {
               imageURL:
-                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80",
+                "../assets/avatar-male.jpg",
               name: "Pham Hoang Nam",
               title: "Flagship Store Manager",
               subtitle: "Outlet #01 Central",
@@ -71,7 +71,7 @@ function initEmployeeOrgChart() {
             id: "mgr_rossi",
             data: {
               imageURL:
-                "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80",
+                "../assets/avatar-male.jpg",
               name: "Marco Rossi",
               title: "Bistro General Manager",
               subtitle: "Outlet #04 Skyline",
@@ -89,7 +89,7 @@ function initEmployeeOrgChart() {
         id: "dir_culinary",
         data: {
           imageURL:
-            "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=120&auto=format&fit=crop&q=80",
+            "../assets/avatar-male.jpg",
           name: "David Kim",
           title: "Director, Culinary & R&D",
           subtitle: "Culinary & Beverage",
@@ -101,7 +101,7 @@ function initEmployeeOrgChart() {
             id: "barista_lead",
             data: {
               imageURL:
-                "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=120&auto=format&fit=crop&q=80",
+                "../assets/avatar-male.jpg",
               name: "Nguyen Van An",
               title: "Master Barista & Quality Lead",
               subtitle: "Beverage R&D",
@@ -117,7 +117,7 @@ function initEmployeeOrgChart() {
             id: "pastry_lead",
             data: {
               imageURL:
-                "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80",
+                "../assets/avatar-female.jpg",
               name: "Emily Watson",
               title: "Head Pastry Chef",
               subtitle: "Central Bakery",
@@ -130,7 +130,7 @@ function initEmployeeOrgChart() {
         id: "head_supply",
         data: {
           imageURL:
-            "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80",
+            "../assets/avatar-female.jpg",
           name: "Sophia Chen",
           title: "Head of Supply Chain",
           subtitle: "Logistics & Supply",
@@ -142,7 +142,7 @@ function initEmployeeOrgChart() {
             id: "logistics_mgr",
             data: {
               imageURL:
-                "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=120&auto=format&fit=crop&q=80",
+                "../assets/avatar-male.jpg",
               name: "Michael Chang",
               title: "Logistics Superintendent",
               subtitle: "Central Warehouse",
@@ -155,7 +155,7 @@ function initEmployeeOrgChart() {
         id: "chro",
         data: {
           imageURL:
-            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&auto=format&fit=crop&q=80",
+            "../assets/avatar-male.jpg",
           name: "Marcus Vance",
           title: "Chief People Officer",
           subtitle: "People & Culture",
@@ -167,7 +167,7 @@ function initEmployeeOrgChart() {
             id: "hr_mgr",
             data: {
               imageURL:
-                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80",
+                "../assets/avatar-female.jpg",
               name: "Le Thi Mai",
               title: "Head of Talent",
               subtitle: "Recruitment HQ",
@@ -219,7 +219,7 @@ function initEmployeeOrgChart() {
         const image =
           content.imageURL ||
           content.avatar ||
-          `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(content.name)}`;
+          "../assets/avatar-male.jpg";
         const cardBg = isDark ? (isMulti ? "#181b24" : "#211e1b") : "#ffffff";
         const cardBorder = isDark ? (isMulti ? "#2c3345" : "#3a342f") : "#dfd6d1";
         const avatarBg = isDark ? "#2c2723" : "#efe9e6";

@@ -510,14 +510,4 @@
   background: rgba(176, 62, 66, 0.2);
   color: #df8f92;
 }
-.notif-empty-state {
-  padding: 2.5rem 1rem;
-  text-align: center;
-  color: var(--text-muted);
-}
-.notif-empty-state i {
-  font-size: 2rem;
-  opacity: 0.4;
-  margin-bottom: 0.75rem;
-  display: block;
-}
+
